@@ -6,6 +6,8 @@ Change the links in LINKS below (YouTube channel, playlists); everything else fo
 a site for children.
 """
 import html
+import json
+import shutil
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,37 +50,71 @@ GAMES = [  # icon, te, en, te about, en about
 ]
 
 
+TIPS = {"te": ["నమస్తే! నేను హీరో పలకని 😊", "ఒక ఆట ఎంచుకో, కలిసి ఆడుకుందాం!", "నీళ్ళు తాగావా? 💧", "కాసేపు ఆడాక కళ్ళకు విశ్రాంతి ఇవ్వు 👀",
+               "అమ్మకి, నాన్నకి ఈ రోజు ఏం నేర్చుకున్నావో చెప్పు!", "భలే! నువ్వు చాలా తెలివైనవాడివి/తెలివైనదానివి ⭐"],
+        "en": ["Hello! I am Hero Palaka 😊", "Pick a game – let's play together!", "Had some water? 💧", "Rest your eyes after a little play 👀",
+               "Tell amma and nanna what you learnt today!", "Well done, you are so clever ⭐"]}
+
+
 def page(lang, path, tab, title, desc, body):
     te = lang == "te"
     pre = "" if te else "/en"
     other = ("/en" + path) if te else (path or "/")
-    tabs = [("home", "/", "🏠 " + T(lang, "హోమ్", "Home")), ("videos", "/videos/", T(lang, "వీడియోలు", "Videos")),
-            ("games", "/games/", T(lang, "ఆటలు", "Games")), ("parents", "/parents/", T(lang, "తల్లిదండ్రులకు", "Parents"))]
-    nav = "".join('<a href="%s%s"%s>%s</a>' % (pre, h, ' aria-current="page"' if k == tab else "", n) for k, h, n in tabs)
+    tabs = [("kids", "/kids/", "🧒", T(lang, "పిల్లలకు", "Kids")), ("parents", "/parents/", "👪", T(lang, "తల్లిదండ్రులకు", "Parents")),
+            ("about", "/about/", "ℹ️", T(lang, "మా గురించి", "About")), ("search", "/search/", "🔍", T(lang, "వెతకండి", "Search"))]
+    nav = "".join('<a href="%s%s"%s><span class="i">%s</span>%s</a>' % (pre, h, ' aria-current="page"' if k == tab else "", ic, n) for k, h, ic, n in tabs)
+    nav += '<button type="button" data-open="menu"><span class="i">☰</span>%s</button>' % T(lang, "మరిన్ని", "More")
+    menu = "".join('<a href="%s">%s</a>' % (h, n) for h, n in (
+        (pre + "/", "🏠 " + T(lang, "హోమ్", "Home")), (pre + "/kids/", "🧒 " + T(lang, "ఆటలు, నేర్చుకునే apps", "Games and learning apps")),
+        (pre + "/parents/", "👪 " + T(lang, "తల్లిదండ్రులకు", "For parents")), (pre + "/about/", "ℹ️ " + T(lang, "మా గురించి", "About us")),
+        (pre + "/privacy/", "🔒 " + T(lang, "గోప్యత", "Privacy")), (other, "🌐 " + ("English" if te else "తెలుగు")),
+        ("https://www.prakamyam.com/", "🪔 " + T(lang, "ప్రాకామ్యం (పంచాంగం)", "Prakamyam (Panchangam)"))))
     return """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{base}{pre}{path}"><link rel="alternate" hreflang="te" href="{base}{path}"><link rel="alternate" hreflang="en" href="{base}/en{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{base}/assets/img/logo-{lang}.webp">
-<meta name="theme-color" content="#22332D"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FFD25E"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css"></head>
 <body><a class="skip" href="#main">{skip}</a>
-<header class="hd"><div class="in bar"><a class="brand" href="{pre}/"><img src="/assets/img/logo-{lang}-96.webp" alt="" width="40" height="40">{site}</a>
+<header class="hd"><div class="in bar"><a class="brand" href="{pre}/"><img src="/assets/img/logo-{lang}-96.webp" alt="" width="44" height="44">{site}</a>
 <a class="lang" href="{other}" hreflang="{olang}" lang="{olang}">{oname}</a></div>
 <nav class="in tabs" aria-label="{sec}">{nav}</nav></header>
 <main id="main" class="in">{body}</main>
 <footer class="ft"><div class="in"><p>© HERO పలక · {foot}</p><p><a href="{pre}/parents/">{par}</a> · <a href="{pre}/privacy/">{priv}</a> · <a href="https://www.prakamyam.com/">ప్రాకామ్యం</a></p></div></footer>
+<button class="buddy" type="button" aria-label="{bud}"><img src="/assets/img/slate-smile.svg" alt=""></button><div class="buddy-say" role="status"></div>
+<dialog id="menu" class="menu"><h2>{more}</h2>{menu}<div class="row2"><button class="pb ln" data-close>✕ {close}</button></div></dialog>
+<dialog id="gate"><h2>🔒 {gh}</h2><p>{gp} <b id="gq"></b></p><input id="ga" inputmode="numeric" autocomplete="off"><div class="row2"><button class="pb ln" data-close>{no}</button><button class="pb" id="gok">{ok}</button></div></dialog>
+<script>
+const TIPS={tips};
+const $=s=>document.querySelector(s);
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal());
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+let tn=0,th;const say=$('.buddy-say');
+$('.buddy').onclick=()=>{{say.textContent=TIPS[tn++%TIPS.length];say.classList.remove('on');void say.offsetWidth;say.classList.add('on');clearTimeout(th);th=setTimeout(()=>say.classList.remove('on'),4000)}};
+// grown-ups only: a sum before any link that leaves the site (YouTube)
+let go='';document.addEventListener('click',e=>{{const a=e.target.closest('a[data-gate]');if(!a)return;e.preventDefault();
+const x=3+Math.floor(Math.random()*7),y=4+Math.floor(Math.random()*6);go=a.href;$('#gq').textContent=x+' + '+y+' = ?';$('#gq').dataset.v=x+y;$('#ga').value='';$('#gate').showModal();$('#ga').focus()}});
+$('#gok').onclick=()=>{{if(+$('#ga').value===+$('#gq').dataset.v){{$('#gate').close();window.open(go,'_blank','noopener')}}else{{$('#ga').value='';$('#ga').placeholder='{again}'}}}};
+</script>
 </body></html>
 """.format(lang=lang, title=html.escape(title), desc=html.escape(desc), base=BASE, pre=pre, path=path, body=body, skip=T(lang, "ముఖ్య భాగానికి", "Skip to content"),
            site=T(lang, "హీరో పలక", "HERO Palaka"), other=other, olang="en" if te else "te", oname="English" if te else "తెలుగు",
-           sec=T(lang, "విభాగాలు", "Sections"), nav=nav, foot=T(lang, "ప్రకటనలు లేవు, లాగిన్ లేదు – పిల్లల కోసం", "No ads, no login – made for children"),
-           par=T(lang, "తల్లిదండ్రులకు", "For parents"), priv=T(lang, "గోప్యత", "Privacy"))
+           sec=T(lang, "విభాగాలు", "Sections"), nav=nav, menu=menu, more=T(lang, "మరిన్ని", "More"), close=T(lang, "మూసేయండి", "Close"),
+           foot=T(lang, "ప్రకటనలు లేవు, లాగిన్ లేదు – పిల్లల కోసం", "No ads, no login – made for children"),
+           par=T(lang, "తల్లిదండ్రులకు", "For parents"), priv=T(lang, "గోప్యత", "Privacy"), bud=T(lang, "హీరో పలక", "Hero Palaka"),
+           gh=T(lang, "పెద్దవాళ్ళు మాత్రమే", "Grown-ups only"), gp=T(lang, "YouTube తెరవడానికి ఈ లెక్క చేయండి:", "To open YouTube, solve:"),
+           no=T(lang, "వద్దు", "Cancel"), ok=T(lang, "తెరువు", "Open"), again=T(lang, "మళ్ళీ ప్రయత్నించండి", "Try again"),
+           tips=json.dumps(TIPS[lang], ensure_ascii=False))
+
+
+def ext(url, inner, cls="tile"):
+    return '<a class="%s" href="%s" data-gate rel="noopener">%s</a>' % (cls, url, inner)
 
 
 def tiles_series(lang):
-    return '<div class="tiles">' + "".join(
-        '<a class="tile %s" href="%s" target="_blank" rel="noopener"><span class="ic">%s</span><b>%s</b><small>%s</small></a>'
-        % (c, yt(k), ic, T(lang, nt, ne), T(lang, at, ae)) for k, ic, c, nt, ne, at, ae in SERIES) + "</div>"
+    return '<div class="tiles">' + "".join(ext(yt(k), '<span class="ic">%s</span><b>%s</b><small>%s</small>' % (ic, T(lang, nt, ne), T(lang, at, ae)), "tile " + c)
+                                          for k, ic, c, nt, ne, at, ae in SERIES) + "</div>"
 
 
 def tiles_games(lang):
@@ -88,42 +124,66 @@ def tiles_games(lang):
 
 
 def home(lang):
-    b = """<section class="slate"><img src="/assets/img/logo-{lang}.webp" alt="HERO పలక" width="130" height="130"><div>
-<h1>{h}</h1><p>{p}</p><div class="btns"><a class="btn yt" href="{yt}" target="_blank" rel="noopener">▶ {w}</a><a class="btn ch" href="{pre}/games/">✍️ {g}</a></div></div></section>
-<section style="margin-top:18px"><h2>{s}</h2>{tiles}</section>
-<section class="card"><h2>{pt}</h2><ul class="ok"><li>{p1}</li><li>{p2}</li><li>{p3}</li><li>{p4}</li></ul><p><a href="{pre}/parents/">{more} →</a></p></section>""".format(
-        lang=lang, pre="" if lang == "te" else "/en", yt=yt("channel"), tiles=tiles_series(lang),
-        h=T(lang, "శ్రావణి & హీరో పలకతో నేర్చుకుందాం!", "Learn with Sravani & Hero Palaka!"),
-        p=T(lang, "తెలుగు, English అక్షరాలు, పాటలు, కృష్ణుడి కథలు – ఆడుతూ, పాడుతూ.", "Telugu and English letters, songs and Krishna stories – through play and song."),
-        w=T(lang, "YouTube లో చూడండి", "Watch on YouTube"), g=T(lang, "ఆటలు", "Games"), s=T(lang, "మా వీడియోలు", "Our videos"),
-        pt=T(lang, "తల్లిదండ్రులకు", "For parents"), p1=T(lang, "ప్రకటనలు లేవు", "No ads"), p2=T(lang, "లాగిన్ అవసరం లేదు", "No login"),
-        p3=T(lang, "ఏ సమాచారమూ సేకరించం", "We collect no data"), p4=T(lang, "తెలుగు సంస్కృతి, మంచి అలవాట్లు", "Telugu culture and good habits"),
-        more=T(lang, "మరింత చదవండి", "Read more"))
-    return page(lang, "/", "home", T(lang, "హీరో పలక – పిల్లల కోసం తెలుగు పాటలు, కథలు, ఆటలు", "HERO Palaka – Telugu songs, stories and games for kids"),
+    pre = "" if lang == "te" else "/en"
+    b = """<section class="hello"><div class="bubble">{hi}</div><div class="stage"><img class="girl" src="/assets/img/sravani-wave.svg" alt="{sn}">
+<img class="pal" src="/assets/img/slate-smile.svg" alt="{pn}"></div></section>
+<div class="big"><a class="bigb k1" href="{pre}/kids/"><span class="i">🎮</span>{play}</a>{yt}
+<a class="bigb k3" href="{pre}/parents/"><span class="i">👪</span>{par}</a><a class="bigb k4" href="{pre}/about/"><span class="i">ℹ️</span>{ab}</a></div>""".format(
+        pre=pre, sn=T(lang, "శ్రావణి", "Sravani"), pn=T(lang, "హీరో పలక", "Hero Palaka"),
+        hi=T(lang, "నమస్తే! మేము శ్రావణి & హీరో పలక. రా, ఆడుకుందాం!", "Hello! We are Sravani & Hero Palaka. Come, let's play!"),
+        play=T(lang, "ఆడుకుందాం", "Let's play"), par=T(lang, "తల్లిదండ్రులకు", "Parents"), ab=T(lang, "మా గురించి", "About us"),
+        yt=ext(yt("channel"), '<span class="i">▶️</span>' + T(lang, "వీడియోలు", "Videos"), "bigb k2"))
+    return page(lang, "/", "", T(lang, "హీరో పలక – పిల్లల కోసం తెలుగు పాటలు, కథలు, ఆటలు", "HERO Palaka – Telugu songs, stories and games for kids"),
                 T(lang, "శ్రావణి & హీరో పలక: తెలుగు, English అక్షరాలు, పాటలు, కృష్ణ లీలలు. ప్రకటనలు లేవు.", "Sravani & Hero Palaka: Telugu and English letters, songs, Krishna Leelalu. No ads."), b)
 
 
-def videos(lang):
-    b = "<h1>%s</h1><p class='lead'>%s</p>%s" % (T(lang, "వీడియోలు", "Videos"), T(lang, "ఒక series ఎంచుకోండి – YouTube లో తెరుచుకుంటుంది.", "Pick a series – it opens on YouTube."), tiles_series(lang))
-    return page(lang, "/videos/", "videos", T(lang, "వీడియోలు – హీరో పలక", "Videos – HERO Palaka"), T(lang, "హీరో పలక వీడియో series", "HERO Palaka video series"), b)
-
-
-def games(lang):
-    b = "<h1>%s</h1><p class='lead'>%s</p>%s" % (T(lang, "ఆటలు", "Games"), T(lang, "ఫోన్‌లో, tablet లో వేలితో ఆడుకునే చిన్న ఆటలు. ఒక్కొక్కటిగా వస్తున్నాయి.", "Small finger games for phones and tablets – coming one by one."), tiles_games(lang))
-    return page(lang, "/games/", "games", T(lang, "ఆటలు – హీరో పలక", "Games – HERO Palaka"), T(lang, "పిల్లల కోసం తెలుగు, English ఆటలు", "Telugu and English learning games for kids"), b)
+def kids(lang):
+    b = """<div class="pagehead"><img src="/assets/img/sravani-point.svg" alt=""><div><h1>{h}</h1><p class="lead">{p}</p></div></div>
+{games}<h2 style="margin-top:22px">▶️ {v}</h2>{series}""".format(h=T(lang, "ఆటలు, నేర్చుకుందాం", "Games and learning"),
+        p=T(lang, "ఒకటి ఎంచుకో!", "Pick one!"), games=tiles_games(lang), v=T(lang, "మా వీడియోలు", "Our videos"), series=tiles_series(lang))
+    return page(lang, "/kids/", "kids", T(lang, "పిల్లలకు – ఆటలు, నేర్చుకునే apps – హీరో పలక", "For kids – games and learning apps – HERO Palaka"),
+                T(lang, "పిల్లల కోసం తెలుగు, English ఆటలు", "Telugu and English learning games for kids"), b)
 
 
 def parents(lang):
-    b = """<h1>{h}</h1><section class="card"><p>{p}</p><ul class="ok"><li>{a}</li><li>{b}</li><li>{c}</li><li>{d}</li></ul></section>
-<section class="card"><h2>{yh}</h2><p>{yp}</p><div class="btns"><a class="btn yt" href="{yt}" target="_blank" rel="noopener">▶ YouTube</a></div></section>""".format(
-        h=T(lang, "తల్లిదండ్రులకు", "For parents"),
-        p=T(lang, "హీరో పలక మా పిల్లల కోసం మొదలుపెట్టాం: మన తెలుగు, మన కథలు, మంచి అలవాట్లు – భయం, గోల లేకుండా.", "We started HERO Palaka for our own children: our Telugu, our stories and good habits – calm and gentle."),
-        a=T(lang, "ఈ site లో ప్రకటనలు లేవు, లాగిన్ లేదు", "No ads and no login on this site"),
-        b=T(lang, "పిల్లల గురించి ఏ సమాచారమూ సేకరించం, cookies లేవు", "We collect no information about children – no cookies"),
-        c=T(lang, "ఆటలు నెమ్మదిగా, timer లేకుండా – ఒత్తిడి లేదు", "Games are calm, with no timers"),
-        d=T(lang, "స్క్రీన్ సమయం తక్కువగా ఉంచండి – print చేసుకునే పేజీలు కూడా త్వరలో", "Keep screen time short – printable sheets are coming"),
-        yh="YouTube", yp=T(lang, "కొత్త వీడియోల కోసం ఛానెల్‌ను subscribe చేయండి.", "Subscribe to the channel for new videos."), yt=yt("channel"))
-    return page(lang, "/parents/", "parents", T(lang, "తల్లిదండ్రులకు – హీరో పలక", "For parents – HERO Palaka"), T(lang, "ప్రకటనలు లేని పిల్లల site", "An ad-free site for children"), b)
+    b = """<h1>{h}</h1><section class="card"><h2>{mh}</h2><p>{p}</p><ul class="ok"><li>{a}</li><li>{b}</li><li>{c}</li><li>{d}</li><li>{e}</li></ul></section>
+<section class="card"><h2>{th}</h2><ul class="ok"><li>{t1}</li><li>{t2}</li><li>{t3}</li></ul></section>
+<section class="card"><h2>▶️ YouTube</h2><p>{yp}</p>{series}</section>""".format(
+        h=T(lang, "తల్లిదండ్రులకు", "For parents"), mh=T(lang, "మా లక్ష్యం", "Our promise"),
+        p=T(lang, "మన తెలుగు, మన కథలు, మంచి అలవాట్లు – ప్రశాంతంగా, ఆడుతూ నేర్చుకునేలా.", "Our Telugu, our stories and good habits – learnt calmly, through play."),
+        a=T(lang, "ప్రకటనలు లేవు", "No ads"), b=T(lang, "లాగిన్ లేదు, పిల్లల సమాచారం ఏదీ సేకరించం, cookies లేవు", "No login; we collect no information about children; no cookies"),
+        c=T(lang, "ఆటల్లో timer లు, ఒత్తిడి లేవు – తప్పు చేస్తే ప్రోత్సాహమే", "No timers or pressure in games – mistakes get encouragement"),
+        d=T(lang, "YouTube లాంటి బయటి links కి ముందు 'పెద్దవాళ్ళు మాత్రమే' లెక్క", "A grown-ups-only sum before any link that leaves the site"),
+        e=T(lang, "అన్నీ ఉచితం", "Everything is free"),
+        th=T(lang, "కొన్ని సూచనలు", "A few suggestions"),
+        t1=T(lang, "చిన్న పిల్లలతో కలిసి కూర్చుని ఆడండి – కలిసి నేర్చుకుంటే ఎక్కువ గుర్తుంటుంది", "Sit and play together with young children – learning together sticks"),
+        t2=T(lang, "కాసేపు ఆడాక విరామం ఇవ్వండి; ఆరుబయట ఆటలూ ముఖ్యమే", "Take breaks after a short while; outdoor play matters too"),
+        t3=T(lang, "print చేసుకునే దిద్దే పేజీలు త్వరలో – screen లేకుండా సాధన", "Printable tracing sheets are coming – practice without a screen"),
+        yp=T(lang, "మా వీడియో series:", "Our video series:"), series=tiles_series(lang))
+    return page(lang, "/parents/", "parents", T(lang, "తల్లిదండ్రులకు – హీరో పలక", "For parents – HERO Palaka"), T(lang, "ప్రకటనలు లేని పిల్లల site – మా లక్ష్యం", "An ad-free site for children – our promise"), b)
+
+
+def about(lang):
+    b = """<div class="pagehead"><img src="/assets/img/sravani-namaste.svg" alt=""><div><h1>{h}</h1></div></div>
+<section class="card"><p>{p1}</p><p>{p2}</p><p>{p3}</p></section>""".format(
+        h=T(lang, "మా గురించి", "About us"),
+        p1=T(lang, "హీరో పలక ఒక తెలుగు కుటుంబం మొదలుపెట్టిన చిన్న ప్రయత్నం: మన పిల్లలు మన భాషను, మన కథలను ఆనందంగా నేర్చుకోవాలని.", "HERO Palaka is a small effort started by a Telugu family: so that our children learn our language and our stories with joy."),
+        p2=T(lang, "శ్రావణి ఒక చిన్న పాప. హీరో ఆమె మాట్లాడే మాయ పలక – అక్షరాలు రాస్తుంది, పాటలు పాడుతుంది, కథలు చెబుతుంది.", "Sravani is a little girl. Hero is her magic talking slate – it writes letters, sings songs and tells stories."),
+        p3=T(lang, "వీడియోలు, ఆటలు అన్నీ మేమే తయారుచేస్తాం – బొమ్మలు, పాటలు, గొంతు కూడా.", "We make every video and game ourselves – the drawings, the songs and the voices."))
+    return page(lang, "/about/", "about", T(lang, "మా గురించి – హీరో పలక", "About us – HERO Palaka"), T(lang, "శ్రావణి & హీరో పలక ఎవరు", "Who Sravani & Hero Palaka are"), b)
+
+
+def search(lang):
+    items = [{"ic": ic, "t": T(lang, nt, ne), "s": T(lang, at, ae), "u": ""} for ic, nt, ne, at, ae in GAMES]
+    items += [{"ic": ic, "t": T(lang, nt, ne), "s": T(lang, at, ae), "u": yt(k)} for k, ic, c, nt, ne, at, ae in SERIES]
+    b = """<div class="pagehead"><img src="/assets/img/sravani-think.svg" alt=""><div><h1>{h}</h1></div></div>
+<input id="q" type="search" placeholder="{ph}" autocomplete="off"><div class="res" id="res"></div>
+<script>const IT={items};const soon='{soon}';
+function show(){{const q=document.getElementById('q').value.trim().toLowerCase();document.getElementById('res').innerHTML=IT.filter(x=>!q||(x.t+' '+x.s).toLowerCase().includes(q)).map(x=>
+(x.u?'<a href="'+x.u+'" data-gate>':'<a href="#" onclick="return false">')+'<span class="ic">'+x.ic+'</span><span><b>'+x.t+'</b><br><small>'+x.s+(x.u?'':' · '+soon)+'</small></span></a>').join('')}}
+document.getElementById('q').oninput=show;show();</script>""".format(h=T(lang, "వెతకండి", "Search"), ph=T(lang, "ఉదా: అక్షరాలు, కృష్ణ, పాటలు", "e.g. letters, Krishna, songs"),
+                                                                      items=json.dumps(items, ensure_ascii=False), soon=T(lang, "త్వరలో", "soon"))
+    return page(lang, "/search/", "search", T(lang, "వెతకండి – హీరో పలక", "Search – HERO Palaka"), T(lang, "హీరో పలక ఆటలు, వీడియోలు వెతకండి", "Search HERO Palaka games and videos"), b)
 
 
 def privacy(lang):
@@ -136,7 +196,9 @@ def privacy(lang):
 
 
 def main():
-    pages = {"/": home, "/videos/": videos, "/games/": games, "/parents/": parents, "/privacy/": privacy}
+    pages = {"/": home, "/kids/": kids, "/parents/": parents, "/about/": about, "/search/": search, "/privacy/": privacy}
+    for old in ("videos", "games", "en/videos", "en/games"):
+        shutil.rmtree(os.path.join(HERE, old), ignore_errors=True)
     urls = []
     for lang in ("te", "en"):
         for path, fn in pages.items():
