@@ -255,13 +255,22 @@ def trace_page(slug):
             continue
         tabs = "".join('<a href="/english/tracing/%s/"%s>%s</a>' % (x[0], ' aria-current="page"' if x[0] == sl else "", x[1]) for x in TRACE_PAGES)
         b = """<div class="in tr-top"><nav class="ttabs" aria-label="Tracing">{tabs}</nav><h1>✍️ {title}</h1><p class="lead">{lead}</p></div>
-<section class="trace"><div class="pick" role="toolbar" aria-label="Choose"></div>
+<section class="trace"><div class="pickrow"><button type="button" class="pa" id="pl" aria-label="Scroll left">‹</button><div class="pick" role="toolbar" aria-label="Choose"></div><button type="button" class="pa" id="pr" aria-label="Scroll right">›</button></div>
 <div class="board"><div class="pal"><img src="/assets/img/slate-smile.svg" alt="Hero Palaka"><p id="hint" class="say" role="status"></p></div>
-<div class="sl"><canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
+<div class="sl"><button type="button" class="side l" id="sprev" aria-label="Previous">‹</button><button type="button" class="side r" id="snext" aria-label="Next">›</button><canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
 <div id="done"><b>⭐ Well done!</b><button type="button" class="pb" id="next2">Next ›</button></div></div></div>
 <div class="tools"><button type="button" id="prev" aria-label="Previous">‹</button><span id="tname"></span><button type="button" id="next" aria-label="Next">›</button></div>
 <div class="tools2"><button type="button" id="show">👀 Show me</button><button type="button" id="again">↺ Again</button>
-<button type="button" id="full">🖥️ Classroom</button><button type="button" id="print">🖨️ Worksheet</button></div></section>
+<button type="button" id="full">🖥️ Classroom</button><button type="button" id="print">🖨️ Worksheet</button><button type="button" id="gear">⚙️ Settings</button></div></section>
+<dialog id="tset"><div id="sgate"><h2>🔒 Grown-ups only</h2><p>Settings are for grown-ups. Please solve: <b id="sq"></b></p><input id="sa" inputmode="numeric" autocomplete="off" aria-label="Answer">
+<div class="row2"><button class="pb ln" type="button" data-x>Cancel</button><button class="pb" type="button" id="sok">Open</button></div></div>
+<div id="sbody" hidden><h2>⚙️ Tracing settings</h2>
+<label class="opt"><input type="checkbox" id="o_demo"><span><b>Show the way first</b><small>A glowing dot traces each new shape before the child starts</small></span></label>
+<label class="opt"><input type="checkbox" id="o_arrows"><span><b>Direction arrows</b><small>Little arrows along the dotted line</small></span></label>
+<label class="opt"><input type="checkbox" id="o_voice"><span><b>Say the letter</b><small>"A. A for apple" and "Well done!"</small></span></label>
+<label class="opt"><input type="checkbox" id="o_sound"><span><b>Sounds</b><small>A soft ding when a line is done</small></span></label>
+<p class="lvl"><b>How exact?</b><label><input type="radio" name="lvl" value="easy"> Easy (age 3–4)</label><label><input type="radio" name="lvl" value="normal"> Normal</label><label><input type="radio" name="lvl" value="hard"> Neat (age 6+)</label></p>
+<p class="sm">Saved on this device only.</p><div class="row2"><button class="pb" type="button" data-x>Done</button></div></div></dialog>
 <div id="sheet" aria-hidden="true"></div>
 <script>window.TRACE={data};</script><script src="/assets/trace.js" defer></script>""".format(
             tabs=tabs, title=title, lead=lead, data=json.dumps({"items": items, "lines": [list(x) for x in lines]}, ensure_ascii=False))
