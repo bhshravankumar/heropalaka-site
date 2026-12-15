@@ -1,4 +1,4 @@
-"""build.py — writes the HERO పలక website (www.heropalaka.com) into this folder: Telugu at /, English at /en/.
+"""build.py — writes the HERO పలక website (www.heropalaka.com) into this folder: English only.
 
     python3 build.py
 
@@ -58,8 +58,7 @@ TIPS = {"te": ["నమస్తే! నేను హీరో పలకని �
 
 def page(lang, path, tab, title, desc, body):
     te = lang == "te"
-    pre = "" if te else "/en"
-    other = ("/en" + path) if te else (path or "/")
+    pre = ""                                       # English only (owner, 15 Dec 2026)
     tabs = [("kids", "/kids/", "🧒", T(lang, "పిల్లలకు", "Kids")), ("parents", "/parents/", "👪", T(lang, "తల్లిదండ్రులకు", "Parents")),
             ("about", "/about/", "ℹ️", T(lang, "మా గురించి", "About")), ("search", "/search/", "🔍", T(lang, "వెతకండి", "Search"))]
     nav = "".join('<a href="%s%s"%s><span class="i">%s</span>%s</a>' % (pre, h, ' aria-current="page"' if k == tab else "", ic, n) for k, h, ic, n in tabs)
@@ -67,21 +66,20 @@ def page(lang, path, tab, title, desc, body):
     menu = "".join('<a href="%s">%s</a>' % (h, n) for h, n in (
         (pre + "/", "🏠 " + T(lang, "హోమ్", "Home")), (pre + "/kids/", "🧒 " + T(lang, "ఆటలు, నేర్చుకునే apps", "Games and learning apps")),
         (pre + "/parents/", "👪 " + T(lang, "తల్లిదండ్రులకు", "For parents")), (pre + "/about/", "ℹ️ " + T(lang, "మా గురించి", "About us")),
-        (pre + "/privacy/", "🔒 " + T(lang, "గోప్యత", "Privacy")), (other, "🌐 " + ("English" if te else "తెలుగు")),
+        (pre + "/privacy/", "🔒 " + T(lang, "గోప్యత", "Privacy")),
         ("https://www.prakamyam.com/", "🪔 " + T(lang, "ప్రాకామ్యం (పంచాంగం)", "Prakamyam (Panchangam)"))))
     return """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{base}{pre}{path}"><link rel="alternate" hreflang="te" href="{base}{path}"><link rel="alternate" hreflang="en" href="{base}/en{path}">
+<link rel="canonical" href="{base}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{base}/assets/img/logo-{lang}.webp">
 <meta name="theme-color" content="#FFD25E"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css"></head>
 <body><a class="skip" href="#main">{skip}</a>
-<header class="hd"><div class="in bar"><a class="brand" href="{pre}/"><img src="/assets/img/logo-{lang}-96.webp" alt="" width="44" height="44">{site}</a>
-<a class="lang" href="{other}" hreflang="{olang}" lang="{olang}">{oname}</a></div>
+<header class="hd"><div class="in bar"><a class="brand" href="{pre}/"><img src="/assets/img/logo-{lang}-96.webp" alt="" width="44" height="44">{site}</a></div>
 <nav class="in tabs" aria-label="{sec}">{nav}</nav></header>
 <main id="main" class="in">{body}</main>
-<footer class="ft"><div class="in"><p>© HERO పలక · {foot}</p><p><a href="{pre}/parents/">{par}</a> · <a href="{pre}/privacy/">{priv}</a> · <a href="https://www.prakamyam.com/">ప్రాకామ్యం</a></p></div></footer>
+<footer class="ft"><div class="in"><p>© HERO Palaka · {foot}</p><p><a href="{pre}/parents/">{par}</a> · <a href="{pre}/privacy/">{priv}</a> · <a href="https://www.prakamyam.com/">Prakamyam</a></p></div></footer>
 <button class="buddy" type="button" aria-label="{bud}"><img src="/assets/img/slate-smile.svg" alt=""></button><div class="buddy-say" role="status"></div>
 <dialog id="menu" class="menu"><h2>{more}</h2>{menu}<div class="row2"><button class="pb ln" data-close>✕ {close}</button></div></dialog>
 <dialog id="gate"><h2>🔒 {gh}</h2><p>{gp} <b id="gq"></b></p><input id="ga" inputmode="numeric" autocomplete="off"><div class="row2"><button class="pb ln" data-close>{no}</button><button class="pb" id="gok">{ok}</button></div></dialog>
@@ -99,7 +97,7 @@ $('#gok').onclick=()=>{{if(+$('#ga').value===+$('#gq').dataset.v){{$('#gate').cl
 </script>
 </body></html>
 """.format(lang=lang, title=html.escape(title), desc=html.escape(desc), base=BASE, pre=pre, path=path, body=body, skip=T(lang, "ముఖ్య భాగానికి", "Skip to content"),
-           site=T(lang, "హీరో పలక", "HERO Palaka"), other=other, olang="en" if te else "te", oname="English" if te else "తెలుగు",
+           site=T(lang, "హీరో పలక", "HERO Palaka"),
            sec=T(lang, "విభాగాలు", "Sections"), nav=nav, menu=menu, more=T(lang, "మరిన్ని", "More"), close=T(lang, "మూసేయండి", "Close"),
            foot=T(lang, "ప్రకటనలు లేవు, లాగిన్ లేదు – పిల్లల కోసం", "No ads, no login – made for children"),
            par=T(lang, "తల్లిదండ్రులకు", "For parents"), priv=T(lang, "గోప్యత", "Privacy"), bud=T(lang, "హీరో పలక", "Hero Palaka"),
@@ -124,7 +122,7 @@ def tiles_games(lang):
 
 
 def home(lang):
-    pre = "" if lang == "te" else "/en"
+    pre = ""
     b = """<section class="hello"><div class="bubble">{hi}</div><div class="stage"><img class="girl" src="/assets/img/sravani-wave.svg" alt="{sn}">
 <img class="pal" src="/assets/img/slate-smile.svg" alt="{pn}"></div></section>
 <div class="big"><a class="bigb k1" href="{pre}/kids/"><span class="i">🎮</span>{play}</a>{yt}
@@ -197,16 +195,16 @@ def privacy(lang):
 
 def main():
     pages = {"/": home, "/kids/": kids, "/parents/": parents, "/about/": about, "/search/": search, "/privacy/": privacy}
-    for old in ("videos", "games", "en/videos", "en/games"):
+    for old in ("videos", "games", "en"):
         shutil.rmtree(os.path.join(HERE, old), ignore_errors=True)
     urls = []
-    for lang in ("te", "en"):
+    for lang in ("en",):
         for path, fn in pages.items():
-            d = os.path.join(HERE, *([] if lang == "te" else ["en"]), *[p for p in path.split("/") if p])
+            d = os.path.join(HERE, *[p for p in path.split("/") if p])
             os.makedirs(d, exist_ok=True)
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
                 fh.write(fn(lang))
-            urls.append(BASE + ("" if lang == "te" else "/en") + path)
+            urls.append(BASE + path)
     with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
                  % "".join("<url><loc>%s</loc></url>\n" % u for u in urls))
