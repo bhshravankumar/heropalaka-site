@@ -39,7 +39,10 @@ SERIES = [  # key, icon, colour, te name, en name, te about, en about
 # the four doors on the home page – English first (owner, 15 Dec 2026); every activity will also get a classroom (big screen) mode and an A4 worksheet
 TRACKS = [  # slug, icon, colour, title, line, [(icon, name, about)]
     ("english", "🔤", 1, "English", "ABC, phonics and first words", [
-        ("✍️", "ABC Tracing", "Trace A–Z, big and small, with a finger"),
+        ("📏", "Lines", "Standing, sleeping and slanting lines – the first step to writing", "/english/tracing/lines/"),
+        ("〰️", "Curves & Circles", "Curves, circles, zigzags and waves", "/english/tracing/curves/"),
+        ("🅰️", "Capital Letters", "Trace A to Z with a finger", "/english/tracing/capital/"),
+        ("🔡", "Small Letters", "Trace a to z with a finger", "/english/tracing/small/"),
         ("🔊", "Phonics", "Tap a letter: hear its sound – A says /a/ as in apple"),
         ("👀", "First Words", "the, is, and … with pictures"),
         ("🎨", "Colours", "Learn the names of colours")]),
@@ -156,9 +159,15 @@ $('#gok').onclick=ok;$('#ga').onkeydown=e=>{{if(e.key==='Enter')ok()}};
 
 
 def cards(items, colour=None):
-    return '<div class="grid">' + "".join(
-        '<div class="game k%d"><span class="chip">Soon</span><span class="ic">%s</span><b>%s</b><small>%s</small></div>'
-        % (colour or (n % 5 + 1), ic, name, about) for n, (ic, name, about) in enumerate(items)) + "</div>"
+    out = []
+    for n, it in enumerate(items):
+        ic, name, about = it[:3]
+        k = colour or (n % 5 + 1)
+        if len(it) > 3:
+            out.append('<a class="game k%d" href="%s"><span class="chip new">Play</span><span class="ic">%s</span><b>%s</b><small>%s</small></a>' % (k, it[3], ic, name, about))
+        else:
+            out.append('<div class="game k%d"><span class="chip">Soon</span><span class="ic">%s</span><b>%s</b><small>%s</small></div>' % (k, ic, name, about))
+    return '<div class="grid">' + "".join(out) + "</div>"
 
 
 def doors():
@@ -186,6 +195,78 @@ def track(slug):
         if sl == slug:
             b = banner("%s %s" % (ic, title), line, (c + 1) % 5) + "<div class='in'>" + cards(items, c) + "</div>"
             return lambda lang: page(lang, "/%s/" % sl, "home", "%s – HERO Palaka" % title, "%s: %s. Free, no login." % (title, line), b)
+
+
+# ───────── the tracing slate: 4 pages (owner, 15 Dec 2026) – strokes are SVG paths in a 100×100 box, in writing order ─────────
+CAP_LINES = [(10, 0), (50, 1), (90, 0)]
+SMALL_LINES = [(10, 0), (44, 1), (78, 0), (98, 1)]
+LINES = [("Standing line", ["M50 10 L50 90"], "Start at the top, go down"), ("Sleeping line", ["M10 50 L90 50"], "Left to right"),
+         ("Slanting line", ["M25 10 L75 90"], "Top to bottom"), ("Slanting line", ["M75 10 L25 90"], "Top to bottom"),
+         ("Plus", ["M50 15 L50 85", "M15 50 L85 50"], ""), ("Cross", ["M20 20 L80 80", "M80 20 L20 80"], ""),
+         ("Steps", ["M15 20 L15 45 L45 45 L45 70 L75 70 L75 92"], ""), ("Square", ["M25 20 L25 80 L75 80 L75 20 L25 20"], "")]
+CURVES = [("Left curve", ["M65 10 Q10 50 65 90"], ""), ("Right curve", ["M35 10 Q90 50 35 90"], ""),
+          ("Cup curve", ["M15 30 Q50 105 85 30"], ""), ("Hill curve", ["M15 75 Q50 -5 85 75"], ""),
+          ("Circle", ["M50 12 A32 38 0 1 0 50 88 A32 38 0 1 0 50 12"], "Start at the top, go round"),
+          ("Zigzag", ["M8 30 L27 70 L46 30 L65 70 L84 30"], ""), ("Wave", ["M8 50 Q19 25 30 50 T52 50 T74 50 T96 50"], ""),
+          ("Spiral", ["M50 50 Q58 50 58 42 Q58 32 48 32 Q36 32 36 46 Q36 64 54 64 Q74 64 74 44 Q74 20 50 20"], "")]
+CAPS = {"A": ["M50 10 L20 90", "M50 10 L80 90", "M32 60 L68 60"], "B": ["M25 10 L25 90", "M25 10 L55 10 Q75 10 75 30 Q75 50 55 50 L25 50", "M25 50 L58 50 Q80 50 80 70 Q80 90 58 90 L25 90"],
+        "C": ["M78 25 A35 40 0 1 0 78 75"], "D": ["M25 10 L25 90", "M25 10 L45 10 Q80 10 80 50 Q80 90 45 90 L25 90"],
+        "E": ["M25 10 L25 90", "M25 10 L75 10", "M25 50 L65 50", "M25 90 L75 90"], "F": ["M25 10 L25 90", "M25 10 L75 10", "M25 50 L65 50"],
+        "G": ["M78 25 A35 40 0 1 0 80 65 L80 52 L58 52"], "H": ["M25 10 L25 90", "M75 10 L75 90", "M25 50 L75 50"],
+        "I": ["M50 10 L50 90", "M30 10 L70 10", "M30 90 L70 90"], "J": ["M40 10 L80 10", "M62 10 L62 70 Q62 90 42 90 Q26 90 24 74"],
+        "K": ["M25 10 L25 90", "M75 10 L25 55", "M38 45 L78 90"], "L": ["M25 10 L25 90 L75 90"],
+        "M": ["M20 90 L20 10", "M20 10 L50 60", "M50 60 L80 10", "M80 10 L80 90"], "N": ["M25 90 L25 10", "M25 10 L75 90", "M75 90 L75 10"],
+        "O": ["M50 10 A30 40 0 1 0 50 90 A30 40 0 1 0 50 10"], "P": ["M25 10 L25 90", "M25 10 L55 10 Q78 10 78 30 Q78 50 55 50 L25 50"],
+        "Q": ["M50 10 A30 40 0 1 0 50 90 A30 40 0 1 0 50 10", "M58 68 L80 92"], "R": ["M25 10 L25 90", "M25 10 L55 10 Q78 10 78 30 Q78 50 55 50 L25 50", "M45 50 L78 90"],
+        "S": ["M76 22 Q70 10 50 10 Q24 10 24 30 Q24 48 50 50 Q76 52 76 70 Q76 90 50 90 Q28 90 22 78"], "T": ["M20 10 L80 10", "M50 10 L50 90"],
+        "U": ["M25 10 L25 65 Q25 90 50 90 Q75 90 75 65 L75 10"], "V": ["M20 10 L50 90", "M50 90 L80 10"],
+        "W": ["M12 10 L30 90", "M30 90 L50 35", "M50 35 L70 90", "M70 90 L88 10"], "X": ["M22 10 L78 90", "M78 10 L22 90"],
+        "Y": ["M22 10 L50 50", "M78 10 L50 50", "M50 50 L50 90"], "Z": ["M22 10 L78 10 L22 90 L78 90"]}
+BOWL = "M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70"
+SMALLS = {"a": [BOWL, "M68 44 L68 78"], "b": ["M30 10 L30 78", "M30 61 Q30 44 50 44 Q70 44 70 61 Q70 78 50 78 Q30 78 30 61"],
+          "c": ["M68 50 Q60 44 50 44 Q30 44 30 61 Q30 78 50 78 Q60 78 68 72"], "d": [BOWL, "M68 10 L68 78"],
+          "e": ["M30 61 L70 61 Q70 44 50 44 Q30 44 30 61 Q30 78 50 78 Q62 78 68 72"], "f": ["M66 16 Q60 10 52 10 Q40 10 40 24 L40 78", "M28 44 L56 44"],
+          "g": [BOWL, "M68 44 L68 88 Q68 98 50 98 Q36 98 30 92"], "h": ["M30 10 L30 78", "M30 56 Q36 44 50 44 Q68 44 68 58 L68 78"],
+          "i": ["M50 44 L50 78", "M50 27 L50 31"], "j": ["M55 44 L55 88 Q55 98 42 98 Q32 98 28 92", "M55 27 L55 31"],
+          "k": ["M30 10 L30 78", "M66 44 L30 66", "M42 59 L68 78"], "l": ["M50 10 L50 78"],
+          "m": ["M22 44 L22 78", "M22 54 Q26 44 37 44 Q50 44 50 56 L50 78", "M50 56 Q52 44 64 44 Q78 44 78 56 L78 78"],
+          "n": ["M30 44 L30 78", "M30 56 Q36 44 50 44 Q68 44 68 58 L68 78"], "o": ["M50 44 Q30 44 30 61 Q30 78 50 78 Q70 78 70 61 Q70 44 50 44"],
+          "p": ["M30 44 L30 98", "M30 61 Q30 44 50 44 Q70 44 70 61 Q70 78 50 78 Q30 78 30 61"], "q": [BOWL, "M68 44 L68 98"],
+          "r": ["M34 44 L34 78", "M34 58 Q40 44 54 44 Q62 44 66 48"], "s": ["M66 48 Q60 44 50 44 Q34 44 34 53 Q34 61 50 61 Q66 61 66 70 Q66 78 50 78 Q38 78 32 73"],
+          "t": ["M48 18 L48 72 Q48 78 56 78 Q62 78 66 74", "M32 44 L64 44"], "u": ["M30 44 L30 64 Q30 78 48 78 Q68 78 68 62", "M68 44 L68 78"],
+          "v": ["M28 44 L50 78", "M50 78 L72 44"], "w": ["M16 44 L32 78", "M32 78 L50 50", "M50 50 L68 78", "M68 78 L84 44"],
+          "x": ["M30 44 L70 78", "M70 44 L30 78"], "y": ["M28 44 L50 78", "M72 44 L44 98"], "z": ["M30 44 L70 44 L30 78 L70 78"]}
+WORDS = dict(zip("abcdefghijklmnopqrstuvwxyz", "apple ball cat dog egg fish goat hat ink jug kite lion mango nest orange parrot queen rabbit sun tiger umbrella van watch box yak zebra".split()))
+TRACE_PAGES = [  # slug, tab label, title, lead, items, guide lines
+    ("lines", "Lines", "Lines", "Standing, sleeping and slanting lines – the first step to writing.",
+     [{"n": n, "s": st, "c": "│─╲╱+×⌐□"[k], "say": n} for k, (n, st, _h) in enumerate(LINES)], []),
+    ("curves", "Curves", "Curves & Circles", "Curves, circles, zigzags, waves and a spiral.",
+     [{"n": n, "s": st, "c": ["(", ")", "◡", "◠", "○", "⋀", "∿", "@"][k], "say": n} for k, (n, st, _h) in enumerate(CURVES)], []),
+    ("capital", "A B C", "Capital Letters", "Trace A to Z. Start at the green dot, follow the arrow.",
+     [{"n": L, "s": st, "c": L, "say": "%s. %s for %s" % (L, L, WORDS[L.lower()])} for L, st in CAPS.items()], CAP_LINES),
+    ("small", "a b c", "Small Letters", "Trace a to z on the lines, like in a notebook.",
+     [{"n": L, "s": st, "c": L, "say": "%s. %s for %s" % (L, L, WORDS[L])} for L, st in SMALLS.items()], SMALL_LINES),
+]
+
+
+def trace_page(slug):
+    for sl, tab, title, lead, items, lines in TRACE_PAGES:
+        if sl != slug:
+            continue
+        tabs = "".join('<a href="/english/tracing/%s/"%s>%s</a>' % (x[0], ' aria-current="page"' if x[0] == sl else "", x[1]) for x in TRACE_PAGES)
+        b = """<div class="in tr-top"><nav class="ttabs" aria-label="Tracing">{tabs}</nav><h1>✍️ {title}</h1><p class="lead">{lead}</p></div>
+<section class="trace"><div class="pick" role="toolbar" aria-label="Choose"></div>
+<div class="board"><div class="pal"><img src="/assets/img/slate-smile.svg" alt="Hero Palaka"><p id="hint" class="say" role="status"></p></div>
+<div class="sl"><canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
+<div id="done"><b>⭐ Well done!</b><button type="button" class="pb" id="next2">Next ›</button></div></div></div>
+<div class="tools"><button type="button" id="prev" aria-label="Previous">‹</button><span id="tname"></span><button type="button" id="next" aria-label="Next">›</button></div>
+<div class="tools2"><button type="button" id="show">👀 Show me</button><button type="button" id="again">↺ Again</button>
+<button type="button" id="full">🖥️ Classroom</button><button type="button" id="print">🖨️ Worksheet</button></div></section>
+<div id="sheet" aria-hidden="true"></div>
+<script>window.TRACE={data};</script><script src="/assets/trace.js" defer></script>""".format(
+            tabs=tabs, title=title, lead=lead, data=json.dumps({"items": items, "lines": [list(x) for x in lines]}, ensure_ascii=False))
+        return lambda lang: page(lang, "/english/tracing/%s/" % sl, "home", "%s tracing for kids – free – HERO Palaka" % title,
+                                 "%s %s Free tracing for kids on phone, tablet or classroom screen, with a printable worksheet. No login." % (title + ":", lead), b)
 
 
 def schools(lang):
@@ -225,12 +306,12 @@ def about(lang):
 
 
 def search(lang):
-    items = [{"ic": ic, "t": n, "s": a + " · " + title} for sl, _i, c, title, line, its in TRACKS for ic, n, a in its]
+    items = [{"ic": it[0], "t": it[1], "s": it[2] + " · " + title, "u": it[3] if len(it) > 3 else ""} for sl, _i, c, title, line, its in TRACKS for it in its]
     items += [{"ic": ic, "t": n, "s": a + " · Worksheet"} for ic, n, a, c in WORKSHEETS]
     b = banner("Search", "Find a game.", 3) + """<div class="in"><input id="q" type="search" placeholder="e.g. ABC, counting, Telugu, rhymes" autocomplete="off" aria-label="Search">
 <div class="res grid" id="res"></div>
 <script>const IT={items};function show(){{const q=document.getElementById('q').value.trim().toLowerCase();document.getElementById('res').innerHTML=IT.filter(x=>!q||(x.t+' '+x.s).toLowerCase().includes(q)).map((x,i)=>
-'<div class="game k'+(i%5+1)+'"><span class="chip">Soon</span><span class="ic">'+x.ic+'</span><b>'+x.t+'</b><small>'+x.s+'</small></div>').join('')||'<p class="lead">Nothing yet – try another word.</p>'}}
+'<'+(x.u?'a href="'+x.u+'"':'div')+' class="game k'+(i%5+1)+'"><span class="chip'+(x.u?' new">Play':'">Soon')+'</span><span class="ic">'+x.ic+'</span><b>'+x.t+'</b><small>'+x.s+'</small></'+(x.u?'a':'div')+'>').join('')||'<p class="lead">Nothing yet – try another word.</p>'}}
 document.getElementById('q').oninput=show;show();</script></div>""".format(items=json.dumps(items, ensure_ascii=False))
     return page(lang, "/search/", "search", "Search – HERO Palaka", "Search HERO Palaka games.", b)
 
@@ -245,6 +326,7 @@ def privacy(lang):
 def main():
     pages = {"/": home, "/parents/": parents, "/about/": about, "/search/": search, "/privacy/": privacy, "/schools/": schools}
     pages.update({"/%s/" % t[0]: track(t[0]) for t in TRACKS})
+    pages.update({"/english/tracing/%s/" % t[0]: trace_page(t[0]) for t in TRACE_PAGES})
     for old in ("videos", "games", "en", "kids"):
         shutil.rmtree(os.path.join(HERE, old), ignore_errors=True)
     for n in range(5):                                 # the playroom strips (repeat across any screen width)
