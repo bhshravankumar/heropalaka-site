@@ -13,6 +13,13 @@
   let PROG = {}, LAST = null; try { PROG = JSON.parse(localStorage.getItem('hp-prog') || '{}'); LAST = JSON.parse(localStorage.getItem('hp-last') || 'null'); } catch (_) {}
   const cont = $('#carry'); if (cont && LAST) { cont.href = LAST.u; cont.querySelector('b').textContent = 'Carry on: ' + LAST.t; cont.querySelector('small').textContent = 'Last time: ' + LAST.n; cont.hidden = false; }
   document.querySelectorAll('[data-prog]').forEach(c => { const [k, n] = c.dataset.prog.split('/'); const d = (PROG[k] || []).length; if (d) { const ch = c.querySelector('.chip'); ch.textContent = d >= +n ? '✓ Done' : '⭐ ' + d + '/' + n; ch.classList.add('new'); } });
+  document.querySelectorAll('.door[data-keys]').forEach(d => { const n = d.dataset.keys.split(',').filter(Boolean).reduce((a, k) => a + (PROG[k] || []).length, 0);
+    if (n) d.querySelector('.dch').textContent = '⭐ ' + n; });
+  const pl = $('#myprog .plist'); if (pl) {
+    const L = [['lines', 'Lines', 8], ['curves', 'Curves & Circles', 8], ['capital', 'Capital letters', 26], ['small', 'Small letters', 26], ['pairs', 'Big and small together', 52], ['digits', 'Numbers 0–9', 10], ['count', 'Count with Hero', 20]];
+    pl.innerHTML = L.map(([k, t, n]) => { const d = Math.min((PROG[k] || []).length, n); return `<div class="prow"><span>${t}</span><span class="pb2"><i style="width:${100 * d / n}%"></i></span><b>${d}/${n}</b></div>`; }).join('');
+    $('#pclear').onclick = () => { if (confirm('Clear all stars on this device?')) { try { localStorage.removeItem('hp-prog'); localStorage.removeItem('hp-last'); } catch (_) {} location.reload(); } };
+  }
   // a grown-ups' sum: before YouTube (unless the grown-ups switched it off) and before the settings
   let then = null;
   function ask(fn) { const x = 3 + Math.floor(Math.random() * 7), y = 4 + Math.floor(Math.random() * 6); then = fn;

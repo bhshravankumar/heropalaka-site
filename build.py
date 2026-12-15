@@ -48,8 +48,8 @@ TRACKS = [  # slug, icon, colour, title, line, [(icon, name, about)]
         ("👀", "First Words", "the, is, and … with pictures"),
         ("🎨", "Colours", "Learn the names of colours")]),
     ("numbers", "🔢", 3, "Numbers", "Counting, numbers and shapes", [
-        ("🥭", "Count with Hero", "Count mangoes and stars, 1 to 20"),
-        ("✏️", "Number Tracing", "Trace 0–9 with a finger"),
+        ("✏️", "Numbers 0–9", "Trace 0 to 9 with a finger", "/numbers/tracing/digits/"),
+        ("🥭", "Count with Hero", "Tap to count mangoes, stars and more – 1 to 20", "/numbers/count/"),
         ("🔺", "Shapes", "Circle, square, triangle – find them all"),
         ("🌑", "Shadow Match", "Drag each picture to its shadow")]),
     ("stories", "🎵", 4, "Stories & Songs", "Rhymes, picture stories and a memory game", [
@@ -157,7 +157,7 @@ def page(lang, path, tab, title, desc, body):
 <script src="/assets/site.js"></script>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, yt=yt("channel"), cells="".join(cells),
-           bodycls=' class="app"' if 'class="trace"' in body else "")
+           bodycls=' class="app"' if 'class="trace' in body else "")
 
 
 def cards(items, colour=None):
@@ -167,7 +167,7 @@ def cards(items, colour=None):
         k = colour or (n % 5 + 1)
         if len(it) > 3:
             key = it[3].rstrip("/").split("/")[-1]
-            cnt = {"lines": 8, "curves": 8, "capital": 26, "small": 26, "pairs": 52}.get(key)
+            cnt = {"lines": 8, "curves": 8, "capital": 26, "small": 26, "pairs": 52, "digits": 10, "count": 20}.get(key)
             out.append(('<a class="game k%d" href="%s"' + (' data-prog="%s/%d"' % (key, cnt) if cnt else "") + '><span class="chip new">Play</span><span class="ic">%s</span><b>%s</b><small>%s</small></a>') % (k, it[3], ic, name, about))
         else:
             out.append('<div class="game k%d"><span class="chip">Soon</span><span class="ic">%s</span><b>%s</b><small>%s</small></div>' % (k, ic, name, about))
@@ -176,8 +176,8 @@ def cards(items, colour=None):
 
 def doors():
     return '<div class="doors">' + "".join(
-        '<a class="door k%d" href="/%s/"><span class="ic">%s</span><span><b>%s</b><small>%s</small></span><span class="go">›</span></a>'
-        % (c, slug, ic, title, line) for slug, ic, c, title, line, items in TRACKS) + "</div>"
+        '<a class="door k%d" href="/%s/" data-keys="%s"><span class="ic">%s</span><span><b>%s</b><small>%s</small></span><span class="dch"></span><span class="go">›</span></a>'
+        % (c, slug, ",".join(it[3].rstrip("/").split("/")[-1] for it in items if len(it) > 3), ic, title, line) for slug, ic, c, title, line, items in TRACKS) + "</div>"
 
 
 def sheets():
@@ -297,7 +297,7 @@ TRACE_PAGES = [  # slug, tab label, title, lead, items, guide lines
      [{"n": n, "s": st, "svg": 1, "say": n} for k, (n, st, _h) in enumerate(LINES)], []),
     ("curves", "2 Curves", "Curves & Circles", "Curves, circles, zigzags, waves and a spiral.",
      [{"n": n, "s": st, "svg": 1, "say": n} for k, (n, st, _h) in enumerate(CURVES)], []),
-    ("capital", "3 ABC", "Capital Letters", "Trace A to Z. Start at the green dot, follow the arrow.",
+    ("capital", "3 ABC", "Capital Letters", "Trace A to Z. Start where Hero sits, follow the arrows.",
      [{"n": L, "s": st, "c": L, "say": "%s. %s for %s" % (L, L, WORDS[L.lower()])} for L, st in CAPS.items()], CAP_LINES),
     ("small", "4 abc", "Small Letters", "Trace a to z on the lines, like in a notebook.",
      [{"n": L, "s": st, "c": L, "say": "%s. %s for %s" % (L, L, WORDS[L])} for L, st in SMALLS.items()], SMALL_LINES),
@@ -307,12 +307,13 @@ TRACE_PAGES = [  # slug, tab label, title, lead, items, guide lines
 ]
 
 
-def trace_page(slug):
-    for sl, tab, title, lead, items, lines in TRACE_PAGES:
+def trace_page(slug, PAGES=None, base="/english/tracing/"):
+    PAGES = PAGES or TRACE_PAGES
+    for sl, tab, title, lead, items, lines in PAGES:
         if sl != slug:
             continue
-        tabs = "".join('<a href="/english/tracing/%s/" data-lv="%s" data-n="%d"%s>%s</a>' % (x[0], x[0], len(x[4]), ' aria-current="page"' if x[0] == sl else "", x[1]) for x in TRACE_PAGES)
-        order = [x[0] for x in TRACE_PAGES]
+        tabs = "".join('<a href="%s%s/" data-lv="%s" data-n="%d"%s>%s</a>' % (base, x[0], x[0], len(x[4]), ' aria-current="page"' if x[0] == sl else "", x[1]) for x in PAGES)
+        order = [x[0] for x in PAGES]
         nxt = order[order.index(sl) + 1] if order.index(sl) + 1 < len(order) else ""
         for it in items:
             it["tip"] = TIPS.get(it["n"], "")
@@ -342,10 +343,46 @@ def trace_page(slug):
 <div class="row2"><button class="pb ln" type="button" data-x>Stay here</button>{nextbtn}</div></dialog>
 <script>window.TRACE={data};</script><script src="/assets/trace.js" defer></script>""".format(
             tabs=tabs, title=title, lead=lead, grown=grown,
-            nextbtn=('<a class="pb" href="/english/tracing/%s/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Next level ›</a>' % nxt) if nxt else '<a class="pb" href="/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">More games ›</a>',
+            nextbtn=('<a class="pb" href="' + base + '%s/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Next level ›</a>' % nxt) if nxt else '<a class="pb" href="/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">More games ›</a>',
             data=json.dumps({"key": sl, "level": order.index(sl) + 1, "items": items, "lines": [list(x) for x in lines]}, ensure_ascii=False))
-        return lambda lang: page(lang, "/english/tracing/%s/" % sl, "home", "%s tracing for kids – free – HERO Palaka" % title,
+        return lambda lang: page(lang, base + "%s/" % sl, "home", "%s tracing for kids – free – HERO Palaka" % title,
                                  "%s %s Free tracing for kids on phone, tablet or classroom screen, with a printable worksheet. No login." % (title + ":", lead), b)
+
+
+# ───────── Numbers (owner, 15 Dec 2026): 0–9 on the same tracing road, and a counting game ─────────
+DIGITS = {"0": ["M50 10 A28 40 0 1 0 50 90 A28 40 0 1 0 50 10"], "1": ["M36 24 L50 10 L50 90"],
+          "2": ["M28 28 Q32 10 50 10 Q72 10 72 30 Q72 46 28 90 L74 90"],
+          "3": ["M28 20 Q40 10 52 10 Q72 10 72 28 Q72 48 50 48 Q74 48 74 70 Q74 90 50 90 Q34 90 26 80"],
+          "4": ["M44 10 L28 62 L76 62", "M62 30 L62 90"],
+          "5": ["M32 10 L30 46 Q40 40 50 40 Q74 40 74 64 Q74 90 50 90 Q34 90 26 80", "M32 10 L72 10"],
+          "6": ["M66 14 Q56 10 50 10 Q26 12 26 56 Q26 90 50 90 Q74 90 74 68 Q74 46 50 46 Q30 46 27 62"],
+          "7": ["M26 10 L74 10 L40 90"],
+          "8": ["M50 10 Q28 10 28 28 Q28 46 50 50 Q74 54 74 70 Q74 90 50 90 Q26 90 26 70 Q26 54 50 50 Q72 46 72 28 Q72 10 50 10"],
+          "9": ["M72 28 Q70 10 50 10 Q28 10 28 30 Q28 50 50 50 Q70 50 72 32 L72 90"]}
+NUM_WORDS = "zero one two three four five six seven eight nine".split()
+TIPS.update({"0": "Start at the top, go round to the left, all the way back.", "1": "A little slant up to the top, then straight down.",
+             "2": "Round the top like a hook, slide down, then across the bottom.", "3": "Round to the middle, round again to the bottom.",
+             "4": "Down and across, then a line down through it.", "5": "Down, round the tummy; then a hat on top.",
+             "6": "Down round the big curve, close the loop at the bottom.", "7": "Across the top, then a long slide down.",
+             "8": "From the top: like an S down, then back up to the top – one line.", "9": "Round to the left like a small circle, then straight down."})
+GROWN["digits"] = ("Numbers are written from the top, like letters. Say the short line under the slate while your child traces. "
+                   "Once a number is easy, count real things together – spoons, steps, buttons – and write the number.")
+NUMBER_PAGES = [("digits", "Numbers 0–9", "Numbers 0–9", "Trace 0 to 9. Start where Hero sits, follow the road.",
+                 [{"n": d, "s": st, "c": d, "say": "%s. %s" % (d, NUM_WORDS[int(d)])} for d, st in DIGITS.items()], CAP_LINES)]
+
+
+def count_page(lang):
+    b = """<div class="in tr-top"><nav class="ttabs" aria-label="Numbers"><a class="home" href="/" aria-label="Home">🏠</a><a href="/numbers/tracing/digits/">Numbers 0–9</a><a href="/numbers/count/" aria-current="page">Count</a></nav>
+<h1>🥭 Count with Hero</h1><p class="lead">Tap each one to count it, then pick the number.</p></div>
+<section class="trace count"><p id="tstat" class="tstat"></p><div class="lvlpick" role="toolbar" aria-label="How many"><button type="button" data-max="5">1–5</button><button type="button" data-max="10">1–10</button><button type="button" data-max="20">1–20</button></div>
+<div class="sl paper cbox"><div id="things" aria-live="polite"></div><p id="hint" class="chalk"></p><div id="burst" aria-hidden="true"></div></div>
+<div class="answers" id="answers" hidden></div><div class="prog"><span id="pbar"><i></i></span><b id="pcount"></b></div>
+<div class="tools2"><button type="button" id="again" title="New round">↺<span> New round</span></button></div></section>
+<section class="in grown"><h2>For grown-ups: how we teach this</h2><p>Children first touch each thing once while saying the number – one touch, one number. The last number said is how many there are.
+Then they find that number. Start with 1–5; move to 1–10 and 1–20 when it feels easy. Count real things at home the same way.</p></section>
+<script src="/assets/count.js" defer></script>"""
+    return page(lang, "/numbers/count/", "home", "Count with Hero – counting game for kids 1 to 20 – HERO Palaka",
+                "A calm counting game for young children: tap each thing to count, then pick the number. 1–5, 1–10, 1–20. Free, no login.", b)
 
 
 def schools(lang):
@@ -372,6 +409,8 @@ def parents(lang):
 <li>A grown-ups-only question before anything that opens YouTube</li><li>Made for phones and tablets</li></ul></section>
 <section class="card"><h2>A few tips</h2><ul class="ok"><li>With young children, sit and play together – learning together sticks</li>
 <li>Short sessions with breaks work best; outdoor play matters too</li><li>Print a worksheet – practice without a screen</li></ul></section>
+<section class="card" id="myprog"><h2>⭐ Your child's progress</h2><p class="sm">Kept on this device only.</p><div class="plist"></div>
+<button type="button" class="pb ln" id="pclear" style="padding:0 16px;margin-top:10px">Start again (clear stars)</button></section>
 <h2 class="sec">🖨️ Worksheets</h2><p class="lead">Free A4 sheets to print at home.</p>""" + sheets() + "</div>"
     return page(lang, "/parents/", "parents", "For parents – HERO Palaka", "How HERO Palaka works and tips for using it with your child.", b)
 
@@ -406,6 +445,8 @@ def main():
     pages = {"/": home, "/parents/": parents, "/about/": about, "/search/": search, "/privacy/": privacy, "/schools/": schools}
     pages.update({"/%s/" % t[0]: track(t[0]) for t in TRACKS})
     pages.update({"/english/tracing/%s/" % t[0]: trace_page(t[0]) for t in TRACE_PAGES})
+    pages.update({"/numbers/tracing/%s/" % t[0]: trace_page(t[0], NUMBER_PAGES, "/numbers/tracing/") for t in NUMBER_PAGES})
+    pages["/numbers/count/"] = count_page
     for old in ("videos", "games", "en", "kids"):
         shutil.rmtree(os.path.join(HERE, old), ignore_errors=True)
     for n in range(5):                                 # the playroom strips (repeat across any screen width)

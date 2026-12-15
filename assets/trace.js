@@ -47,7 +47,7 @@
     const on = document.querySelector('.pick button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
     try { localStorage.setItem('hp-last', JSON.stringify({ u: location.pathname + '#' + idx, t: document.querySelector('.tr-top h1').textContent.replace('✍️', '').trim(), n: it.n })); } catch (_) {}
     status(); const tn = $('#tipn'), tt = $('#tipt'); if (tn) { tn.textContent = it.n + ':'; tt.textContent = it.tip || ''; }
-    face(''); say(it.say || it.n, false); hint('Start at the green dot ' + (strokes.length > 1 ? '– 1, then 2…' : '') + ' 👆'); draw();
+    face(''); say(it.say || it.n, false); hint('Start where Hero sits ' + (strokes.length > 1 ? '– line 1, then 2…' : '') + ' 👆'); draw();
     cv.classList.remove('in'); void cv.offsetWidth; cv.classList.add('in');
     clearTimeout(load.t); if ((SET.demo || SET.level === 'easy') && !calm) load.t = setTimeout(() => show(true), 650);
   }
@@ -110,7 +110,7 @@
     e.preventDefault(); cv.setPointerCapture(e.pointerId); stopDemo(); voiced = true; touched = true;
     if (cur >= strokes.length) return; drawing = true; ink.push([at(e)]);
     if (strokes[cur].dot && near(at(e), strokes[cur].pts[0])) { move(e); return; }
-    if (prog === 0 && !near(at(e), strokes[cur].pts[0])) hint('Start at the green dot 🟢');
+    if (prog === 0 && !near(at(e), strokes[cur].pts[0])) hint('Start where Hero sits 👆');
   });
   cv.addEventListener('pointermove', move);
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { drawing = false; }));
@@ -146,11 +146,11 @@
   function show(auto) {                     // the way to write it: a pen draws each line in order, along the arrows
     if (cur >= strokes.length || (auto === true && touched)) return;
     stopDemo(); if (auto !== true) { voiced = true; say(D.items[idx].say || D.items[idx].n, true); }
-    if (calm) { hint('Follow the arrows from the green dot'); return; }
+    if (calm) { hint('Follow the arrows from Hero'); return; }
     const all = strokes.slice(cur); let k = 0, i = 0, wait = 0; hint('Watch how to write it 👀'); face('wow');
     const step = () => {
       if (wait > 0) { wait--; demo.t = requestAnimationFrame(step); return; }
-      if (k >= all.length) { demo.end = (demo.end || 0) + 1; if (demo.end > 30) { demo = null; draw(); face(''); hint('Your turn! Start at the green dot 👆'); return; } demo.t = requestAnimationFrame(step); draw(); return; }
+      if (k >= all.length) { demo.end = (demo.end || 0) + 1; if (demo.end > 30) { demo = null; draw(); face(''); hint('Your turn! Start where Hero sits 👆'); return; } demo.t = requestAnimationFrame(step); draw(); return; }
       demo = Object.assign(demo || {}, { k: k + cur, i: i, p: all[k].pts[i] }); i += 1;
       if (i >= all[k].pts.length) { k++; i = 0; wait = 18; }
       draw(); demo.t = requestAnimationFrame(step);
