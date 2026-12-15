@@ -236,3 +236,39 @@ h2.sec{margin:26px 0 4px}
 @media (prefers-reduced-motion:reduce){.friend.yay .me{animation:none}}
 @media (max-width:560px){.app .tools2{padding-right:0}.app .crayons{padding-right:0}.app .crayons button{width:28px;height:28px}}
 .chalk{transition:opacity .4s}.chalk.gone{opacity:0}#done.on~.chalk,#done.on+.chalk{opacity:0}
+/* the name, coloured like the channel picture */
+.word{font-family:ui-rounded,'Arial Rounded MT Bold','Nunito','Segoe UI',system-ui,sans-serif;font-weight:900;font-size:24px;letter-spacing:.5px;white-space:nowrap;
+  paint-order:stroke fill;-webkit-text-stroke:5px #fff;text-shadow:0 2px 0 #3a2a6a,0 3px 4px rgba(0,0,0,.18)}
+.word i{font-style:normal}
+.word i:nth-child(1){color:#E8445A}.word i:nth-child(2){color:#F79A1E}.word i:nth-child(3){color:#2FB463}.word i:nth-child(4){color:#2C8CEB}
+.word i:nth-child(n+5){color:#8E44D9}
+@supports not (paint-order:stroke){.word{-webkit-text-stroke:0}}
+@media (max-width:560px){.word{font-size:19px;-webkit-text-stroke:4px #fff}}
+.app .word{font-size:18px}
+/* levels, stars, progress */
+.ttabs a.lvok:after{content:" ✓";color:#2FB463;font-weight:900}
+.ttabs a[aria-current].lvok:after{color:#B7F5C9}
+.pick button{position:relative}
+.pick button svg{width:26px;height:26px;display:block;margin:auto}
+.pick button.got:after{content:"⭐";position:absolute;top:-7px;right:-5px;font-size:13px}
+.prog{display:flex;align-items:center;gap:8px;max-width:420px;margin:8px auto 0;padding:0 8px}
+#pbar{flex:1;height:8px;border-radius:99px;background:#EFE6D2;overflow:hidden}#pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFC83D,#F79A1E);border-radius:99px;transition:width .5s}
+#pcount{font-size:14px;white-space:nowrap}
+.cert{text-align:center;border:3px dashed #F4B740;border-radius:16px;padding:12px;background:#FFFBEA}
+.cert .big{font-size:54px;margin:0;line-height:1;animation:hop 1s ease-out 2}.cert .stars{font-size:15px;line-height:1.5;word-break:break-all}
+/* crayon change shows at once */
+.sl.tint{animation:tint .6s ease-out}
+@keyframes tint{0%{box-shadow:0 0 0 0 var(--tint)}40%{box-shadow:0 0 0 8px var(--tint)}100%{box-shadow:0 0 0 0 transparent}}
+.sl.slate.tint{animation:tint .6s ease-out}
+.crayons button.boing{animation:boing .4s ease-out}
+@keyframes boing{40%{transform:scale(1.45)}100%{transform:scale(1.22)}}
+/* for grown-ups, below the game */
+.grown{margin-top:22px;padding-top:6px;border-top:1px solid var(--line);font-size:16px}
+.grown h2{font-size:18px}
+.grown .now{background:#FFF6DA;border-radius:12px;padding:10px 12px}
+.grown details{margin-top:10px;color:var(--mute);font-size:14.5px}.grown summary{cursor:pointer;font-weight:700}
+@media (prefers-reduced-motion:reduce){.sl.tint,.crayons button.boing,.cert .big{animation:none}}
+.ttabs a{white-space:nowrap}
+@media (max-width:560px){.yt .who{display:flex}.yt .who b{display:none}.yt .who small{font-size:12px;color:var(--ink);font-weight:700}.yt{gap:6px;padding:4px 10px 4px 5px}
+  .word{font-size:17px;-webkit-text-stroke:3.5px #fff}.brand{gap:6px}.brand img{width:36px;height:36px}.bar{gap:8px}.cog{width:36px;height:36px;font-size:17px}
+  .app .ttabs a{padding:5px 9px;font-size:13px}}

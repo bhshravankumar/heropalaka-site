@@ -136,7 +136,7 @@ def page(lang, path, tab, title, desc, body):
 <meta name="theme-color" content="#FFDA6E"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css"></head>
 <body{bodycls}><a class="skip" href="#main">Skip to content</a>
-<header class="hd"><div class="in bar"><a class="brand" href="/"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46">HERO Palaka</a>
+<header class="hd"><div class="in bar"><a class="brand" href="/"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46"><span class="word" aria-label="HERO Palaka"><i>H</i><i>E</i><i>R</i><i>O</i> <i>P</i><i>a</i><i>l</i><i>a</i><i>k</i><i>a</i></span></a>
 <a class="yt" href="{yt}" data-gate rel="noopener" aria-label="HERO Palaka on YouTube"><span class="play"></span><span class="who"><b>HERO Palaka</b><small>on YouTube</small></span></a><button type="button" class="cog" id="cog" aria-label="Settings for grown-ups" title="Settings for grown-ups">⚙️</button></div></header>
 <main id="main">{body}<p class="ft in">© HERO Palaka · No login · No sign-ups · No subscriptions</p></main>
 <nav class="dock" aria-label="Sections"><div class="in">{cells}</div></nav>
@@ -216,12 +216,12 @@ CAPS = {"A": ["M50 10 L20 90", "M50 10 L80 90", "M32 60 L68 60"], "B": ["M25 10 
         "G": ["M78 25 A35 40 0 1 0 80 65 L80 52 L58 52"], "H": ["M25 10 L25 90", "M75 10 L75 90", "M25 50 L75 50"],
         "I": ["M50 10 L50 90", "M30 10 L70 10", "M30 90 L70 90"], "J": ["M40 10 L80 10", "M62 10 L62 70 Q62 90 42 90 Q26 90 24 74"],
         "K": ["M25 10 L25 90", "M75 10 L25 55", "M38 45 L78 90"], "L": ["M25 10 L25 90 L75 90"],
-        "M": ["M20 90 L20 10", "M20 10 L50 60", "M50 60 L80 10", "M80 10 L80 90"], "N": ["M25 90 L25 10", "M25 10 L75 90", "M75 90 L75 10"],
+        "M": ["M20 10 L20 90", "M20 10 L50 60 L80 10 L80 90"], "N": ["M25 10 L25 90", "M25 10 L75 90 L75 10"],
         "O": ["M50 10 A30 40 0 1 0 50 90 A30 40 0 1 0 50 10"], "P": ["M25 10 L25 90", "M25 10 L55 10 Q78 10 78 30 Q78 50 55 50 L25 50"],
         "Q": ["M50 10 A30 40 0 1 0 50 90 A30 40 0 1 0 50 10", "M58 68 L80 92"], "R": ["M25 10 L25 90", "M25 10 L55 10 Q78 10 78 30 Q78 50 55 50 L25 50", "M45 50 L78 90"],
         "S": ["M76 22 Q70 10 50 10 Q24 10 24 30 Q24 48 50 50 Q76 52 76 70 Q76 90 50 90 Q28 90 22 78"], "T": ["M20 10 L80 10", "M50 10 L50 90"],
-        "U": ["M25 10 L25 65 Q25 90 50 90 Q75 90 75 65 L75 10"], "V": ["M20 10 L50 90", "M50 90 L80 10"],
-        "W": ["M12 10 L30 90", "M30 90 L50 35", "M50 35 L70 90", "M70 90 L88 10"], "X": ["M22 10 L78 90", "M78 10 L22 90"],
+        "U": ["M25 10 L25 65 Q25 90 50 90 Q75 90 75 65 L75 10"], "V": ["M20 10 L50 90 L80 10"],
+        "W": ["M12 10 L30 90 L50 35 L70 90 L88 10"], "X": ["M22 10 L78 90", "M78 10 L22 90"],
         "Y": ["M22 10 L50 50", "M78 10 L50 50", "M50 50 L50 90"], "Z": ["M22 10 L78 10 L22 90 L78 90"]}
 BOWL = "M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70"
 SMALLS = {"a": ["M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70 L68 44 L68 78"], "b": ["M30 10 L30 78 L30 62 Q34 44 50 44 Q70 44 70 61 Q70 78 50 78 Q38 78 30 72"],
@@ -235,17 +235,66 @@ SMALLS = {"a": ["M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70 L68 
           "p": ["M30 44 L30 98 L30 62 Q34 44 50 44 Q70 44 70 61 Q70 78 50 78 Q38 78 30 72"], "q": ["M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70 L68 44 L68 98"],
           "r": ["M34 44 L34 78 L34 60 Q40 44 54 44 Q62 44 66 48"], "s": ["M66 48 Q60 44 50 44 Q34 44 34 53 Q34 61 50 61 Q66 61 66 70 Q66 78 50 78 Q38 78 32 73"],
           "t": ["M48 18 L48 72 Q48 78 56 78 Q62 78 66 74", "M32 44 L64 44"], "u": ["M30 44 L30 64 Q30 78 48 78 Q68 78 68 62 L68 44 L68 78"],
-          "v": ["M28 44 L50 78", "M50 78 L72 44"], "w": ["M16 44 L32 78", "M32 78 L50 50", "M50 50 L68 78", "M68 78 L84 44"],
+          "v": ["M28 44 L50 78 L72 44"], "w": ["M16 44 L32 78 L50 50 L68 78 L84 44"],
           "x": ["M30 44 L70 78", "M70 44 L30 78"], "y": ["M28 44 L50 78", "M72 44 L44 98"], "z": ["M30 44 L70 44 L30 78 L70 78"]}
 WORDS = dict(zip("abcdefghijklmnopqrstuvwxyz", "apple ball cat dog egg fish goat hat ink jug kite lion mango nest orange parrot queen rabbit sun tiger umbrella van watch box yak zebra".split()))
+TIPS = {  # how to say it while the child writes – our own words
+    "Standing line": "Start at the top, go straight down.", "Sleeping line": "Start at the left, go straight across.",
+    "Slanting line": "Start at the top, slide down at a slant.", "Plus": "Down first, then across.", "Cross": "Two slides from the top: one each way.",
+    "Steps": "Down, across, down, across – one line.", "Square": "Down, across, up, back – one line, back to the start.",
+    "Left curve": "Start at the top, bend round to the left, end at the bottom.", "Right curve": "Start at the top, bend round to the right, end at the bottom.",
+    "Cup curve": "Down into the cup and up the other side.", "Hill curve": "Up over the hill and down the other side.",
+    "Circle": "Start at the top, go round to the left, all the way back to the top.", "Zigzag": "Down, up, down, up – sharp corners.",
+    "Wave": "Over and under, like water.", "Spiral": "Start in the middle and go round and round, getting bigger.",
+    "A": "From the top: slide down left. Back to the top: slide down right. Then across the middle.", "B": "Big line down. Back to the top: a small bump to the middle, then a bigger bump to the bottom.",
+    "C": "Start near the top right, curve round to the left, stop at the bottom right.", "D": "Big line down. Back to the top: one big curve round to the bottom.",
+    "E": "Big line down, then three lines across: top, middle, bottom.", "F": "Big line down, then two lines across: top and middle.",
+    "G": "Curve round like a C, go up a little, then a short line in.", "H": "Line down, another line down, then across the middle.",
+    "I": "Line down the middle, then across the top and across the bottom.", "J": "Across the top, then down and curl round at the bottom.",
+    "K": "Big line down. Then slant in to the middle and slant out to the bottom – one line.", "L": "Line down, then across the bottom – no lifting.",
+    "M": "Big line down. Back to the top: slide down to the middle, up to the top, and big line down.", "N": "Big line down. Back to the top: slide down, then straight up.",
+    "O": "Start at the top, go round to the left, all the way back to the top.", "P": "Big line down. Back to the top: a bump to the middle.",
+    "Q": "Round like an O, then a little line out at the bottom.", "R": "Big line down, a bump to the middle, then a slant to the bottom.",
+    "S": "Start at the top right: curve left, then curve right – like a snake.", "T": "Across the top, then a line down the middle.",
+    "U": "Down, curve round at the bottom, and up.", "V": "Slide down, slide up – one line.", "W": "Down, up, down, up – one line.",
+    "X": "Two slides from the top that cross in the middle.", "Y": "Two short slides that meet in the middle, then a line down.", "Z": "Across, slide back down, across – one line.",
+    "a": "Start like a c, go up, come straight down – one line.", "b": "Tall line down, back up, round the tummy – one line.",
+    "c": "Start just under the top line, curve round to the left and stop.", "d": "Start like a c, go up tall, come back down – one line.",
+    "e": "Across the middle, then curve round like a c.", "f": "Start with a hook at the top, come down, then a little line across.",
+    "g": "Start like a c, go up, come down below the line and curl.", "h": "Tall line down, back up and over the hill – one line.",
+    "i": "Small line down, then the dot on top.", "j": "Down below the line and curl, then the dot on top.",
+    "k": "Tall line down. Then in and out – one line.", "l": "One tall line down.",
+    "m": "Down, up and over one hill, up and over the second hill – one line.", "n": "Down, back up and over the hill – one line.",
+    "o": "Start at the top, go round to the left, all the way back.", "p": "Down below the line, back up, round the tummy – one line.",
+    "q": "Start like a c, go up, come down below the line.", "r": "Down, back up and a little bend over.",
+    "s": "Start at the top: curve left, then curve right – a little snake.", "t": "Tall-ish line down with a curl, then a line across.",
+    "u": "Down, round the bottom, up, and straight down – one line.", "v": "Slide down, slide up – one line.",
+    "w": "Down, up, down, up – one line.", "x": "Two slides that cross.", "y": "A short slide in, then a long slide down below the line.",
+    "z": "Across, slide back down, across – one line.",
+}
+GROWN = {  # what each level is about, for grown-ups, below the game
+    "lines": ("Lines come before letters. Every letter is made of straight lines and curves, so children first practise the main moves: "
+              "down from the top, across from the left, and slants. Starting at the top and moving down or left-to-right is the habit that later makes writing smooth."),
+    "curves": ("Curves and circles prepare the hand for round letters. The circle starts at the top and goes round to the left (anticlockwise) – "
+               "the same movement used later in c, a, d, g, o and q."),
+    "capital": ("Every capital starts at the top. Most start with a big line down; letters like C, O, G, S and Q start with a curve near the top. "
+                "Say the short line under the slate while your child traces – the same words each time help the movement stick."),
+    "small": ("We teach small letters in families that move the same way: "
+              "<b>c a d g o q</b> start like a c just under the top line and go round to the left; "
+              "<b>b h m n p r</b> go down first, back up and over – without lifting the pencil; "
+              "<b>v w x y z</b> are made of slides. Because b starts with a line and d starts with a curve, children are less likely to mix them up."),
+}
+SOURCES = [("Handwriting Without Tears – print letter groups (Learning Without Tears)", "https://legacyd7.lwtears.com/sites/default/files/Print_Letter_Group_Posters_10162018.pdf"),
+           ("Oak National Academy (UK) – formation of c, a, d, o, g and q", "https://www.thenational.academy/teachers/programmes/english-primary-ks1/units/pre-cursive-lower-case-letters-or-lower-case-letters-revision-488/lessons/formation-of-c-a-d-o-g-and-q")]
+
 TRACE_PAGES = [  # slug, tab label, title, lead, items, guide lines
-    ("lines", "Lines", "Lines", "Standing, sleeping and slanting lines – the first step to writing.",
-     [{"n": n, "s": st, "c": "│─╲╱+×⌐□"[k], "say": n} for k, (n, st, _h) in enumerate(LINES)], []),
-    ("curves", "Curves", "Curves & Circles", "Curves, circles, zigzags, waves and a spiral.",
-     [{"n": n, "s": st, "c": ["(", ")", "◡", "◠", "○", "⋀", "∿", "@"][k], "say": n} for k, (n, st, _h) in enumerate(CURVES)], []),
-    ("capital", "A B C", "Capital Letters", "Trace A to Z. Start at the green dot, follow the arrow.",
+    ("lines", "1 Lines", "Lines", "Standing, sleeping and slanting lines – the first step to writing.",
+     [{"n": n, "s": st, "svg": 1, "say": n} for k, (n, st, _h) in enumerate(LINES)], []),
+    ("curves", "2 Curves", "Curves & Circles", "Curves, circles, zigzags, waves and a spiral.",
+     [{"n": n, "s": st, "svg": 1, "say": n} for k, (n, st, _h) in enumerate(CURVES)], []),
+    ("capital", "3 ABC", "Capital Letters", "Trace A to Z. Start at the green dot, follow the arrow.",
      [{"n": L, "s": st, "c": L, "say": "%s. %s for %s" % (L, L, WORDS[L.lower()])} for L, st in CAPS.items()], CAP_LINES),
-    ("small", "a b c", "Small Letters", "Trace a to z on the lines, like in a notebook.",
+    ("small", "4 abc", "Small Letters", "Trace a to z on the lines, like in a notebook.",
      [{"n": L, "s": st, "c": L, "say": "%s. %s for %s" % (L, L, WORDS[L])} for L, st in SMALLS.items()], SMALL_LINES),
 ]
 
@@ -254,7 +303,15 @@ def trace_page(slug):
     for sl, tab, title, lead, items, lines in TRACE_PAGES:
         if sl != slug:
             continue
-        tabs = "".join('<a href="/english/tracing/%s/"%s>%s</a>' % (x[0], ' aria-current="page"' if x[0] == sl else "", x[1]) for x in TRACE_PAGES)
+        tabs = "".join('<a href="/english/tracing/%s/" data-lv="%s" data-n="%d"%s>%s</a>' % (x[0], x[0], len(x[4]), ' aria-current="page"' if x[0] == sl else "", x[1]) for x in TRACE_PAGES)
+        order = [x[0] for x in TRACE_PAGES]
+        nxt = order[order.index(sl) + 1] if order.index(sl) + 1 < len(order) else ""
+        for it in items:
+            it["tip"] = TIPS.get(it["n"], "")
+        grown = """<section class="in grown"><h2>For grown-ups: how we teach this</h2><p>%s</p>
+<p class="now"><b id="tipn"></b> <span id="tipt"></span></p><details><summary>Where this comes from</summary><ul>%s</ul>
+<p class="sm">We follow the movements these programmes teach and explain them in our own words.</p></details></section>""" % (
+            GROWN[sl], "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, t) for t, u in SOURCES))
         b = """<div class="in tr-top"><nav class="ttabs" aria-label="Tracing"><a class="home" href="/" aria-label="Home">🏠</a>{tabs}</nav><h1>✍️ {title}</h1><p class="lead">{lead}</p></div>
 <section class="trace"><div class="pickrow"><button type="button" class="pa" id="pl" aria-label="Scroll left">‹</button><div class="pick" role="toolbar" aria-label="Choose"></div><button type="button" class="pa" id="pr" aria-label="Scroll right">›</button></div>
 <div class="sl"><div class="face" aria-hidden="true"><svg viewBox="0 0 60 22"><g class="eyes"><ellipse cx="20" cy="9" rx="3.2" ry="4" fill="#fff"/><ellipse cx="40" cy="9" rx="3.2" ry="4" fill="#fff"/><circle cx="20.6" cy="9.6" r="1.7" fill="#1b2a24"/><circle cx="40.6" cy="9.6" r="1.7" fill="#1b2a24"/></g>
@@ -263,14 +320,20 @@ def trace_page(slug):
 <p id="hint" class="chalk" role="status"></p>
 <canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
 <div id="done"><b>⭐ Well done!</b><button type="button" class="pb" id="next2">Next ›</button></div></div>
+<div class="prog"><span id="pbar"><i></i></span><b id="pcount"></b></div>
 <div class="crayons" role="toolbar" aria-label="Crayon colour"></div>
 <div class="tools2"><button type="button" id="show" title="Show me">👀<span> Show me</span></button><button type="button" id="again" title="Again">↺<span> Again</span></button>
 <button type="button" id="full" title="Classroom">🖥️<span> Classroom</span></button>
 <button type="button" id="print" title="Worksheet">🖨️<span> Worksheet</span></button></div>
 <div hidden><button type="button" id="prev"></button><span id="tname"></span><button type="button" id="next"></button></div></section>
 <div id="sheet" aria-hidden="true"></div>
+{grown}
+<dialog id="lvdone"><div class="cert"><p class="big">🏆</p><h2>Level complete!</h2><p>Every one done: <b>{title}</b></p><p class="stars" id="cstars"></p></div>
+<div class="row2"><button class="pb ln" type="button" data-x>Stay here</button>{nextbtn}</div></dialog>
 <script>window.TRACE={data};</script><script src="/assets/trace.js" defer></script>""".format(
-            tabs=tabs, title=title, lead=lead, data=json.dumps({"items": items, "lines": [list(x) for x in lines]}, ensure_ascii=False))
+            tabs=tabs, title=title, lead=lead, grown=grown,
+            nextbtn=('<a class="pb" href="/english/tracing/%s/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Next level ›</a>' % nxt) if nxt else '<a class="pb" href="/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">More games ›</a>',
+            data=json.dumps({"key": sl, "items": items, "lines": [list(x) for x in lines]}, ensure_ascii=False))
         return lambda lang: page(lang, "/english/tracing/%s/" % sl, "home", "%s tracing for kids – free – HERO Palaka" % title,
                                  "%s %s Free tracing for kids on phone, tablet or classroom screen, with a printable worksheet. No login." % (title + ":", lead), b)
 

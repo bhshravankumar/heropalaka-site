@@ -14,6 +14,13 @@
     : { bg: '#FFFFFF', line: '#B9D4E8', mid: '#E7B9C0', cur: '#7d8a84', later: '#cdd4d0', arr: 'rgba(76,175,106,.95)', arr2: 'rgba(150,160,155,.5)', ink: 'rgba(34,51,45,.16)', chalk: '#22332D' };
   const board = () => { const b = $('.sl'); b.classList.toggle('slate', SET.board === 'slate'); b.classList.toggle('paper', SET.board !== 'slate'); paint(); if (size) fit(); };
   const colour = (k, i, n) => SET.ink === 'chalk' ? TH().chalk : SET.ink !== 'rainbow' ? SET.ink : (n ? `hsl(${(k * 70 + i / n * 300) % 360},85%,55%)` : INK[k % 5]);
+  const PK = 'hp-prog'; let PROG = {}; try { PROG = JSON.parse(localStorage.getItem(PK) || '{}'); } catch (_) {}
+  const got = () => (PROG[D.key] = PROG[D.key] || []);
+  function stars2() {                       // ⭐ on each finished one, the count, ✓ on finished levels
+    const g = got(); document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('got', g.includes(k)));
+    $('#pcount').textContent = '⭐ ' + g.length + ' / ' + D.items.length; $('#pbar i').style.width = (100 * g.length / D.items.length) + '%';
+    document.querySelectorAll('.ttabs [data-lv]').forEach(a => { const n = (PROG[a.dataset.lv] || []).length; a.classList.toggle('lvok', n > 0 && a.dataset.lv in PROG && n >= (+a.dataset.n || 1e9)); });
+  }
   let touched = false, idx = 0, strokes = [], cur = 0, prog = 0, ink = [], drawing = false, demo = null, size = 0, voiced = false;
   const svgNS = 'http://www.w3.org/2000/svg', probe = document.createElementNS(svgNS, 'path');
   const host = document.createElementNS(svgNS, 'svg'); host.style.cssText = 'position:absolute;width:0;height:0'; host.appendChild(probe); document.body.appendChild(host);
@@ -25,7 +32,7 @@
   }
   function fit() {
     const box = cv.parentElement.getBoundingClientRect();
-    const top = cv.getBoundingClientRect().top + scrollY, below = document.fullscreenElement ? 120 : ($('.crayons').offsetHeight + $('.tools2').offsetHeight + 34 + (($('.dock') || {}).offsetHeight || 0) + (SET.board === 'slate' ? 40 : 18));
+    const top = cv.getBoundingClientRect().top + scrollY, below = document.fullscreenElement ? 120 : ($('.crayons').offsetHeight + $('.tools2').offsetHeight + $('.prog').offsetHeight + 40 + (($('.dock') || {}).offsetHeight || 0) + (SET.board === 'slate' ? 40 : 18));
     size = Math.floor(Math.max(220, Math.min(box.width - 16, innerHeight - (document.fullscreenElement ? 140 : top) - below, 720)));
     const r = devicePixelRatio || 1; cv.width = size * r; cv.height = size * r; cv.style.width = cv.style.height = size + 'px';
     cx.setTransform(r * size / 100, 0, 0, r * size / 100, 0, 0); draw();
@@ -36,6 +43,7 @@
     $('#tname').textContent = it.n; $('#done').classList.remove('on');
     document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('on', k === idx));
     const on = document.querySelector('.pick button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
+    const tn = $('#tipn'), tt = $('#tipt'); if (tn) { tn.textContent = it.n + ':'; tt.textContent = it.tip || ''; }
     face(''); say(it.say || it.n, false); hint('Start at the green dot ' + (strokes.length > 1 ? '– 1, then 2…' : '') + ' 👆'); draw();
     cv.classList.remove('in'); void cv.offsetWidth; cv.classList.add('in');
     clearTimeout(load.t); if ((SET.demo || SET.level === 'easy') && !calm) load.t = setTimeout(() => show(true), 650);
@@ -54,7 +62,7 @@
         if (k < cur) { cx.fillStyle = colour(k); cx.fill(); } else { cx.lineWidth = 1.2; cx.strokeStyle = k === cur ? TH().arr : TH().later; cx.stroke(); } return; }
       cx.setLineDash(k < cur ? [] : [0.1, 3.2]); cx.lineWidth = k < cur ? 6 : 4.2;
       if (k < cur && SET.ink === 'rainbow') { const p = s.pts; for (let i = 1; i < p.length; i++) { cx.strokeStyle = colour(k, i, p.length); cx.beginPath(); cx.moveTo(p[i - 1][0], p[i - 1][1]); cx.lineTo(p[i][0], p[i][1]); cx.stroke(); } return; }
-      cx.strokeStyle = k < cur ? colour(k) : (k === cur ? TH().cur : TH().later); cx.stroke(path(s.d));
+      cx.strokeStyle = k < cur ? colour(k) : (k === cur ? (SET.ink === 'rainbow' ? 'hsl(' + (k * 70 + 200) % 360 + ',80%,60%)' : colour(k)) : TH().later); cx.stroke(path(s.d));
     });
     cx.setLineDash([]);
     if (SET.arrows) strokes.forEach((s, k) => { if (k < cur || s.dot) return; const p = s.pts, step = 14;   // little arrows along the way
@@ -99,6 +107,8 @@
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { drawing = false; }));
   function tick() { sparks.forEach(q => { q.a -= .06; q.y -= .25; }); sparks = sparks.filter(q => q.a > 0); draw(); loop = sparks.length ? requestAnimationFrame(tick) : 0; }
   function finish() {
+    const g = got(); const fresh = !g.includes(idx); if (fresh) { g.push(idx); try { localStorage.setItem(PK, JSON.stringify(PROG)); } catch (_) {} } stars2();
+    if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); $('#lvdone').showModal(); }, 1600);
     face('happy big'); if (SET.cheer !== false) { const c = $('.friend'); if (c) { c.classList.remove('yay'); void c.offsetWidth; c.classList.add('yay'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('yay'), 2600); } }
     hint('Well done! ⭐'); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
     $('#done').classList.add('on'); if (!calm) { stars(); confetti(); const b = $('.sl'); b.classList.remove('win'); void b.offsetWidth; b.classList.add('win'); }
@@ -150,7 +160,9 @@
     cr.innerHTML = `<button type="button" class="palk${SET.board === 'slate' ? ' on' : ''}" aria-pressed="${SET.board === 'slate'}" title="Hero Palaka slate">` +
       `<svg viewBox="0 0 34 24"><rect x="1" y="1" width="32" height="22" rx="4" fill="#A0672F"/><rect x="4.5" y="4.5" width="25" height="15" rx="2" fill="#22362E"/><circle cx="13" cy="10" r="1.6" fill="#fff"/><circle cx="21" cy="10" r="1.6" fill="#fff"/><path d="M13 14q4 3 8 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></button>` +
       COLS.map(c => `<button type="button" data-c="${c}" aria-label="${c === 'rainbow' ? 'Rainbow' : c === 'chalk' ? 'Chalk' : 'Colour'}" style="--c:${c === 'rainbow' ? 'conic-gradient(red,orange,yellow,green,blue,violet,red)' : c === 'chalk' ? TH().chalk : c}"></button>`).join('');
-    cr.querySelectorAll('[data-c]').forEach(b => { b.classList.toggle('on', b.dataset.c === SET.ink); b.onclick = () => { SET.ink = b.dataset.c; keep(); paint(); draw(); try { tone(660, 0, .12, .06); } catch (_) {} }; });
+    cr.querySelectorAll('[data-c]').forEach(b => { b.classList.toggle('on', b.dataset.c === SET.ink); b.onclick = () => { SET.ink = b.dataset.c; keep(); paint(); draw(); try { tone(660, 0, .12, .06); } catch (_) {}
+      const sl = $('.sl'); sl.style.setProperty('--tint', b.dataset.c === 'rainbow' ? '#FF6B6B' : b.dataset.c === 'chalk' ? TH().chalk : b.dataset.c); sl.classList.remove('tint'); void sl.offsetWidth; sl.classList.add('tint');
+      const nb = cr.querySelector('[data-c="' + b.dataset.c + '"]'); if (nb) { nb.classList.add('boing'); } }; });
     cr.querySelector('.palk').onclick = () => { SET.board = SET.board === 'slate' ? 'paper' : 'slate'; keep(); };
   }
   document.addEventListener('hp-set', () => { board(); draw(); });
@@ -161,8 +173,9 @@
     $('#sheet').innerHTML = `<h1>${it.n}</h1><p>Trace with a pencil. Start at the top. ⭐ HERO Palaka · heropalaka.com</p><div class="cells">${one.repeat(12)}</div>`;
     window.print();
   };
-  const pk = $('.pick'); pk.innerHTML = D.items.map((it, k) => `<button type="button" aria-label="${it.n}">${it.c || it.n}</button>`).join('');
+  const pk = $('.pick'); pk.innerHTML = D.items.map((it, k) => `<button type="button" aria-label="${it.n}">${it.svg ? `<svg viewBox="-8 -8 116 116">${it.s.map(d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>` : (it.c || it.n)}</button>`).join('');
   pk.querySelectorAll('button').forEach((b, k) => b.onclick = () => { voiced = true; load(k); });
   addEventListener('resize', fit); board();
-  const want = parseInt(location.hash.slice(1), 10); load(isNaN(want) ? 0 : want); fit();
+  document.querySelectorAll('#lvdone [data-x]').forEach(b => b.onclick = () => $('#lvdone').close());
+  const want = parseInt(location.hash.slice(1), 10); load(isNaN(want) ? 0 : want); fit(); stars2();
 })();
