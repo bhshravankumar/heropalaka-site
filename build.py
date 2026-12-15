@@ -36,17 +36,36 @@ SERIES = [  # key, icon, colour, te name, en name, te about, en about
     ("katha", "📖", "c1", "హీరో కథలు", "Hero Stories", "నీతి కథలు, మంచి అలవాట్లు", "Moral stories and good habits"),
 ]
 
-GAMES = [  # icon, te, en, te about, en about
-    ("✍️", "పలక మీద దిద్దుదాం", "Tracing Slate", "అ, ఆ, A, B … వేలితో దిద్దండి", "Trace letters and numbers with a finger"),
-    ("👆", "తాకి వినండి", "Tap & Listen", "బొమ్మను తాకితే తెలుగు, English పేరు", "Tap a picture, hear it in Telugu and English"),
-    ("🔤", "గుణింతాల పలక", "Guninthalu Builder", "క + ా = కా", "Join a letter and a vowel sign – new sounds!"),
-    ("🌑", "నీడను కనుక్కోండి", "Shadow Match", "బొమ్మను దాని నీడ దగ్గరికి లాగండి", "Drag each picture to its shadow"),
-    ("🥭", "హీరో పలకతో లెక్కలు", "Count with Hero", "మామిడి పండ్లు, నక్షత్రాలు లెక్కపెడదాం", "Count mangoes and stars"),
-    ("🖍️", "రంగులు వేద్దాం", "Colouring", "శ్రావణి, హీరో, చిన్ని కృష్ణుడికి రంగులు", "Colour Sravani, Hero and little Krishna"),
-    ("📚", "బొమ్మల కథలు", "Picture Stories", "5 పేజీల చిన్న నీతి కథలు", "Short 5-page moral stories"),
-    ("🪔", "పద్యాలు, శ్లోకాలు", "Padyalu & Slokalu", "విని, అర్థం తెలుసుకుందాం", "Listen and learn the meaning"),
-    ("🃏", "జ్ఞాపక శక్తి ఆట", "Memory Game", "నెమ్మదిగా, తొందర లేకుండా", "Calm, no timer"),
-    ("🖨️", "Print చేసుకునే పేజీలు", "Printables", "దిద్దే, రంగులు వేసే A4 పేజీలు", "A4 tracing and colouring sheets"),
+# the four doors on the home page – English first (owner, 15 Dec 2026); every activity will also get a classroom (big screen) mode and an A4 worksheet
+TRACKS = [  # slug, icon, colour, title, line, [(icon, name, about)]
+    ("english", "🔤", 1, "English", "ABC, phonics and first words", [
+        ("✍️", "ABC Tracing", "Trace A–Z, big and small, with a finger"),
+        ("🔊", "Phonics", "Tap a letter: hear its sound – A says /a/ as in apple"),
+        ("👀", "First Words", "the, is, and … with pictures"),
+        ("🎨", "Colours", "Learn the names of colours")]),
+    ("numbers", "🔢", 3, "Numbers", "Counting, numbers and shapes", [
+        ("🥭", "Count with Hero", "Count mangoes and stars, 1 to 20"),
+        ("✏️", "Number Tracing", "Trace 0–9 with a finger"),
+        ("🔺", "Shapes", "Circle, square, triangle – find them all"),
+        ("🌑", "Shadow Match", "Drag each picture to its shadow")]),
+    ("stories", "🎵", 4, "Stories & Songs", "Rhymes, picture stories and a memory game", [
+        ("🎶", "English Rhymes", "Sing along with the words on screen"),
+        ("📚", "Picture Stories", "Short 5-page moral stories"),
+        ("🃏", "Memory Game", "Calm, no timer"),
+        ("🖍️", "Colouring", "Colour Sravani, Hero and little Krishna")]),
+    ("telugu", "🪔", 2, "Learn Telugu", "Telugu letters with sounds in English – for kids everywhere", [
+        ("✍️", "Telugu Letters", "Trace the Telugu vowels and consonants, with English sounds"),
+        ("🔤", "Guninthalu", "Join a letter and a vowel sign to make new sounds"),
+        ("👆", "Tap & Listen", "Tap a picture, hear it in Telugu and English"),
+        ("🪷", "Padyalu & Slokalu", "Listen, read along and learn the meaning"),
+        ("🎉", "Festival Kits", "Sankranti, Ugadi, Diwali – colouring, a story and a song")]),
+]
+WORKSHEETS = [  # icon, name, about, colour
+    ("✍️", "ABC tracing sheets", "A–Z, capital and small letters", 1),
+    ("🔢", "Number tracing sheets", "0–9 and counting to 20", 3),
+    ("🖍️", "Colouring pages", "Sravani, Hero, animals and festivals", 4),
+    ("🪔", "Telugu letter sheets", "Vowels and consonants, with English sounds", 2),
+    ("⭐", "Star charts & certificates", "Print a reward when a sheet is done", 5),
 ]
 
 
@@ -118,7 +137,7 @@ def page(lang, path, tab, title, desc, body):
 <a class="yt" href="{yt}" data-gate rel="noopener" aria-label="HERO Palaka on YouTube – subscribe"><span class="play"></span><span class="who"><b>HERO Palaka</b><small>on YouTube</small></span><span class="sub">Subscribe</span></a></div></header>
 <main id="main">{body}<p class="ft in">© HERO Palaka · No login · No sign-ups · No subscriptions</p></main>
 <nav class="dock" aria-label="Sections"><div class="in">{cells}</div></nav>
-<dialog id="menu" class="menu"><h2>More</h2><a href="/">🎮 Games</a><a href="/parents/">👪 For parents</a><a href="/about/">ℹ️ About us</a><a href="/privacy/">🔒 Privacy</a>
+<dialog id="menu" class="menu"><h2>More</h2><a href="/">🎮 Learn & play</a><a href="/parents/">👪 For parents</a><a href="/schools/">🏫 For schools</a><a href="/about/">ℹ️ About us</a><a href="/privacy/">🔒 Privacy</a>
 <a href="https://www.prakamyam.com/">🪔 Prakamyam (Telugu Panchangam)</a><div class="row2"><button class="pb ln" data-close>Close</button></div></dialog>
 <dialog id="gate"><h2>🔒 Grown-ups only</h2><p>To open YouTube, please solve: <b id="gq"></b></p><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer">
 <div class="row2"><button class="pb ln" data-close>Cancel</button><button class="pb" id="gok">Open</button></div></dialog>
@@ -136,15 +155,54 @@ $('#gok').onclick=ok;$('#ga').onkeydown=e=>{{if(e.key==='Enter')ok()}};
 """.format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, yt=yt("channel"), cells="".join(cells))
 
 
-def games_grid():
+def cards(items, colour=None):
     return '<div class="grid">' + "".join(
         '<div class="game k%d"><span class="chip">Soon</span><span class="ic">%s</span><b>%s</b><small>%s</small></div>'
-        % (i % 5 + 1, ic, ne, ae) for i, (ic, nt, ne, at, ae) in enumerate(GAMES)) + "</div>"
+        % (colour or (n % 5 + 1), ic, name, about) for n, (ic, name, about) in enumerate(items)) + "</div>"
+
+
+def doors():
+    return '<div class="doors">' + "".join(
+        '<a class="door k%d" href="/%s/"><span class="ic">%s</span><span><b>%s</b><small>%s</small></span><span class="go">›</span></a>'
+        % (c, slug, ic, title, line) for slug, ic, c, title, line, items in TRACKS) + "</div>"
+
+
+def sheets():
+    return '<div class="grid">' + "".join(
+        '<div class="game k%d"><span class="chip">Soon</span><span class="ic">%s</span><b>%s</b><small>%s · A4 PDF</small></div>' % (c, ic, n, a)
+        for ic, n, a, c in WORKSHEETS) + "</div>"
 
 
 def home(lang):
-    b = banner("What shall we play today?", "Learning games for little ones – letters, numbers, colours, stories and songs.", 0, True) + "<div class='in'>" + games_grid() + "</div>"
-    return page(lang, "/", "home", "HERO Palaka – learning games for kids", "Free learning games for young children: tracing letters, counting, colours, stories and songs. No login, no sign-ups.", b)
+    b = (banner("What shall we learn today?", "Pick a door – English, numbers, stories and songs, or Telugu.", 0, True)
+         + "<div class='in'>" + doors()
+         + "<h2 class='sec'>🖨️ Printable worksheets</h2><p class='lead'>Free A4 sheets to practise away from the screen.</p>" + sheets() + "</div>")
+    return page(lang, "/", "home", "HERO Palaka – learn English, numbers and Telugu, for kids",
+                "Free learning games for young children: ABC tracing, phonics, numbers, rhymes, stories and Telugu letters. No login, no sign-ups.", b)
+
+
+def track(slug):
+    for sl, ic, c, title, line, items in TRACKS:
+        if sl == slug:
+            b = banner("%s %s" % (ic, title), line, (c + 1) % 5) + "<div class='in'>" + cards(items, c) + "</div>"
+            return lambda lang: page(lang, "/%s/" % sl, "home", "%s – HERO Palaka" % title, "%s: %s. Free, no login." % (title, line), b)
+
+
+def schools(lang):
+    b = banner("For schools", "Free for classrooms – English, numbers and Telugu.", 2) + """<div class="in">
+<section class="card"><h2>What we offer</h2><ul class="ok">
+<li><b>Classroom mode</b> – every game on the projector or smart board: big letters, one tap to full screen, the whole class plays together</li>
+<li><b>Worksheets</b> – A4 PDFs to print for the whole class: tracing, counting, colouring, Telugu letters</li>
+<li><b>Works offline</b> – open it once, then it keeps working where the internet is weak</li>
+<li><b>10-minute lesson cards</b> – watch this video, play this game, give this sheet</li>
+<li><b>Assembly songs</b> – rhymes, padyalu and slokalu with printable words and a sing-along track</li>
+<li><b>Festival kits</b> – Sankranti, Ugadi, Diwali: colouring, a short story and a song</li>
+<li><b>No login, no sign-ups</b> – nothing for teachers or children to register</li></ul>
+<p class="note">These are being built one by one – the first ones are English: ABC tracing with its classroom mode and worksheet.</p></section>
+<section class="card"><h2>How a class could use it</h2><ul class="ok"><li>Show the letter or number on the big screen with classroom mode</li>
+<li>Children trace it in the air, then on the printed sheet</li><li>Finish with a rhyme or a short story video</li></ul></section>
+<h2 class="sec">🖨️ Worksheets</h2>""" + sheets() + "</div>"
+    return page(lang, "/schools/", "", "For schools – HERO Palaka", "Free classroom games and printable worksheets for English, numbers and Telugu. No login.", b)
 
 
 def parents(lang):
@@ -153,7 +211,8 @@ def parents(lang):
 <li>Calm games: no timers, no pressure; a wrong answer gets a gentle "try again"</li>
 <li>A grown-ups-only question before anything that opens YouTube</li><li>Made for phones and tablets</li></ul></section>
 <section class="card"><h2>A few tips</h2><ul class="ok"><li>With young children, sit and play together – learning together sticks</li>
-<li>Short sessions with breaks work best; outdoor play matters too</li><li>Printable tracing and colouring sheets are coming – practice without a screen</li></ul></section></div>"""
+<li>Short sessions with breaks work best; outdoor play matters too</li><li>Print a worksheet – practice without a screen</li></ul></section>
+<h2 class="sec">🖨️ Worksheets</h2><p class="lead">Free A4 sheets to print at home.</p>""" + sheets() + "</div>"
     return page(lang, "/parents/", "parents", "For parents – HERO Palaka", "How HERO Palaka works and tips for using it with your child.", b)
 
 
@@ -166,8 +225,9 @@ def about(lang):
 
 
 def search(lang):
-    items = [{"ic": ic, "t": ne, "s": ae} for ic, nt, ne, at, ae in GAMES]
-    b = banner("Search", "Find a game.", 3) + """<div class="in"><input id="q" type="search" placeholder="e.g. letters, counting, colours" autocomplete="off" aria-label="Search">
+    items = [{"ic": ic, "t": n, "s": a + " · " + title} for sl, _i, c, title, line, its in TRACKS for ic, n, a in its]
+    items += [{"ic": ic, "t": n, "s": a + " · Worksheet"} for ic, n, a, c in WORKSHEETS]
+    b = banner("Search", "Find a game.", 3) + """<div class="in"><input id="q" type="search" placeholder="e.g. ABC, counting, Telugu, rhymes" autocomplete="off" aria-label="Search">
 <div class="res grid" id="res"></div>
 <script>const IT={items};function show(){{const q=document.getElementById('q').value.trim().toLowerCase();document.getElementById('res').innerHTML=IT.filter(x=>!q||(x.t+' '+x.s).toLowerCase().includes(q)).map((x,i)=>
 '<div class="game k'+(i%5+1)+'"><span class="chip">Soon</span><span class="ic">'+x.ic+'</span><b>'+x.t+'</b><small>'+x.s+'</small></div>').join('')||'<p class="lead">Nothing yet – try another word.</p>'}}
@@ -183,7 +243,8 @@ def privacy(lang):
 
 
 def main():
-    pages = {"/": home, "/parents/": parents, "/about/": about, "/search/": search, "/privacy/": privacy}
+    pages = {"/": home, "/parents/": parents, "/about/": about, "/search/": search, "/privacy/": privacy, "/schools/": schools}
+    pages.update({"/%s/" % t[0]: track(t[0]) for t in TRACKS})
     for old in ("videos", "games", "en", "kids"):
         shutil.rmtree(os.path.join(HERE, old), ignore_errors=True)
     for n in range(5):                                 # the playroom strips (repeat across any screen width)
