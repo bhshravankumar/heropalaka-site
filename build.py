@@ -137,23 +137,24 @@ def page(lang, path, tab, title, desc, body):
 <link rel="stylesheet" href="/assets/site.css"></head>
 <body{bodycls}><a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="in bar"><a class="brand" href="/"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46">HERO Palaka</a>
-<a class="yt" href="{yt}" data-gate rel="noopener" aria-label="HERO Palaka on YouTube – subscribe"><span class="play"></span><span class="who"><b>HERO Palaka</b><small>on YouTube</small></span><span class="sub">Subscribe</span></a></div></header>
+<a class="yt" href="{yt}" data-gate rel="noopener" aria-label="HERO Palaka on YouTube – subscribe"><span class="play"></span><span class="who"><b>HERO Palaka</b><small>on YouTube</small></span><span class="sub">Subscribe</span></a><button type="button" class="cog" id="cog" aria-label="Settings for grown-ups" title="Settings for grown-ups">⚙️</button></div></header>
 <main id="main">{body}<p class="ft in">© HERO Palaka · No login · No sign-ups · No subscriptions</p></main>
 <nav class="dock" aria-label="Sections"><div class="in">{cells}</div></nav>
 <dialog id="menu" class="menu"><h2>More</h2><a href="/">🎮 Learn & play</a><a href="/parents/">👪 For parents</a><a href="/schools/">🏫 For schools</a><a href="/about/">ℹ️ About us</a><a href="/privacy/">🔒 Privacy</a>
 <a href="https://www.prakamyam.com/">🪔 Prakamyam (Telugu Panchangam)</a><div class="row2"><button class="pb ln" data-close>Close</button></div></dialog>
-<dialog id="gate"><h2>🔒 Grown-ups only</h2><p>To open YouTube, please solve: <b id="gq"></b></p><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer">
+<dialog id="hpset"><h2>⚙️ Settings for grown-ups</h2>
+<label class="opt"><input type="checkbox" data-k="ytFree"><span><b>Open YouTube without asking</b><small>Off: a grown-ups' sum comes first. Turn on only if your child may open YouTube alone.</small></span></label>
+<label class="opt"><input type="checkbox" data-k="cheer"><span><b>Cheering</b><small>Sravani and Hero Palaka cheer when a letter is done</small></span></label>
+<label class="opt"><input type="checkbox" data-k="demo"><span><b>Show the way first</b><small>A pen draws each new shape along the arrows before the child starts</small></span></label>
+<label class="opt"><input type="checkbox" data-k="arrows"><span><b>Direction arrows</b><small>Little arrows along the dotted line</small></span></label>
+<label class="opt"><input type="checkbox" data-k="voice"><span><b>Say the letter</b><small>"A. A for apple" and "Well done!"</small></span></label>
+<label class="opt"><input type="checkbox" data-k="sound"><span><b>Sounds</b><small>A ding for each line and a little song at the end</small></span></label>
+<label class="opt"><input type="checkbox" data-k="music"><span><b>Music</b><small>A quiet happy tune while playing</small></span></label>
+<p class="lvl"><b>How exact should tracing be?</b><label><input type="radio" name="lvl" value="easy"> Easy (age 3–4, always shows the way)</label><label><input type="radio" name="lvl" value="normal"> Normal</label><label><input type="radio" name="lvl" value="hard"> Neat (age 6+)</label></p>
+<p class="sm">Saved on this device only – no account.</p><div class="row2"><button class="pb" type="button" data-x>Done</button></div></dialog>
+<dialog id="gate"><h2>🔒 Grown-ups only</h2><p>Please solve: <b id="gq"></b></p><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer">
 <div class="row2"><button class="pb ln" data-close>Cancel</button><button class="pb" id="gok">Open</button></div></dialog>
-<script>
-const $=s=>document.querySelector(s);
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal());
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-const fr=$('.friend');$('.friend .me').onclick=e=>{{e.stopPropagation();fr.classList.toggle('on')}};document.addEventListener('click',e=>{{if(!fr.contains(e.target))fr.classList.remove('on')}});
-let go='';document.addEventListener('click',e=>{{const a=e.target.closest('a[data-gate]');if(!a)return;e.preventDefault();
-const x=3+Math.floor(Math.random()*7),y=4+Math.floor(Math.random()*6);go=a.href;$('#gq').textContent=x+' + '+y+' = ?';$('#gq').dataset.v=x+y;$('#ga').value='';$('#ga').placeholder='';$('#gate').showModal();$('#ga').focus()}});
-const ok=()=>{{if(+$('#ga').value===+$('#gq').dataset.v){{$('#gate').close();window.open(go,'_blank','noopener')}}else{{$('#ga').value='';$('#ga').placeholder='Try again'}}}};
-$('#gok').onclick=ok;$('#ga').onkeydown=e=>{{if(e.key==='Enter')ok()}};
-</script>
+<script src="/assets/site.js"></script>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, yt=yt("channel"), cells="".join(cells),
            bodycls=' class="app"' if 'class="trace"' in body else "")
@@ -257,25 +258,19 @@ def trace_page(slug):
         tabs = "".join('<a href="/english/tracing/%s/"%s>%s</a>' % (x[0], ' aria-current="page"' if x[0] == sl else "", x[1]) for x in TRACE_PAGES)
         b = """<div class="in tr-top"><nav class="ttabs" aria-label="Tracing"><a class="home" href="/" aria-label="Home">🏠</a>{tabs}</nav><h1>✍️ {title}</h1><p class="lead">{lead}</p></div>
 <section class="trace"><div class="pickrow"><button type="button" class="pa" id="pl" aria-label="Scroll left">‹</button><div class="pick" role="toolbar" aria-label="Choose"></div><button type="button" class="pa" id="pr" aria-label="Scroll right">›</button></div>
-<div class="sl"><div class="pal"><img src="/assets/img/slate-smile.svg" alt="Hero Palaka"><p id="hint" class="say" role="status"></p></div>
+<div class="sl"><div class="face" aria-hidden="true"><svg viewBox="0 0 60 22"><g class="eyes"><ellipse cx="20" cy="9" rx="3.2" ry="4" fill="#fff"/><ellipse cx="40" cy="9" rx="3.2" ry="4" fill="#fff"/><circle cx="20.6" cy="9.6" r="1.7" fill="#1b2a24"/><circle cx="40.6" cy="9.6" r="1.7" fill="#1b2a24"/></g>
+<g class="happy"><path d="M16 10 q4-6 8 0 M36 10 q4-6 8 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+<path class="m1" d="M24 16 q6 4 12 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path class="m2" d="M22 14 q8 9 16 0 z" fill="#fff"/></svg></div>
+<p id="hint" class="chalk" role="status"></p>
 <button type="button" class="side l" id="sprev" aria-label="Previous">‹</button><button type="button" class="side r" id="snext" aria-label="Next">›</button>
 <canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
 <div id="done"><b>⭐ Well done!</b><button type="button" class="pb" id="next2">Next ›</button></div></div>
+<div class="cheer" aria-hidden="true"><p class="yay">Yay! 🎉</p><img src="/assets/img/sravani-wave.svg" alt=""></div>
 <div class="crayons" role="toolbar" aria-label="Crayon colour"></div>
 <div class="tools2"><button type="button" id="show" title="Show me">👀<span> Show me</span></button><button type="button" id="again" title="Again">↺<span> Again</span></button>
 <button type="button" id="mus" title="Music">🎵<span> Music</span></button><button type="button" id="full" title="Classroom">🖥️<span> Classroom</span></button>
-<button type="button" id="print" title="Worksheet">🖨️<span> Worksheet</span></button><button type="button" id="gear" title="Settings">⚙️<span> Settings</span></button></div>
+<button type="button" id="print" title="Worksheet">🖨️<span> Worksheet</span></button></div>
 <div hidden><button type="button" id="prev"></button><span id="tname"></span><button type="button" id="next"></button></div></section>
-<dialog id="tset"><div id="sgate"><h2>🔒 Grown-ups only</h2><p>Settings are for grown-ups. Please solve: <b id="sq"></b></p><input id="sa" inputmode="numeric" autocomplete="off" aria-label="Answer">
-<div class="row2"><button class="pb ln" type="button" data-x>Cancel</button><button class="pb" type="button" id="sok">Open</button></div></div>
-<div id="sbody" hidden><h2>⚙️ Tracing settings</h2>
-<label class="opt"><input type="checkbox" id="o_demo"><span><b>Show the way first</b><small>Before each new shape, a pen draws it along the arrows, line by line</small></span></label>
-<label class="opt"><input type="checkbox" id="o_arrows"><span><b>Direction arrows</b><small>Little arrows along the dotted line</small></span></label>
-<label class="opt"><input type="checkbox" id="o_voice"><span><b>Say the letter</b><small>"A. A for apple" and "Well done!"</small></span></label>
-<label class="opt"><input type="checkbox" id="o_music"><span><b>Music</b><small>A quiet happy tune while playing (also the 🎵 button)</small></span></label>
-<label class="opt"><input type="checkbox" id="o_sound"><span><b>Sounds</b><small>A ding for each line and a little song at the end</small></span></label>
-<p class="lvl"><b>How exact?</b><label><input type="radio" name="lvl" value="easy"> Easy (age 3–4, always shows the way first)</label><label><input type="radio" name="lvl" value="normal"> Normal</label><label><input type="radio" name="lvl" value="hard"> Neat (age 6+)</label></p>
-<p class="sm">Saved on this device only.</p><div class="row2"><button class="pb" type="button" data-x>Done</button></div></div></dialog>
 <div id="sheet" aria-hidden="true"></div>
 <script>window.TRACE={data};</script><script src="/assets/trace.js" defer></script>""".format(
             tabs=tabs, title=title, lead=lead, data=json.dumps({"items": items, "lines": [list(x) for x in lines]}, ensure_ascii=False))

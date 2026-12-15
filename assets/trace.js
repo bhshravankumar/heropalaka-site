@@ -5,8 +5,9 @@
   const $ = s => document.querySelector(s);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const INK = ['#4FA3D9', '#E86A7A', '#4CAF6A', '#F0A030', '#8E6CD9'];
-  const SET = Object.assign({ demo: true, arrows: true, sound: true, voice: true, music: false, level: 'normal', ink: 'rainbow' }, (() => { try { return JSON.parse(localStorage.getItem('hp-trace') || '{}'); } catch (_) { return {}; } })());
-  const keep = () => { try { localStorage.setItem('hp-trace', JSON.stringify(SET)); } catch (_) {} };
+  const SET = window.HPSET || { demo: true, arrows: true, sound: true, voice: true, music: false, cheer: true, level: 'normal', ink: 'rainbow' };
+  const keep = () => (window.HPKEEP ? window.HPKEEP() : 0);
+  const face = m => { const f = $('.face'); if (f) f.className = 'face ' + (m || ''); };
   let sparks = [], loop = 0;
   const colour = (k, i, n) => SET.ink !== 'rainbow' ? SET.ink : (n ? `hsl(${(k * 70 + i / n * 300) % 360},85%,55%)` : INK[k % 5]);
   let idx = 0, strokes = [], cur = 0, prog = 0, ink = [], drawing = false, demo = null, size = 0, voiced = false;
@@ -31,28 +32,28 @@
     $('#tname').textContent = it.n; $('#done').classList.remove('on');
     document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('on', k === idx));
     const on = document.querySelector('.pick button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
-    say(it.say || it.n, false); hint('Start at the green dot ' + (strokes.length > 1 ? '– 1, then 2…' : '') + ' 👆'); draw();
+    face(''); say(it.say || it.n, false); hint('Start at the green dot ' + (strokes.length > 1 ? '– 1, then 2…' : '') + ' 👆'); draw();
     cv.classList.remove('in'); void cv.offsetWidth; cv.classList.add('in');
     clearTimeout(load.t); if ((SET.demo || SET.level === 'easy') && !calm) load.t = setTimeout(() => show(true), 650);
   }
   function guides() {                       // writing lines, like a notebook
     cx.lineWidth = .35; cx.setLineDash([]);
-    const g = D.lines || []; g.forEach(([y, dash]) => { cx.strokeStyle = dash ? '#E7B9C0' : '#B9D4E8'; cx.setLineDash(dash ? [1.5, 1.5] : []); cx.beginPath(); cx.moveTo(2, y); cx.lineTo(98, y); cx.stroke(); });
+    const g = D.lines || []; g.forEach(([y, dash]) => { cx.strokeStyle = dash ? 'rgba(255,170,185,.45)' : 'rgba(255,255,255,.28)'; cx.setLineDash(dash ? [1.5, 1.5] : []); cx.beginPath(); cx.moveTo(2, y); cx.lineTo(98, y); cx.stroke(); });
     cx.setLineDash([]);
   }
   function path(d) { return new Path2D(d); }
   function draw() {
-    cx.clearRect(0, 0, 100, 100); guides();
+    cx.clearRect(0, 0, 100, 100); cx.fillStyle = '#22362E'; cx.fillRect(0, 0, 100, 100); guides();
     cx.lineCap = cx.lineJoin = 'round';
     strokes.forEach((s, k) => {             // the dotted way to go; the current one darker
       cx.setLineDash(k < cur ? [] : [0.1, 3.2]); cx.lineWidth = k < cur ? 6 : 4.2;
       if (k < cur && SET.ink === 'rainbow') { const p = s.pts; for (let i = 1; i < p.length; i++) { cx.strokeStyle = colour(k, i, p.length); cx.beginPath(); cx.moveTo(p[i - 1][0], p[i - 1][1]); cx.lineTo(p[i][0], p[i][1]); cx.stroke(); } return; }
-      cx.strokeStyle = k < cur ? colour(k) : (k === cur ? '#7d8a84' : '#cdd4d0'); cx.stroke(path(s.d));
+      cx.strokeStyle = k < cur ? colour(k) : (k === cur ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.28)'); cx.stroke(path(s.d));
     });
     cx.setLineDash([]);
     if (SET.arrows) strokes.forEach((s, k) => { if (k < cur) return; const p = s.pts, step = 14;   // little arrows along the way
       for (let i = step; i < p.length - 4; i += step) { const a = Math.atan2(p[i + 2][1] - p[i][1], p[i + 2][0] - p[i][0]);
-        cx.save(); cx.translate(p[i][0], p[i][1]); cx.rotate(a); cx.strokeStyle = k === cur ? 'rgba(76,175,106,.9)' : 'rgba(150,160,155,.5)'; cx.lineWidth = .9;
+        cx.save(); cx.translate(p[i][0], p[i][1]); cx.rotate(a); cx.strokeStyle = k === cur ? 'rgba(255,224,102,.95)' : 'rgba(255,255,255,.3)'; cx.lineWidth = .9;
         cx.beginPath(); cx.moveTo(-1.3, -1.6); cx.lineTo(.9, 0); cx.lineTo(-1.3, 1.6); cx.stroke(); cx.restore(); } });
     if (cur < strokes.length) {             // what is traced so far on this stroke
       const p = strokes[cur].pts; cx.lineWidth = 6; for (let i = 1; i <= prog; i++) { cx.strokeStyle = colour(cur, i, p.length); cx.beginPath(); cx.moveTo(p[i - 1][0], p[i - 1][1]); cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
@@ -67,7 +68,7 @@
       for (let k = cur; k <= demo.k; k++) { const p = strokes[k].pts, end = k < demo.k ? p.length - 1 : demo.i; cx.beginPath(); cx.moveTo(p[0][0], p[0][1]); for (let i = 1; i <= end; i++) cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
       cx.font = '9px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillText('☝️', demo.p[0] - 2.5, demo.p[1] - 1); }
     sparks.forEach(q => { cx.fillStyle = `rgba(255,200,61,${q.a})`; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.fill(); });
-    ink.forEach(seg => { if (seg.length < 2) return; cx.strokeStyle = 'rgba(34,51,45,.18)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(seg[0][0], seg[0][1]); seg.forEach(p => cx.lineTo(p[0], p[1])); cx.stroke(); });
+    ink.forEach(seg => { if (seg.length < 2) return; cx.strokeStyle = 'rgba(255,255,255,.16)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(seg[0][0], seg[0][1]); seg.forEach(p => cx.lineTo(p[0], p[1])); cx.stroke(); });
   }
   const tol = () => ({ easy: 12, normal: 8.5, hard: 6 }[SET.level] || 8.5) + (document.fullscreenElement ? 1.5 : 0);
   function at(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 100 / r.width, (e.clientY - r.top) * 100 / r.height]; }
@@ -77,7 +78,7 @@
     if (!ink.length) ink.push([]); ink[ink.length - 1].push(p);
     if (!calm) { sparks.push({ x: p[0] + Math.random() * 3 - 1.5, y: p[1] + Math.random() * 3 - 1.5, r: .6 + Math.random(), a: .9 }); if (!loop) tick(); }
     for (let j = Math.min(pts.length - 1, prog + 8); j > prog; j--) if (near(p, pts[j])) { prog = j; break; }  // forward only: the right direction
-    if (prog >= pts.length - 2) { cur++; prog = 0; ink = []; ding(); hop('hop'); if (cur >= strokes.length) finish(); else hint('Now number ' + (cur + 1) + ' ✨'); }
+    if (prog >= pts.length - 2) { cur++; prog = 0; ink = []; ding(); face('happy'); setTimeout(() => { if (cur < strokes.length) face(''); }, 700); if (cur >= strokes.length) finish(); else hint('Now number ' + (cur + 1) + ' ✨'); }
     draw();
   }
   cv.addEventListener('pointerdown', e => {
@@ -89,9 +90,8 @@
   cv.addEventListener('pointermove', move);
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { drawing = false; }));
   function tick() { sparks.forEach(q => { q.a -= .06; q.y -= .25; }); sparks = sparks.filter(q => q.a > 0); draw(); loop = sparks.length ? requestAnimationFrame(tick) : 0; }
-  function hop(c) { const h = $('.pal img'); h.classList.remove('hop', 'dance'); void h.offsetWidth; h.classList.add(c); }
   function finish() {
-    hop('dance');
+    face('happy big'); if (SET.cheer !== false) { const c = $('.cheer'); c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('go'), 2600); }
     hint('Well done! ⭐'); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
     $('#done').classList.add('on'); jingle(); if (!calm) { stars(); confetti(); const b = $('.sl'); b.classList.remove('win'); void b.offsetWidth; b.classList.add('win'); }
   }
@@ -124,10 +124,10 @@
   function show(auto) {                     // the way to write it: a pen draws each line in order, along the arrows
     stopDemo(); if (auto !== true) { voiced = true; say(D.items[idx].say || D.items[idx].n, true); }
     if (calm) { hint('Follow the arrows from the green dot'); return; }
-    const all = strokes.slice(cur); let k = 0, i = 0, wait = 0; hint('Watch how to write it 👀');
+    const all = strokes.slice(cur); let k = 0, i = 0, wait = 0; hint('Watch how to write it 👀'); face('wow');
     const step = () => {
       if (wait > 0) { wait--; demo.t = requestAnimationFrame(step); return; }
-      if (k >= all.length) { demo.end = (demo.end || 0) + 1; if (demo.end > 30) { demo = null; draw(); hint('Your turn! Start at the green dot 👆'); return; } demo.t = requestAnimationFrame(step); draw(); return; }
+      if (k >= all.length) { demo.end = (demo.end || 0) + 1; if (demo.end > 30) { demo = null; draw(); face(''); hint('Your turn! Start at the green dot 👆'); return; } demo.t = requestAnimationFrame(step); draw(); return; }
       demo = Object.assign(demo || {}, { k: k + cur, i: i, p: all[k].pts[i] }); i += 1;
       if (i >= all[k].pts.length) { k++; i = 0; wait = 18; }
       draw(); demo.t = requestAnimationFrame(step);
@@ -142,20 +142,12 @@
   $('#sprev').onclick = () => load(idx - 1); $('#snext').onclick = () => load(idx + 1);
   $('#pl').onclick = () => $('.pick').scrollBy({ left: -240, behavior: 'smooth' }); $('#pr').onclick = () => $('.pick').scrollBy({ left: 240, behavior: 'smooth' });
   addEventListener('keydown', e => { if (e.key === 'ArrowRight') load(idx + 1); if (e.key === 'ArrowLeft') load(idx - 1); });
-  // ⚙ grown-ups' settings, behind a small sum
-  const sd = $('#tset'); $('#gear').onclick = () => { const x = 3 + Math.floor(Math.random() * 7), y = 4 + Math.floor(Math.random() * 6);
-    sd.dataset.v = x + y; $('#sq').textContent = x + ' + ' + y + ' = ?'; $('#sa').value = ''; $('#sgate').hidden = false; $('#sbody').hidden = true; sd.showModal(); $('#sa').focus(); };
-  const opened = () => { if (+$('#sa').value !== +sd.dataset.v) { $('#sa').value = ''; $('#sa').placeholder = 'Try again'; return; }
-    $('#sgate').hidden = true; $('#sbody').hidden = false;
-    ['demo', 'arrows', 'sound', 'voice', 'music'].forEach(k => { const c = $('#o_' + k); c.checked = !!SET[k]; c.onchange = () => { SET[k] = c.checked; keep(); draw(); if (k === 'music') music(c.checked); }; });
-    document.querySelectorAll('[name=lvl]').forEach(r => { r.checked = r.value === SET.level; r.onchange = () => { SET.level = r.value; keep(); }; }); };
-  const cr = $('.crayons'); const COLS = ['rainbow', '#E53935', '#FB8C00', '#FDD835', '#43A047', '#1E88E5', '#8E24AA', '#22332D'];
+  const cr = $('.crayons'); const COLS = ['rainbow', '#FFFFFF', '#FF6B6B', '#FFA94D', '#FFE066', '#69DB7C', '#4DABF7', '#DA77F2'];
   cr.innerHTML = COLS.map(c => `<button type="button" data-c="${c}" aria-label="${c === 'rainbow' ? 'Rainbow' : 'Colour'}" style="--c:${c === 'rainbow' ? 'conic-gradient(red,orange,yellow,green,blue,violet,red)' : c}"></button>`).join('');
   const mark = () => cr.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.c === SET.ink)); mark();
   cr.querySelectorAll('button').forEach(b => b.onclick = () => { SET.ink = b.dataset.c; keep(); mark(); draw(); try { tone(660, 0, .12, .06); } catch (_) {} });
-  $('#mus').onclick = () => { SET.music = !mus; keep(); music(SET.music); };
-  $('#sok').onclick = opened; $('#sa').onkeydown = e => { if (e.key === 'Enter') opened(); };
-  sd.querySelectorAll('[data-x]').forEach(b => b.onclick = () => sd.close());
+  $('#mus').onclick = () => { voiced = true; SET.music = !mus; keep(); };
+  document.addEventListener('hp-set', () => { music(!!SET.music && voiced); draw(); });
   $('#full').onclick = () => { const w = $('.trace'); if (!document.fullscreenElement) (w.requestFullscreen || w.webkitRequestFullscreen).call(w); else document.exitFullscreen(); };
   document.addEventListener('fullscreenchange', () => { $('.trace').classList.toggle('big', !!document.fullscreenElement); setTimeout(fit, 60); });
   $('#print').onclick = () => {             // a worksheet: this item, dotted, to trace on paper

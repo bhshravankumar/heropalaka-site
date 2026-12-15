@@ -185,3 +185,40 @@ h2.sec{margin:26px 0 4px}
   .app .crayons button{width:30px;height:30px}
   .app .hd .bar{height:52px}.app .brand img{width:34px;height:34px}.app .brand{font-size:17px}
 }
+/* header ⚙️ for grown-ups */
+.cog{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.08);background:#fff;font-size:19px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bar .yt{margin-left:auto}
+#hpset{max-height:88vh;overflow:auto}
+#hpset input[type=checkbox],#hpset input[type=radio]{width:22px;padding:0}
+/* the slate IS Hero Palaka: wooden frame, chalk board, his face on the board */
+.sl{background:#22362E;border:14px solid #A0672F;border-radius:22px;padding:0;box-shadow:inset 0 0 0 2px #7A4A1E,0 6px 16px rgba(60,40,0,.18),inset 0 0 30px rgba(0,0,0,.35)}
+#slate{border-radius:6px}
+.face{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:64px;z-index:2;pointer-events:none;transition:transform .2s}
+.face svg{display:block;width:100%}
+.face .happy,.face .m2{display:none}
+.face.happy .eyes,.face.happy .m1{display:none}.face.happy .happy,.face.happy .m2{display:inline}
+.face.wow .eyes ellipse{transform:scale(1.12);transform-box:fill-box;transform-origin:center}
+.face.big{animation:wobble .6s ease-in-out 2}
+@keyframes wobble{25%{transform:translateX(-50%) rotate(-8deg) scale(1.15)}75%{transform:translateX(-50%) rotate(8deg) scale(1.15)}}
+.face .eyes{animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{opacity:1}96%{opacity:0}}
+.chalk{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);margin:0;max-width:90%;z-index:2;pointer-events:none;color:#fff;font-weight:700;font-size:14.5px;text-align:center;line-height:1.3;opacity:.92;text-shadow:0 0 1px rgba(255,255,255,.6)}
+.chalk.pop{animation:pop .3s ease-out}
+.sl .side{background:rgba(255,236,190,.95)}
+.sl .side.l{left:-26px}.sl .side.r{right:-26px}
+@media (max-width:560px){.sl .side.l{left:-20px}.sl .side.r{right:-20px}.sl{border-width:10px}}
+#done{bottom:34px}
+/* Sravani cheering in the corner */
+.cheer{position:fixed;right:6px;bottom:0;width:64px;z-index:15;pointer-events:none}
+.cheer img{width:64px;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.yay{position:absolute;bottom:100%;right:4px;margin:0 0 4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 10px;font-weight:800;font-size:15px;white-space:nowrap;opacity:0;transform:scale(.6);transition:.2s}
+.cheer.go img{animation:yayjump .55s ease-out 3}
+.cheer.go .yay{opacity:1;transform:scale(1)}
+@keyframes yayjump{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(-6deg)}70%{transform:translateY(-6px) rotate(4deg)}}
+@media (min-width:700px){.cheer{width:96px;right:16px}.cheer img{width:96px}}
+@media (prefers-reduced-motion:reduce){.face.big,.face .eyes,.cheer.go img,.chalk.pop{animation:none}}
+.face{top:-13px;width:58px}
+#done .pb{background:#FFD25E;color:#22332D}
+@media (max-width:560px){.app .tools2{padding-right:54px}.app .crayons{padding-right:40px}.cheer,.cheer img{width:54px}}
+.sl{border-top-width:30px}.face{top:-28px;width:72px}
+@media (max-width:560px){.sl{border-top-width:26px}.face{top:-25px;width:64px}}
