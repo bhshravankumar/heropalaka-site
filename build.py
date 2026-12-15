@@ -125,7 +125,7 @@ def page(lang, path, tab, title, desc, body):
     tabs = [("home", "/", "kids", "Kids"), ("parents", "/parents/", "parents", "Parents"), ("about", "/about/", "about", "About"), ("search", "/search/", "search", "Search")]
     cells = ['<a href="%s"%s>%s<span>%s</span></a>' % (h, ' aria-current="page"' if k == tab else "", ICONS[ic], n) for k, h, ic, n in tabs]
     cells.append('<button class="tab" type="button" data-open="menu">%s<span>More</span></button>' % ICONS["more"])
-    cells.append('<div class="friend"><div class="help" role="dialog" aria-label="Help"><b>Hi! I am Sravani 😊<br>Need any help?</b>'
+    cells.append('<div class="friend"><span class="yaybub" aria-hidden="true">Yay! 🎉</span><div class="help" role="dialog" aria-label="Help"><b>Hi! I am Sravani 😊<br>Need any help?</b>'
                  '<a href="/">🎮 Show me the games</a><a href="/search/">🔍 Find a game</a><a href="/parents/">👪 For grown-ups</a></div>'
                  '<button class="me" type="button" aria-label="Sravani – need help?"><img src="/assets/img/sravani-wave.svg" alt="" width="76" height="119"></button></div>')
     return """<!doctype html>
@@ -148,8 +148,7 @@ def page(lang, path, tab, title, desc, body):
 <label class="opt"><input type="checkbox" data-k="demo"><span><b>Show the way first</b><small>A pen draws each new shape along the arrows before the child starts</small></span></label>
 <label class="opt"><input type="checkbox" data-k="arrows"><span><b>Direction arrows</b><small>Little arrows along the dotted line</small></span></label>
 <label class="opt"><input type="checkbox" data-k="voice"><span><b>Say the letter</b><small>"A. A for apple" and "Well done!"</small></span></label>
-<label class="opt"><input type="checkbox" data-k="sound"><span><b>Sounds</b><small>A ding for each line and a little song at the end</small></span></label>
-<label class="opt"><input type="checkbox" data-k="music"><span><b>Music</b><small>A quiet happy tune while playing</small></span></label>
+<label class="opt"><input type="checkbox" data-k="sound"><span><b>Sounds</b><small>A soft ding when a line is done</small></span></label>
 <p class="lvl"><b>How exact should tracing be?</b><label><input type="radio" name="lvl" value="easy"> Easy (age 3–4, always shows the way)</label><label><input type="radio" name="lvl" value="normal"> Normal</label><label><input type="radio" name="lvl" value="hard"> Neat (age 6+)</label></p>
 <p class="sm">Saved on this device only – no account.</p><div class="row2"><button class="pb" type="button" data-x>Done</button></div></dialog>
 <dialog id="gate"><h2>🔒 Grown-ups only</h2><p>Please solve: <b id="gq"></b></p><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer">
@@ -262,13 +261,11 @@ def trace_page(slug):
 <g class="happy"><path d="M16 10 q4-6 8 0 M36 10 q4-6 8 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
 <path class="m1" d="M24 16 q6 4 12 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path class="m2" d="M22 14 q8 9 16 0 z" fill="#fff"/></svg></div>
 <p id="hint" class="chalk" role="status"></p>
-<button type="button" class="side l" id="sprev" aria-label="Previous">‹</button><button type="button" class="side r" id="snext" aria-label="Next">›</button>
 <canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
 <div id="done"><b>⭐ Well done!</b><button type="button" class="pb" id="next2">Next ›</button></div></div>
-<div class="cheer" aria-hidden="true"><p class="yay">Yay! 🎉</p><img src="/assets/img/sravani-wave.svg" alt=""></div>
 <div class="crayons" role="toolbar" aria-label="Crayon colour"></div>
 <div class="tools2"><button type="button" id="show" title="Show me">👀<span> Show me</span></button><button type="button" id="again" title="Again">↺<span> Again</span></button>
-<button type="button" id="mus" title="Music">🎵<span> Music</span></button><button type="button" id="full" title="Classroom">🖥️<span> Classroom</span></button>
+<button type="button" id="full" title="Classroom">🖥️<span> Classroom</span></button>
 <button type="button" id="print" title="Worksheet">🖨️<span> Worksheet</span></button></div>
 <div hidden><button type="button" id="prev"></button><span id="tname"></span><button type="button" id="next"></button></div></section>
 <div id="sheet" aria-hidden="true"></div>

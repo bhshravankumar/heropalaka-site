@@ -1,7 +1,7 @@
 /* HERO Palaka – the whole site: grown-ups' settings (header ⚙️), the YouTube question, Sravani in the bar. Saved on this device only. */
 (function () {
   const $ = s => document.querySelector(s);
-  const DEF = { ytFree: false, cheer: true, demo: true, arrows: true, voice: true, sound: true, music: false, level: 'normal', ink: 'rainbow' };
+  const DEF = { ytFree: false, cheer: true, demo: true, arrows: true, voice: true, sound: true, level: 'normal', ink: 'rainbow', board: 'paper' };
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('hp-set') || localStorage.getItem('hp-trace') || '{}'); } catch (_) {}
   const SET = window.HPSET = Object.assign({}, DEF, saved);
   window.HPKEEP = () => { try { localStorage.setItem('hp-set', JSON.stringify(SET)); } catch (_) {} document.dispatchEvent(new Event('hp-set')); };

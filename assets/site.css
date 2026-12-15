@@ -222,3 +222,17 @@ h2.sec{margin:26px 0 4px}
 @media (max-width:560px){.app .tools2{padding-right:54px}.app .crayons{padding-right:40px}.cheer,.cheer img{width:54px}}
 .sl{border-top-width:30px}.face{top:-28px;width:72px}
 @media (max-width:560px){.sl{border-top-width:26px}.face{top:-25px;width:64px}}
+/* minimal for launch (owner, 15 Dec 2026): the bottom bar stays on game pages; plain paper by default, the Hero Palaka slate is a switch */
+.app{padding-bottom:calc(var(--bar) + 8px)}.app .dock{display:block}
+.sl.paper{background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 2px 6px rgba(60,40,0,.06)}
+.sl.paper .face{display:none}.sl.paper .chalk{color:var(--brand);text-shadow:none;bottom:12px}
+.sl.paper #slate{border-radius:16px}
+.palk{width:46px!important;height:34px!important;border-radius:10px!important;border:2px solid transparent!important;background:none!important;padding:0;box-shadow:none!important;opacity:.55}
+.palk.on{opacity:1;border-color:var(--brand)!important;transform:scale(1.08)}
+.palk svg{width:100%;height:100%;display:block}
+.yaybub{position:absolute;right:6px;bottom:calc(100% + 26px);background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 10px;font-weight:800;font-size:15px;white-space:nowrap;opacity:0;transform:scale(.6);transition:.2s;pointer-events:none}
+.friend.yay .yaybub{opacity:1;transform:scale(1)}
+.friend.yay .me{animation:yayjump .55s ease-out 3}
+@media (prefers-reduced-motion:reduce){.friend.yay .me{animation:none}}
+@media (max-width:560px){.app .tools2{padding-right:0}.app .crayons{padding-right:0}.app .crayons button{width:28px;height:28px}}
+.chalk{transition:opacity .4s}.chalk.gone{opacity:0}#done.on~.chalk,#done.on+.chalk{opacity:0}
