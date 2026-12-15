@@ -16,6 +16,8 @@
   const colour = (k, i, n) => SET.ink === 'chalk' ? TH().chalk : SET.ink !== 'rainbow' ? SET.ink : (n ? `hsl(${(k * 70 + i / n * 300) % 360},85%,55%)` : INK[k % 5]);
   const PK = 'hp-prog'; let PROG = {}; try { PROG = JSON.parse(localStorage.getItem(PK) || '{}'); } catch (_) {}
   const got = () => (PROG[D.key] = PROG[D.key] || []);
+  function status() { const it = D.items[idx], st = $('#tstat'); if (!st) return;
+    st.textContent = (D.level ? 'Level ' + D.level + ' · ' : '') + (it.kind ? it.kind + ' ' : '') + it.n + ' (' + (idx + 1) + '/' + D.items.length + ')' + (strokes.length > 1 ? ' · Line ' + Math.min(cur + 1, strokes.length) + '/' + strokes.length : ''); }
   function stars2() {                       // ⭐ on each finished one, the count, ✓ on finished levels
     const g = got(); document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('got', g.includes(k)));
     $('#pcount').textContent = '⭐ ' + g.length + ' / ' + D.items.length; $('#pbar i').style.width = (100 * g.length / D.items.length) + '%';
@@ -43,49 +45,55 @@
     $('#tname').textContent = it.n; $('#done').classList.remove('on');
     document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('on', k === idx));
     const on = document.querySelector('.pick button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
-    const tn = $('#tipn'), tt = $('#tipt'); if (tn) { tn.textContent = it.n + ':'; tt.textContent = it.tip || ''; }
+    status(); const tn = $('#tipn'), tt = $('#tipt'); if (tn) { tn.textContent = it.n + ':'; tt.textContent = it.tip || ''; }
     face(''); say(it.say || it.n, false); hint('Start at the green dot ' + (strokes.length > 1 ? '– 1, then 2…' : '') + ' 👆'); draw();
     cv.classList.remove('in'); void cv.offsetWidth; cv.classList.add('in');
     clearTimeout(load.t); if ((SET.demo || SET.level === 'easy') && !calm) load.t = setTimeout(() => show(true), 650);
   }
   function guides() {                       // writing lines, like a notebook
     cx.lineWidth = .35; cx.setLineDash([]);
-    const g = D.lines || []; g.forEach(([y, dash]) => { cx.strokeStyle = dash ? TH().mid : TH().line; cx.setLineDash(dash ? [1.5, 1.5] : []); cx.beginPath(); cx.moveTo(2, y); cx.lineTo(98, y); cx.stroke(); });
+    const g = D.items[idx].lines || D.lines || []; g.forEach(([y, dash]) => { cx.strokeStyle = dash ? TH().mid : TH().line; cx.setLineDash(dash ? [1.5, 1.5] : []); cx.beginPath(); cx.moveTo(2, y); cx.lineTo(98, y); cx.stroke(); });
     cx.setLineDash([]);
   }
   function path(d) { return new Path2D(d); }
+  const W = 11;                               // how wide the road is (of 100)
+  function line(p, a, b, col, w) { cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath(); cx.moveTo(p[a][0], p[a][1]); for (let i = a + 1; i <= b; i++) cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
+  function rainbow(p, a, b, k, w) { cx.lineWidth = w; for (let i = Math.max(1, a + 1); i <= b; i++) { cx.strokeStyle = colour(k, i, p.length); cx.beginPath(); cx.moveTo(p[i - 1][0], p[i - 1][1]); cx.lineTo(p[i][0], p[i][1]); cx.stroke(); } }
+  function fill(k, upto) { const p = strokes[k].pts; if (upto < 1) return; if (SET.ink === 'rainbow') rainbow(p, 0, upto, k, W); else line(p, 0, upto, colour(k), W); }
+  function heroFace(x, y, r) {             // Hero Palaka riding at the tip: a little slate with a face
+    cx.save(); cx.translate(x, y); cx.fillStyle = '#A0672F'; cx.beginPath(); cx.roundRect(-r, -r * .78, 2 * r, 1.56 * r, r * .3); cx.fill();
+    cx.fillStyle = '#22362E'; cx.beginPath(); cx.roundRect(-r * .78, -r * .56, 1.56 * r, 1.12 * r, r * .18); cx.fill();
+    cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(-r * .3, -r * .12, r * .16, 0, 7); cx.arc(r * .3, -r * .12, r * .16, 0, 7); cx.fill();
+    cx.strokeStyle = '#fff'; cx.lineWidth = r * .1; cx.beginPath(); cx.arc(0, r * .05, r * .32, .3, Math.PI - .3); cx.stroke(); cx.restore(); }
+  function star(x, y, r, col) { cx.save(); cx.translate(x, y); cx.fillStyle = col; cx.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; cx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } cx.closePath(); cx.fill(); cx.restore(); }
   function draw() {
-    cx.clearRect(0, 0, 100, 100); cx.fillStyle = TH().bg; cx.fillRect(0, 0, 100, 100); guides();
-    cx.lineCap = cx.lineJoin = 'round';
-    strokes.forEach((s, k) => {             // the dotted way to go; the current one darker
-      if (s.dot) { const [x, y] = s.pts[0]; cx.setLineDash([]); cx.beginPath(); cx.arc(x, y, 2.6, 0, 7);
-        if (k < cur) { cx.fillStyle = colour(k); cx.fill(); } else { cx.lineWidth = 1.2; cx.strokeStyle = k === cur ? TH().arr : TH().later; cx.stroke(); } return; }
-      cx.setLineDash(k < cur ? [] : [0.1, 3.2]); cx.lineWidth = k < cur ? 6 : 4.2;
-      if (k < cur && SET.ink === 'rainbow') { const p = s.pts; for (let i = 1; i < p.length; i++) { cx.strokeStyle = colour(k, i, p.length); cx.beginPath(); cx.moveTo(p[i - 1][0], p[i - 1][1]); cx.lineTo(p[i][0], p[i][1]); cx.stroke(); } return; }
-      cx.strokeStyle = k < cur ? colour(k) : (k === cur ? (SET.ink === 'rainbow' ? 'hsl(' + (k * 70 + 200) % 360 + ',80%,60%)' : colour(k)) : TH().later); cx.stroke(path(s.d));
+    cx.clearRect(0, 0, 100, 100); if (SET.board === 'slate') { cx.fillStyle = TH().bg; cx.fillRect(0, 0, 100, 100); } guides();
+    cx.lineCap = cx.lineJoin = 'round'; cx.setLineDash([]);
+    const slate = SET.board === 'slate', road = slate ? 'rgba(255,255,255,.16)' : 'rgba(79,163,217,.16)', roadNow = slate ? 'rgba(255,255,255,.28)' : 'rgba(79,163,217,.28)';
+    strokes.forEach((s, k) => {             // every line is a wide road; the one to do now a little stronger; done ones in colour
+      if (s.dot) { const [x, y] = s.pts[0]; cx.fillStyle = k < cur ? colour(k) : (k === cur ? roadNow : road); cx.beginPath(); cx.arc(x, y, W / 2, 0, 7); cx.fill(); return; }
+      if (k < cur) fill(k, s.pts.length - 1); else line(s.pts, 0, s.pts.length - 1, k === cur ? roadNow : road, W);
     });
-    cx.setLineDash([]);
-    if (SET.arrows) strokes.forEach((s, k) => { if (k < cur || s.dot) return; const p = s.pts, step = 14;   // little arrows along the way
-      for (let i = step; i < p.length - 4; i += step) { const a = Math.atan2(p[i + 2][1] - p[i][1], p[i + 2][0] - p[i][0]);
-        cx.save(); cx.translate(p[i][0], p[i][1]); cx.rotate(a); cx.strokeStyle = k === cur ? TH().arr : TH().arr2; cx.lineWidth = .9;
-        cx.beginPath(); cx.moveTo(-1.3, -1.6); cx.lineTo(.9, 0); cx.lineTo(-1.3, 1.6); cx.stroke(); cx.restore(); } });
-    if (cur < strokes.length) {             // what is traced so far on this stroke
-      const p = strokes[cur].pts; cx.lineWidth = 6; for (let i = 1; i <= prog; i++) { cx.strokeStyle = colour(cur, i, p.length); cx.beginPath(); cx.moveTo(p[i - 1][0], p[i - 1][1]); cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
-      if (strokes[cur].dot) { const [x, y] = p[0]; cx.fillStyle = '#4CAF6A'; cx.font = 'bold 3.4px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText((cur + 1) + ' tap', x + 4, y); }
-      else { const [sx, sy] = p[0]; cx.fillStyle = '#4CAF6A'; cx.beginPath(); cx.arc(sx, sy, 3.4, 0, 7); cx.fill();
-      cx.fillStyle = '#fff'; cx.font = 'bold 3.6px system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(cur + 1, sx, sy + .2);
-      const q = p[Math.min(p.length - 1, 5)], a = Math.atan2(q[1] - sy, q[0] - sx);  // a little arrow: which way
-      cx.save(); cx.translate(sx + Math.cos(a) * 6.5, sy + Math.sin(a) * 6.5); cx.rotate(a); cx.fillStyle = '#4CAF6A';
-      cx.beginPath(); cx.moveTo(2, 0); cx.lineTo(-1.4, -1.8); cx.lineTo(-1.4, 1.8); cx.fill(); cx.restore(); }
+    if (cur < strokes.length) fill(cur, prog);
+    if (SET.arrows) strokes.forEach((s, k) => { if (k < cur || s.dot) return; const p = s.pts, step = 8;   // arrows inside the road
+      for (let i = Math.max(step, k === cur ? prog + 4 : step); i < p.length - 3; i += step) {
+        let back = false; for (let j = 0; j < i - 6; j += 2) if (Math.hypot(p[j][0] - p[i][0], p[j][1] - p[i][1]) < 2.5) { back = true; break; }   // going back over the same road: one set of arrows is enough
+        if (back) continue; const a = Math.atan2(p[i + 2][1] - p[i][1], p[i + 2][0] - p[i][0]);
+        cx.save(); cx.translate(p[i][0], p[i][1]); cx.rotate(a); cx.strokeStyle = k === cur ? (slate ? 'rgba(255,224,102,.95)' : '#fff') : (slate ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.8)');
+        cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(-1.6, -2.2); cx.lineTo(1, 0); cx.lineTo(-1.6, 2.2); cx.stroke(); cx.restore(); } });
+    if (cur < strokes.length) {             // ⭐ where this line ends, Hero where to go next (he rides along as the child traces)
+      const s = strokes[cur], p = s.pts, e = p[p.length - 1];
+      if (s.dot) { star(e[0], e[1], 4, '#FFC83D'); cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = 'bold 3.6px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText('tap', e[0] + 5.5, e[1]); }
+      else { star(e[0], e[1], 3.6, '#FFC83D'); const h = p[prog]; heroFace(h[0], h[1], 4.6); }
+      if (strokes.length > 1) { cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = 'bold 3.2px system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; const st = p[0]; cx.fillText(cur + 1, st[0] - 6.5, st[1] - 5); }
     }
-    if (demo && demo.p) {                    // the pen: lines already shown, the line being drawn, a finger at its tip
-      cx.lineWidth = 5; cx.strokeStyle = 'rgba(255,170,40,.85)';
-      for (let k = cur; k <= Math.min(demo.k, strokes.length - 1); k++) { const p = strokes[k].pts, end = k < demo.k ? p.length - 1 : demo.i; cx.beginPath(); cx.moveTo(p[0][0], p[0][1]); for (let i = 1; i <= end; i++) cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
+    if (demo && demo.p) {                    // the pen shows the way: the road fills in order, a finger at its tip
+      for (let k = cur; k <= Math.min(demo.k, strokes.length - 1); k++) { const p = strokes[k].pts; line(p, 0, k < demo.k ? p.length - 1 : demo.i, 'rgba(255,170,40,.75)', W * .62); }
       cx.font = '9px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillText('☝️', demo.p[0] - 2.5, demo.p[1] - 1); }
     sparks.forEach(q => { cx.fillStyle = `rgba(255,200,61,${q.a})`; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.fill(); });
-    ink.forEach(seg => { if (seg.length < 2) return; cx.strokeStyle = TH().ink; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(seg[0][0], seg[0][1]); seg.forEach(p => cx.lineTo(p[0], p[1])); cx.stroke(); });
   }
-  const tol = () => ({ easy: 12, normal: 8.5, hard: 6 }[SET.level] || 8.5) + (document.fullscreenElement ? 1.5 : 0);
+  const tol = () => ({ easy: 13, normal: 10, hard: 7 }[SET.level] || 10) + (document.fullscreenElement ? 1.5 : 0);
   function at(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 100 / r.width, (e.clientY - r.top) * 100 / r.height]; }
   function near(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) < tol(); }
   function move(e) {
@@ -94,7 +102,7 @@
     if (!calm) { sparks.push({ x: p[0] + Math.random() * 3 - 1.5, y: p[1] + Math.random() * 3 - 1.5, r: .6 + Math.random(), a: .9 }); if (!loop) tick(); }
     if (strokes[cur].dot && near(p, pts[0])) prog = pts.length - 1;
     for (let j = Math.min(pts.length - 1, prog + 8); j > prog; j--) if (near(p, pts[j])) { prog = j; break; }  // forward only: the right direction
-    if (prog >= pts.length - 2) { cur++; prog = 0; ink = []; ding(); face('happy'); setTimeout(() => { if (cur < strokes.length) face(''); }, 700); if (cur >= strokes.length) finish(); else hint('Now number ' + (cur + 1) + ' ✨'); }
+    if (prog >= pts.length - 2) { cur++; prog = 0; ink = []; ding(); status(); face('happy'); setTimeout(() => { if (cur < strokes.length) face(''); }, 700); if (cur >= strokes.length) finish(); else hint('Now number ' + (cur + 1) + ' ✨'); }
     draw();
   }
   cv.addEventListener('pointerdown', e => {
@@ -110,8 +118,8 @@
     const g = got(); const fresh = !g.includes(idx); if (fresh) { g.push(idx); try { localStorage.setItem(PK, JSON.stringify(PROG)); } catch (_) {} } stars2();
     if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); $('#lvdone').showModal(); }, 1600);
     face('happy big'); if (SET.cheer !== false) { const c = $('.friend'); if (c) { c.classList.remove('yay'); void c.offsetWidth; c.classList.add('yay'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('yay'), 2600); } }
-    hint('Well done! ⭐'); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
-    $('#done').classList.add('on'); if (!calm) { stars(); confetti(); const b = $('.sl'); b.classList.remove('win'); void b.offsetWidth; b.classList.add('win'); }
+    hint(''); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
+    const nx = D.items[(idx + 1) % D.items.length]; $('#nextlbl').textContent = 'Next: ' + (nx.kind ? nx.kind.toLowerCase() + ' ' : '') + nx.n; $('#done').classList.add('on'); if (!calm) { stars(); confetti(); const b = $('.sl'); b.classList.remove('win'); void b.offsetWidth; b.classList.add('win'); }
   }
   function stars() {
     const box = $('#burst'); box.innerHTML = '';

@@ -43,6 +43,7 @@ TRACKS = [  # slug, icon, colour, title, line, [(icon, name, about)]
         ("〰️", "Curves & Circles", "Curves, circles, zigzags and waves", "/english/tracing/curves/"),
         ("🅰️", "Capital Letters", "Trace A to Z with a finger", "/english/tracing/capital/"),
         ("🔡", "Small Letters", "Trace a to z with a finger", "/english/tracing/small/"),
+        ("🔠", "Big and Small Together", "A then a, B then b – both shapes of each letter", "/english/tracing/pairs/"),
         ("🔊", "Phonics", "Tap a letter: hear its sound – A says /a/ as in apple"),
         ("👀", "First Words", "the, is, and … with pictures"),
         ("🎨", "Colours", "Learn the names of colours")]),
@@ -279,6 +280,8 @@ GROWN = {  # what each level is about, for grown-ups, below the game
                "the same movement used later in c, a, d, g, o and q."),
     "capital": ("Every capital starts at the top. Most start with a big line down; letters like C, O, G, S and Q start with a curve near the top. "
                 "Say the short line under the slate while your child traces – the same words each time help the movement stick."),
+    "pairs": ("Each letter comes twice: first the capital, then the small one. Seeing both shapes one after the other helps children link them – "
+              "the same sound, two ways to write it. Capitals start at the top; small letters follow their families (c-shaped, down-up-over, slides)."),
     "small": ("We teach small letters in families that move the same way: "
               "<b>c a d g o q</b> start like a c just under the top line and go round to the left; "
               "<b>b h m n p r</b> go down first, back up and over – without lifting the pencil; "
@@ -296,6 +299,9 @@ TRACE_PAGES = [  # slug, tab label, title, lead, items, guide lines
      [{"n": L, "s": st, "c": L, "say": "%s. %s for %s" % (L, L, WORDS[L.lower()])} for L, st in CAPS.items()], CAP_LINES),
     ("small", "4 abc", "Small Letters", "Trace a to z on the lines, like in a notebook.",
      [{"n": L, "s": st, "c": L, "say": "%s. %s for %s" % (L, L, WORDS[L])} for L, st in SMALLS.items()], SMALL_LINES),
+    ("pairs", "5 Aa", "Big and Small Together", "A then a, B then b … each letter in both its shapes.",
+     [x for L in CAPS for x in ({"n": L, "s": CAPS[L], "c": L, "kind": "Capital", "lines": [list(y) for y in CAP_LINES], "say": "Capital %s" % L},
+                                {"n": L.lower(), "s": SMALLS[L.lower()], "c": L.lower(), "kind": "Small", "lines": [list(y) for y in SMALL_LINES], "say": "Small %s. %s for %s" % (L.lower(), L.lower(), WORDS[L.lower()])})], []),
 ]
 
 
@@ -308,18 +314,20 @@ def trace_page(slug):
         nxt = order[order.index(sl) + 1] if order.index(sl) + 1 < len(order) else ""
         for it in items:
             it["tip"] = TIPS.get(it["n"], "")
+            if it.get("kind") == "Capital":
+                it["tip"] = TIPS.get(it["n"], "")
         grown = """<section class="in grown"><h2>For grown-ups: how we teach this</h2><p>%s</p>
 <p class="now"><b id="tipn"></b> <span id="tipt"></span></p><details><summary>Where this comes from</summary><ul>%s</ul>
 <p class="sm">We follow the movements these programmes teach and explain them in our own words.</p></details></section>""" % (
             GROWN[sl], "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, t) for t, u in SOURCES))
         b = """<div class="in tr-top"><nav class="ttabs" aria-label="Tracing"><a class="home" href="/" aria-label="Home">🏠</a>{tabs}</nav><h1>✍️ {title}</h1><p class="lead">{lead}</p></div>
-<section class="trace"><div class="pickrow"><button type="button" class="pa" id="pl" aria-label="Scroll left">‹</button><div class="pick" role="toolbar" aria-label="Choose"></div><button type="button" class="pa" id="pr" aria-label="Scroll right">›</button></div>
+<section class="trace"><p id="tstat" class="tstat"></p><div class="pickrow"><button type="button" class="pa" id="pl" aria-label="Scroll left">‹</button><div class="pick" role="toolbar" aria-label="Choose"></div><button type="button" class="pa" id="pr" aria-label="Scroll right">›</button></div>
 <div class="sl"><div class="face" aria-hidden="true"><svg viewBox="0 0 60 22"><g class="eyes"><ellipse cx="20" cy="9" rx="3.2" ry="4" fill="#fff"/><ellipse cx="40" cy="9" rx="3.2" ry="4" fill="#fff"/><circle cx="20.6" cy="9.6" r="1.7" fill="#1b2a24"/><circle cx="40.6" cy="9.6" r="1.7" fill="#1b2a24"/></g>
 <g class="happy"><path d="M16 10 q4-6 8 0 M36 10 q4-6 8 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
 <path class="m1" d="M24 16 q6 4 12 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path class="m2" d="M22 14 q8 9 16 0 z" fill="#fff"/></svg></div>
 <p id="hint" class="chalk" role="status"></p>
 <canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
-<div id="done"><b>⭐ Well done!</b><button type="button" class="pb" id="next2">Next ›</button></div></div>
+<div id="done"><b>⭐ Well done!</b><button type="button" class="bignext" id="next2" aria-label="Next"><span>›</span><small id="nextlbl">Next</small></button></div></div>
 <div class="prog"><span id="pbar"><i></i></span><b id="pcount"></b></div>
 <div class="crayons" role="toolbar" aria-label="Crayon colour"></div>
 <div class="tools2"><button type="button" id="show" title="Show me">👀<span> Show me</span></button><button type="button" id="again" title="Again">↺<span> Again</span></button>
@@ -333,7 +341,7 @@ def trace_page(slug):
 <script>window.TRACE={data};</script><script src="/assets/trace.js" defer></script>""".format(
             tabs=tabs, title=title, lead=lead, grown=grown,
             nextbtn=('<a class="pb" href="/english/tracing/%s/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Next level ›</a>' % nxt) if nxt else '<a class="pb" href="/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">More games ›</a>',
-            data=json.dumps({"key": sl, "items": items, "lines": [list(x) for x in lines]}, ensure_ascii=False))
+            data=json.dumps({"key": sl, "level": order.index(sl) + 1, "items": items, "lines": [list(x) for x in lines]}, ensure_ascii=False))
         return lambda lang: page(lang, "/english/tracing/%s/" % sl, "home", "%s tracing for kids – free – HERO Palaka" % title,
                                  "%s %s Free tracing for kids on phone, tablet or classroom screen, with a printable worksheet. No login." % (title + ":", lead), b)
 
