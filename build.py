@@ -166,7 +166,9 @@ def cards(items, colour=None):
         ic, name, about = it[:3]
         k = colour or (n % 5 + 1)
         if len(it) > 3:
-            out.append('<a class="game k%d" href="%s"><span class="chip new">Play</span><span class="ic">%s</span><b>%s</b><small>%s</small></a>' % (k, it[3], ic, name, about))
+            key = it[3].rstrip("/").split("/")[-1]
+            cnt = {"lines": 8, "curves": 8, "capital": 26, "small": 26, "pairs": 52}.get(key)
+            out.append(('<a class="game k%d" href="%s"' + (' data-prog="%s/%d"' % (key, cnt) if cnt else "") + '><span class="chip new">Play</span><span class="ic">%s</span><b>%s</b><small>%s</small></a>') % (k, it[3], ic, name, about))
         else:
             out.append('<div class="game k%d"><span class="chip">Soon</span><span class="ic">%s</span><b>%s</b><small>%s</small></div>' % (k, ic, name, about))
     return '<div class="grid">' + "".join(out) + "</div>"
@@ -186,7 +188,7 @@ def sheets():
 
 def home(lang):
     b = (banner("What shall we learn today?", "Pick a door – English, numbers, stories and songs, or Telugu.", 0, True)
-         + "<div class='in'>" + doors()
+         + "<div class='in'><a id='carry' class='carry' hidden href='/'><span class='ic'>▶️</span><span><b></b><small></small></span></a>" + doors()
          + "<h2 class='sec'>🖨️ Printable worksheets</h2><p class='lead'>Free A4 sheets to practise away from the screen.</p>" + sheets() + "</div>")
     return page(lang, "/", "home", "HERO Palaka – learn English, numbers and Telugu, for kids",
                 "Free learning games for young children: ABC tracing, phonics, numbers, rhymes, stories and Telugu letters. No login, no sign-ups.", b)

@@ -285,3 +285,6 @@ h2.sec{margin:26px 0 4px}
 @keyframes nudge{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(6px)}}
 @media (max-width:560px){.bignext{width:66px;height:66px;right:8px}.bignext span{font-size:38px}}
 @media (prefers-reduced-motion:reduce){.bignext{animation:none}}
+.carry{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#FFB547,#F08C1A);box-shadow:0 4px 12px rgba(240,140,26,.3);animation:pop .4s ease-out both}
+.carry .ic{font-size:30px}.carry b{display:block;font-size:18px}.carry small{display:block;opacity:.9}
+.carry[hidden]{display:none}

@@ -9,6 +9,10 @@
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
   const fr = $('.friend'); if (fr) { $('.friend .me').onclick = e => { e.stopPropagation(); fr.classList.toggle('on'); }; document.addEventListener('click', e => { if (!fr.contains(e.target)) fr.classList.remove('on'); }); }
 
+  // progress everywhere: "carry on" on the home page, ⭐ counts on the activity cards
+  let PROG = {}, LAST = null; try { PROG = JSON.parse(localStorage.getItem('hp-prog') || '{}'); LAST = JSON.parse(localStorage.getItem('hp-last') || 'null'); } catch (_) {}
+  const cont = $('#carry'); if (cont && LAST) { cont.href = LAST.u; cont.querySelector('b').textContent = 'Carry on: ' + LAST.t; cont.querySelector('small').textContent = 'Last time: ' + LAST.n; cont.hidden = false; }
+  document.querySelectorAll('[data-prog]').forEach(c => { const [k, n] = c.dataset.prog.split('/'); const d = (PROG[k] || []).length; if (d) { const ch = c.querySelector('.chip'); ch.textContent = d >= +n ? '✓ Done' : '⭐ ' + d + '/' + n; ch.classList.add('new'); } });
   // a grown-ups' sum: before YouTube (unless the grown-ups switched it off) and before the settings
   let then = null;
   function ask(fn) { const x = 3 + Math.floor(Math.random() * 7), y = 4 + Math.floor(Math.random() * 6); then = fn;

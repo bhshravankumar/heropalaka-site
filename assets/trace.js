@@ -45,6 +45,7 @@
     $('#tname').textContent = it.n; $('#done').classList.remove('on');
     document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('on', k === idx));
     const on = document.querySelector('.pick button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
+    try { localStorage.setItem('hp-last', JSON.stringify({ u: location.pathname + '#' + idx, t: document.querySelector('.tr-top h1').textContent.replace('✍️', '').trim(), n: it.n })); } catch (_) {}
     status(); const tn = $('#tipn'), tt = $('#tipt'); if (tn) { tn.textContent = it.n + ':'; tt.textContent = it.tip || ''; }
     face(''); say(it.say || it.n, false); hint('Start at the green dot ' + (strokes.length > 1 ? '– 1, then 2…' : '') + ' 👆'); draw();
     cv.classList.remove('in'); void cv.offsetWidth; cv.classList.add('in');
