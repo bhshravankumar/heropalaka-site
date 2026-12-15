@@ -137,7 +137,7 @@ def page(lang, path, tab, title, desc, body):
 <link rel="stylesheet" href="/assets/site.css"></head>
 <body{bodycls}><a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="in bar"><a class="brand" href="/"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46">HERO Palaka</a>
-<a class="yt" href="{yt}" data-gate rel="noopener" aria-label="HERO Palaka on YouTube – subscribe"><span class="play"></span><span class="who"><b>HERO Palaka</b><small>on YouTube</small></span><span class="sub">Subscribe</span></a><button type="button" class="cog" id="cog" aria-label="Settings for grown-ups" title="Settings for grown-ups">⚙️</button></div></header>
+<a class="yt" href="{yt}" data-gate rel="noopener" aria-label="HERO Palaka on YouTube"><span class="play"></span><span class="who"><b>HERO Palaka</b><small>on YouTube</small></span></a><button type="button" class="cog" id="cog" aria-label="Settings for grown-ups" title="Settings for grown-ups">⚙️</button></div></header>
 <main id="main">{body}<p class="ft in">© HERO Palaka · No login · No sign-ups · No subscriptions</p></main>
 <nav class="dock" aria-label="Sections"><div class="in">{cells}</div></nav>
 <dialog id="menu" class="menu"><h2>More</h2><a href="/">🎮 Learn & play</a><a href="/parents/">👪 For parents</a><a href="/schools/">🏫 For schools</a><a href="/about/">ℹ️ About us</a><a href="/privacy/">🔒 Privacy</a>
@@ -224,17 +224,17 @@ CAPS = {"A": ["M50 10 L20 90", "M50 10 L80 90", "M32 60 L68 60"], "B": ["M25 10 
         "W": ["M12 10 L30 90", "M30 90 L50 35", "M50 35 L70 90", "M70 90 L88 10"], "X": ["M22 10 L78 90", "M78 10 L22 90"],
         "Y": ["M22 10 L50 50", "M78 10 L50 50", "M50 50 L50 90"], "Z": ["M22 10 L78 10 L22 90 L78 90"]}
 BOWL = "M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70"
-SMALLS = {"a": [BOWL, "M68 44 L68 78"], "b": ["M30 10 L30 78", "M30 61 Q30 44 50 44 Q70 44 70 61 Q70 78 50 78 Q30 78 30 61"],
-          "c": ["M68 50 Q60 44 50 44 Q30 44 30 61 Q30 78 50 78 Q60 78 68 72"], "d": [BOWL, "M68 10 L68 78"],
+SMALLS = {"a": ["M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70 L68 44 L68 78"], "b": ["M30 10 L30 78 L30 62 Q34 44 50 44 Q70 44 70 61 Q70 78 50 78 Q38 78 30 72"],
+          "c": ["M68 50 Q60 44 50 44 Q30 44 30 61 Q30 78 50 78 Q60 78 68 72"], "d": ["M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70 L68 10 L68 78"],
           "e": ["M30 61 L70 61 Q70 44 50 44 Q30 44 30 61 Q30 78 50 78 Q62 78 68 72"], "f": ["M66 16 Q60 10 52 10 Q40 10 40 24 L40 78", "M28 44 L56 44"],
-          "g": [BOWL, "M68 44 L68 88 Q68 98 50 98 Q36 98 30 92"], "h": ["M30 10 L30 78", "M30 56 Q36 44 50 44 Q68 44 68 58 L68 78"],
+          "g": ["M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70 L68 44 L68 88 Q68 98 50 98 Q36 98 30 92"], "h": ["M30 10 L30 78 L30 58 Q36 44 50 44 Q68 44 68 58 L68 78"],
           "i": ["M50 44 L50 78", "M50 27 L50 31"], "j": ["M55 44 L55 88 Q55 98 42 98 Q32 98 28 92", "M55 27 L55 31"],
-          "k": ["M30 10 L30 78", "M66 44 L30 66", "M42 59 L68 78"], "l": ["M50 10 L50 78"],
-          "m": ["M22 44 L22 78", "M22 54 Q26 44 37 44 Q50 44 50 56 L50 78", "M50 56 Q52 44 64 44 Q78 44 78 56 L78 78"],
-          "n": ["M30 44 L30 78", "M30 56 Q36 44 50 44 Q68 44 68 58 L68 78"], "o": ["M50 44 Q30 44 30 61 Q30 78 50 78 Q70 78 70 61 Q70 44 50 44"],
-          "p": ["M30 44 L30 98", "M30 61 Q30 44 50 44 Q70 44 70 61 Q70 78 50 78 Q30 78 30 61"], "q": [BOWL, "M68 44 L68 98"],
-          "r": ["M34 44 L34 78", "M34 58 Q40 44 54 44 Q62 44 66 48"], "s": ["M66 48 Q60 44 50 44 Q34 44 34 53 Q34 61 50 61 Q66 61 66 70 Q66 78 50 78 Q38 78 32 73"],
-          "t": ["M48 18 L48 72 Q48 78 56 78 Q62 78 66 74", "M32 44 L64 44"], "u": ["M30 44 L30 64 Q30 78 48 78 Q68 78 68 62", "M68 44 L68 78"],
+          "k": ["M30 10 L30 78", "M66 44 L32 64 L68 78"], "l": ["M50 10 L50 78"],
+          "m": ["M22 44 L22 78 L22 56 Q26 44 37 44 Q50 44 50 56 L50 78 L50 56 Q52 44 64 44 Q78 44 78 56 L78 78"],
+          "n": ["M30 44 L30 78 L30 58 Q36 44 50 44 Q68 44 68 58 L68 78"], "o": ["M50 44 Q30 44 30 61 Q30 78 50 78 Q70 78 70 61 Q70 44 50 44"],
+          "p": ["M30 44 L30 98 L30 62 Q34 44 50 44 Q70 44 70 61 Q70 78 50 78 Q38 78 30 72"], "q": ["M68 52 Q60 44 48 44 Q28 44 28 61 Q28 78 48 78 Q60 78 68 70 L68 44 L68 98"],
+          "r": ["M34 44 L34 78 L34 60 Q40 44 54 44 Q62 44 66 48"], "s": ["M66 48 Q60 44 50 44 Q34 44 34 53 Q34 61 50 61 Q66 61 66 70 Q66 78 50 78 Q38 78 32 73"],
+          "t": ["M48 18 L48 72 Q48 78 56 78 Q62 78 66 74", "M32 44 L64 44"], "u": ["M30 44 L30 64 Q30 78 48 78 Q68 78 68 62 L68 44 L68 78"],
           "v": ["M28 44 L50 78", "M50 78 L72 44"], "w": ["M16 44 L32 78", "M32 78 L50 50", "M50 50 L68 78", "M68 78 L84 44"],
           "x": ["M30 44 L70 78", "M70 44 L30 78"], "y": ["M28 44 L50 78", "M72 44 L44 98"], "z": ["M30 44 L70 44 L30 78 L70 78"]}
 WORDS = dict(zip("abcdefghijklmnopqrstuvwxyz", "apple ball cat dog egg fish goat hat ink jug kite lion mango nest orange parrot queen rabbit sun tiger umbrella van watch box yak zebra".split()))

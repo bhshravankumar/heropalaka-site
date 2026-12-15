@@ -14,7 +14,7 @@
     : { bg: '#FFFFFF', line: '#B9D4E8', mid: '#E7B9C0', cur: '#7d8a84', later: '#cdd4d0', arr: 'rgba(76,175,106,.95)', arr2: 'rgba(150,160,155,.5)', ink: 'rgba(34,51,45,.16)', chalk: '#22332D' };
   const board = () => { const b = $('.sl'); b.classList.toggle('slate', SET.board === 'slate'); b.classList.toggle('paper', SET.board !== 'slate'); paint(); if (size) fit(); };
   const colour = (k, i, n) => SET.ink === 'chalk' ? TH().chalk : SET.ink !== 'rainbow' ? SET.ink : (n ? `hsl(${(k * 70 + i / n * 300) % 360},85%,55%)` : INK[k % 5]);
-  let idx = 0, strokes = [], cur = 0, prog = 0, ink = [], drawing = false, demo = null, size = 0, voiced = false;
+  let touched = false, idx = 0, strokes = [], cur = 0, prog = 0, ink = [], drawing = false, demo = null, size = 0, voiced = false;
   const svgNS = 'http://www.w3.org/2000/svg', probe = document.createElementNS(svgNS, 'path');
   const host = document.createElementNS(svgNS, 'svg'); host.style.cssText = 'position:absolute;width:0;height:0'; host.appendChild(probe); document.body.appendChild(host);
 
@@ -32,7 +32,7 @@
   }
   function load(i) {
     idx = (i + D.items.length) % D.items.length; const it = D.items[idx];
-    strokes = it.s.map(d => { const pts = sample(d); return { d, pts, dot: pts.length < 6 }; }); cur = 0; prog = 0; ink = []; stopDemo();
+    touched = false; strokes = it.s.map(d => { const pts = sample(d); return { d, pts, dot: pts.length < 6 }; }); cur = 0; prog = 0; ink = []; stopDemo();
     $('#tname').textContent = it.n; $('#done').classList.remove('on');
     document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('on', k === idx));
     const on = document.querySelector('.pick button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
@@ -72,7 +72,7 @@
     }
     if (demo && demo.p) {                    // the pen: lines already shown, the line being drawn, a finger at its tip
       cx.lineWidth = 5; cx.strokeStyle = 'rgba(255,170,40,.85)';
-      for (let k = cur; k <= demo.k; k++) { const p = strokes[k].pts, end = k < demo.k ? p.length - 1 : demo.i; cx.beginPath(); cx.moveTo(p[0][0], p[0][1]); for (let i = 1; i <= end; i++) cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
+      for (let k = cur; k <= Math.min(demo.k, strokes.length - 1); k++) { const p = strokes[k].pts, end = k < demo.k ? p.length - 1 : demo.i; cx.beginPath(); cx.moveTo(p[0][0], p[0][1]); for (let i = 1; i <= end; i++) cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
       cx.font = '9px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillText('☝️', demo.p[0] - 2.5, demo.p[1] - 1); }
     sparks.forEach(q => { cx.fillStyle = `rgba(255,200,61,${q.a})`; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.fill(); });
     ink.forEach(seg => { if (seg.length < 2) return; cx.strokeStyle = TH().ink; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(seg[0][0], seg[0][1]); seg.forEach(p => cx.lineTo(p[0], p[1])); cx.stroke(); });
@@ -90,7 +90,7 @@
     draw();
   }
   cv.addEventListener('pointerdown', e => {
-    e.preventDefault(); cv.setPointerCapture(e.pointerId); stopDemo(); voiced = true;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId); stopDemo(); voiced = true; touched = true;
     if (cur >= strokes.length) return; drawing = true; ink.push([at(e)]);
     if (strokes[cur].dot && near(at(e), strokes[cur].pts[0])) { move(e); return; }
     if (prog === 0 && !near(at(e), strokes[cur].pts[0])) hint('Start at the green dot 🟢');
@@ -125,6 +125,7 @@
   function hint(t) { clearTimeout(hint.t); hint.t = setTimeout(() => $('#hint').classList.add('gone'), 2600); $('#hint').classList.remove('gone'); $('#hint').textContent = t; const b = $('#hint'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   function stopDemo() { if (demo && demo.t) cancelAnimationFrame(demo.t); if (demo) { demo = null; draw(); } }
   function show(auto) {                     // the way to write it: a pen draws each line in order, along the arrows
+    if (cur >= strokes.length || (auto === true && touched)) return;
     stopDemo(); if (auto !== true) { voiced = true; say(D.items[idx].say || D.items[idx].n, true); }
     if (calm) { hint('Follow the arrows from the green dot'); return; }
     const all = strokes.slice(cur); let k = 0, i = 0, wait = 0; hint('Watch how to write it 👀'); face('wow');
