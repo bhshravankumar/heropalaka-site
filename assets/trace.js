@@ -20,7 +20,8 @@
   }
   function fit() {
     const box = cv.parentElement.getBoundingClientRect();
-    size = Math.floor(Math.min(box.width, (document.fullscreenElement ? innerHeight - 150 : innerHeight * 0.62), 720));
+    const top = cv.getBoundingClientRect().top + scrollY, below = document.fullscreenElement ? 120 : 118;
+    size = Math.floor(Math.max(220, Math.min(box.width - 16, innerHeight - (document.fullscreenElement ? 140 : top) - below, 720)));
     const r = devicePixelRatio || 1; cv.width = size * r; cv.height = size * r; cv.style.width = cv.style.height = size + 'px';
     cx.setTransform(r * size / 100, 0, 0, r * size / 100, 0, 0); draw();
   }
@@ -32,7 +33,7 @@
     const on = document.querySelector('.pick button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
     say(it.say || it.n, false); hint('Start at the green dot ' + (strokes.length > 1 ? '– 1, then 2…' : '') + ' 👆'); draw();
     cv.classList.remove('in'); void cv.offsetWidth; cv.classList.add('in');
-    clearTimeout(load.t); if (SET.demo && !calm) load.t = setTimeout(show, 700);
+    clearTimeout(load.t); if ((SET.demo || SET.level === 'easy') && !calm) load.t = setTimeout(() => show(true), 650);
   }
   function guides() {                       // writing lines, like a notebook
     cx.lineWidth = .35; cx.setLineDash([]);
@@ -61,7 +62,10 @@
       cx.save(); cx.translate(sx + Math.cos(a) * 6.5, sy + Math.sin(a) * 6.5); cx.rotate(a); cx.fillStyle = '#4CAF6A';
       cx.beginPath(); cx.moveTo(2, 0); cx.lineTo(-1.4, -1.8); cx.lineTo(-1.4, 1.8); cx.fill(); cx.restore();
     }
-    if (demo) { cx.fillStyle = 'rgba(255,200,61,.9)'; cx.shadowColor = '#FFC83D'; cx.shadowBlur = 8; cx.beginPath(); cx.arc(demo[0], demo[1], 2.8, 0, 7); cx.fill(); cx.shadowBlur = 0; }
+    if (demo && demo.p) {                    // the pen: lines already shown, the line being drawn, a finger at its tip
+      cx.lineWidth = 5; cx.strokeStyle = 'rgba(255,170,40,.85)';
+      for (let k = cur; k <= demo.k; k++) { const p = strokes[k].pts, end = k < demo.k ? p.length - 1 : demo.i; cx.beginPath(); cx.moveTo(p[0][0], p[0][1]); for (let i = 1; i <= end; i++) cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
+      cx.font = '9px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillText('☝️', demo.p[0] - 2.5, demo.p[1] - 1); }
     sparks.forEach(q => { cx.fillStyle = `rgba(255,200,61,${q.a})`; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.fill(); });
     ink.forEach(seg => { if (seg.length < 2) return; cx.strokeStyle = 'rgba(34,51,45,.18)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(seg[0][0], seg[0][1]); seg.forEach(p => cx.lineTo(p[0], p[1])); cx.stroke(); });
   }
@@ -116,14 +120,21 @@
   function ding() { if (!SET.sound) return; try { tone(880, 0, .2, .12); tone(1320, .08, .2, .08); } catch (_) {} }
   function say(t, force) { if (!SET.voice || !('speechSynthesis' in window) || (!voiced && !force)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} }
   function hint(t) { $('#hint').textContent = t; const b = $('#hint'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
-  function stopDemo() { if (demo && demo.t) cancelAnimationFrame(demo.t); demo = null; }
-  function show() {                          // a glowing dot shows the way, stroke by stroke
-    stopDemo(); voiced = true; say(D.items[idx].say || D.items[idx].n, true); const all = strokes.slice(cur).map(s => s.pts); let k = 0, i = 0;
-    const step = () => { if (k >= all.length) { demo = null; draw(); return; } const p = all[k][i]; demo = [p[0], p[1]]; demo.t = requestAnimationFrame(step);
-      i += 1; if (i >= all[k].length) { k++; i = 0; } draw(); };
-    if (calm) { hint('Follow the dots from the green dot'); return; } step();
+  function stopDemo() { if (demo && demo.t) cancelAnimationFrame(demo.t); if (demo) { demo = null; draw(); } }
+  function show(auto) {                     // the way to write it: a pen draws each line in order, along the arrows
+    stopDemo(); if (auto !== true) { voiced = true; say(D.items[idx].say || D.items[idx].n, true); }
+    if (calm) { hint('Follow the arrows from the green dot'); return; }
+    const all = strokes.slice(cur); let k = 0, i = 0, wait = 0; hint('Watch how to write it 👀');
+    const step = () => {
+      if (wait > 0) { wait--; demo.t = requestAnimationFrame(step); return; }
+      if (k >= all.length) { demo.end = (demo.end || 0) + 1; if (demo.end > 30) { demo = null; draw(); hint('Your turn! Start at the green dot 👆'); return; } demo.t = requestAnimationFrame(step); draw(); return; }
+      demo = Object.assign(demo || {}, { k: k + cur, i: i, p: all[k].pts[i] }); i += 1;
+      if (i >= all[k].pts.length) { k++; i = 0; wait = 18; }
+      draw(); demo.t = requestAnimationFrame(step);
+    };
+    demo = {}; step();
   }
-  $('#show').onclick = show;
+  $('#show').onclick = () => show(false);
   $('#again').onclick = () => load(idx);
   $('#next').onclick = () => load(idx + 1);
   $('#prev').onclick = () => load(idx - 1);

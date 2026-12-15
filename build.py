@@ -135,7 +135,7 @@ def page(lang, path, tab, title, desc, body):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{base}/assets/img/logo-en.webp">
 <meta name="theme-color" content="#FFDA6E"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css"></head>
-<body><a class="skip" href="#main">Skip to content</a>
+<body{bodycls}><a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="in bar"><a class="brand" href="/"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46">HERO Palaka</a>
 <a class="yt" href="{yt}" data-gate rel="noopener" aria-label="HERO Palaka on YouTube – subscribe"><span class="play"></span><span class="who"><b>HERO Palaka</b><small>on YouTube</small></span><span class="sub">Subscribe</span></a></div></header>
 <main id="main">{body}<p class="ft in">© HERO Palaka · No login · No sign-ups · No subscriptions</p></main>
@@ -155,7 +155,8 @@ const ok=()=>{{if(+$('#ga').value===+$('#gq').dataset.v){{$('#gate').close();win
 $('#gok').onclick=ok;$('#ga').onkeydown=e=>{{if(e.key==='Enter')ok()}};
 </script>
 </body></html>
-""".format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, yt=yt("channel"), cells="".join(cells))
+""".format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, yt=yt("channel"), cells="".join(cells),
+           bodycls=' class="app"' if 'class="trace"' in body else "")
 
 
 def cards(items, colour=None):
@@ -254,24 +255,26 @@ def trace_page(slug):
         if sl != slug:
             continue
         tabs = "".join('<a href="/english/tracing/%s/"%s>%s</a>' % (x[0], ' aria-current="page"' if x[0] == sl else "", x[1]) for x in TRACE_PAGES)
-        b = """<div class="in tr-top"><nav class="ttabs" aria-label="Tracing">{tabs}</nav><h1>✍️ {title}</h1><p class="lead">{lead}</p></div>
+        b = """<div class="in tr-top"><nav class="ttabs" aria-label="Tracing"><a class="home" href="/" aria-label="Home">🏠</a>{tabs}</nav><h1>✍️ {title}</h1><p class="lead">{lead}</p></div>
 <section class="trace"><div class="pickrow"><button type="button" class="pa" id="pl" aria-label="Scroll left">‹</button><div class="pick" role="toolbar" aria-label="Choose"></div><button type="button" class="pa" id="pr" aria-label="Scroll right">›</button></div>
-<div class="board"><div class="pal"><img src="/assets/img/slate-smile.svg" alt="Hero Palaka"><p id="hint" class="say" role="status"></p></div>
-<div class="sl"><button type="button" class="side l" id="sprev" aria-label="Previous">‹</button><button type="button" class="side r" id="snext" aria-label="Next">›</button><canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
-<div id="done"><b>⭐ Well done!</b><button type="button" class="pb" id="next2">Next ›</button></div></div></div>
+<div class="sl"><div class="pal"><img src="/assets/img/slate-smile.svg" alt="Hero Palaka"><p id="hint" class="say" role="status"></p></div>
+<button type="button" class="side l" id="sprev" aria-label="Previous">‹</button><button type="button" class="side r" id="snext" aria-label="Next">›</button>
+<canvas id="slate" aria-label="Tracing slate – trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>
+<div id="done"><b>⭐ Well done!</b><button type="button" class="pb" id="next2">Next ›</button></div></div>
 <div class="crayons" role="toolbar" aria-label="Crayon colour"></div>
-<div class="tools"><button type="button" id="prev" aria-label="Previous">‹</button><span id="tname"></span><button type="button" id="next" aria-label="Next">›</button></div>
-<div class="tools2"><button type="button" id="show">👀 Show me</button><button type="button" id="again">↺ Again</button>
-<button type="button" id="full">🖥️ Classroom</button><button type="button" id="print">🖨️ Worksheet</button><button type="button" id="mus">🎵 Music</button><button type="button" id="gear">⚙️ Settings</button></div></section>
+<div class="tools2"><button type="button" id="show" title="Show me">👀<span> Show me</span></button><button type="button" id="again" title="Again">↺<span> Again</span></button>
+<button type="button" id="mus" title="Music">🎵<span> Music</span></button><button type="button" id="full" title="Classroom">🖥️<span> Classroom</span></button>
+<button type="button" id="print" title="Worksheet">🖨️<span> Worksheet</span></button><button type="button" id="gear" title="Settings">⚙️<span> Settings</span></button></div>
+<div hidden><button type="button" id="prev"></button><span id="tname"></span><button type="button" id="next"></button></div></section>
 <dialog id="tset"><div id="sgate"><h2>🔒 Grown-ups only</h2><p>Settings are for grown-ups. Please solve: <b id="sq"></b></p><input id="sa" inputmode="numeric" autocomplete="off" aria-label="Answer">
 <div class="row2"><button class="pb ln" type="button" data-x>Cancel</button><button class="pb" type="button" id="sok">Open</button></div></div>
 <div id="sbody" hidden><h2>⚙️ Tracing settings</h2>
-<label class="opt"><input type="checkbox" id="o_demo"><span><b>Show the way first</b><small>A glowing dot traces each new shape before the child starts</small></span></label>
+<label class="opt"><input type="checkbox" id="o_demo"><span><b>Show the way first</b><small>Before each new shape, a pen draws it along the arrows, line by line</small></span></label>
 <label class="opt"><input type="checkbox" id="o_arrows"><span><b>Direction arrows</b><small>Little arrows along the dotted line</small></span></label>
 <label class="opt"><input type="checkbox" id="o_voice"><span><b>Say the letter</b><small>"A. A for apple" and "Well done!"</small></span></label>
 <label class="opt"><input type="checkbox" id="o_music"><span><b>Music</b><small>A quiet happy tune while playing (also the 🎵 button)</small></span></label>
 <label class="opt"><input type="checkbox" id="o_sound"><span><b>Sounds</b><small>A ding for each line and a little song at the end</small></span></label>
-<p class="lvl"><b>How exact?</b><label><input type="radio" name="lvl" value="easy"> Easy (age 3–4)</label><label><input type="radio" name="lvl" value="normal"> Normal</label><label><input type="radio" name="lvl" value="hard"> Neat (age 6+)</label></p>
+<p class="lvl"><b>How exact?</b><label><input type="radio" name="lvl" value="easy"> Easy (age 3–4, always shows the way first)</label><label><input type="radio" name="lvl" value="normal"> Normal</label><label><input type="radio" name="lvl" value="hard"> Neat (age 6+)</label></p>
 <p class="sm">Saved on this device only.</p><div class="row2"><button class="pb" type="button" data-x>Done</button></div></div></dialog>
 <div id="sheet" aria-hidden="true"></div>
 <script>window.TRACE={data};</script><script src="/assets/trace.js" defer></script>""".format(

@@ -122,8 +122,8 @@ h2.sec{margin:26px 0 4px}
 #done.on{display:flex;animation:pop .35s cubic-bezier(.2,.9,.3,1.4)}
 #done b{background:#FFF3CF;border-radius:999px;padding:8px 16px;font-size:18px}
 #done .pb{padding:0 22px}
-#burst{position:absolute;left:50%;top:50%;pointer-events:none}
-#burst span{position:absolute;font-size:28px;animation:fly 1s ease-out forwards}
+#burst{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:22px}
+#burst span{position:absolute;left:50%;top:50%;font-size:28px;animation:fly 1s ease-out forwards}
 @keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}}
 .tools{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0 6px}
 .tools button{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:30px;font-weight:800;color:var(--brand);cursor:pointer}
@@ -167,3 +167,21 @@ h2.sec{margin:26px 0 4px}
 .sl.win{animation:win 1.2s ease-out}
 @keyframes win{0%{box-shadow:0 0 0 0 rgba(255,200,61,.9)}30%{box-shadow:0 0 0 10px rgba(232,106,122,.45),0 0 40px 10px rgba(79,163,217,.35)}100%{box-shadow:0 2px 6px rgba(60,40,0,.06)}}
 @media (prefers-reduced-motion:reduce){.sl.win{animation:none}}
+/* tracing pages work like an app: one screen, no scrolling, no bottom bar while writing */
+.app{padding-bottom:0}.app .dock,.app .ft{display:none}
+.ttabs .home{padding:7px 11px}
+.app .sl{margin:0 auto;width:max-content;max-width:100%}
+.app .pal{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:flex-start;gap:6px;padding:0;flex:none;pointer-events:none;max-width:70%}
+.app .pal img{width:54px}
+.app .say{margin:0;font-size:13.5px;padding:5px 9px;background:rgba(255,255,255,.95)}
+.app .crayons{margin:10px 0 6px}
+.app .tools2{gap:6px;margin:4px 0 8px}
+.app .tools2 button{min-height:44px;padding:0 13px}
+@media (max-width:700px){
+  .app .tr-top h1,.app .tr-top .lead{display:none}
+  .app .tr-top{padding-top:8px}.app .ttabs{margin:0 0 6px;flex-wrap:nowrap;overflow-x:auto}.app .ttabs a{padding:5px 11px;font-size:14px}
+  .app .pick button{min-width:40px;height:40px;font-size:19px}.app .pa{width:34px;height:40px;font-size:22px;margin-bottom:10px}.app .pick{padding-bottom:6px}
+  .app .tools2 button span{display:none}.app .tools2 button{width:46px;padding:0;font-size:20px;border-radius:50%}
+  .app .crayons button{width:30px;height:30px}
+  .app .hd .bar{height:52px}.app .brand img{width:34px;height:34px}.app .brand{font-size:17px}
+}
