@@ -58,6 +58,15 @@
     for (let i = 0; i < 6; i++) { const s = document.createElement('i'); s.textContent = ['⭐', '✨', '💛'][i % 3]; s.style.setProperty('--x', (Math.random() * 110 - 80) + 'px'); s.style.setProperty('--y', (Math.random() * 70 - 20) + 'px'); b.appendChild(s); setTimeout(() => s.remove(), 900); } });
   all('.in .it i').forEach((x, i) => x.style.setProperty('--d', Math.min(i * 35, 600) + 'ms'));
 
+  // the first page: the slate shows one game after another; that game's icon hops with a little hand (if it is off the screen, one that can be seen)
+  const SC = [...all('.sc')], main = $('#main'); if (SC.length && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    let k = 0, still = 0; const games = [...all('.in a.it')], calmDown = () => { still = Date.now() + 1800; }; main.addEventListener('scroll', calmDown, { passive: true }); main.addEventListener('pointerdown', calmDown, { passive: true });
+    const seen = x => { const r = x.getBoundingClientRect(), m = main.getBoundingClientRect(); return r.top > m.top - 4 && r.bottom < m.bottom + 4; };
+    const nudge = () => { games.forEach(x => x.classList.remove('try')); if (Date.now() < still || $('dialog[open]')) return; const key = SC[k].dataset.k; let t = games.find(x => x.dataset.prog.startsWith(key + '/')); if (!t || !seen(t)) { if (seen($('.hs'))) return; const v = games.filter(seen); t = v[k % (v.length || 1)]; } if (t) t.classList.add('try'); };
+    const turn = () => { SC[k].classList.remove('on'); k = (k + 1) % SC.length; SC[k].classList.add('on'); $('.hs').href = SC[k].dataset.u; setTimeout(nudge, 700); };
+    setTimeout(nudge, 1900); setInterval(() => { if (!document.hidden) turn(); }, 3400);
+  }
+
   // a grown-ups' sum: before YouTube (unless the grown-ups switched it off) and before the settings
   let then = null;
   function ask(fn) { const x = 3 + Math.floor(Math.random() * 7), y = 4 + Math.floor(Math.random() * 6); then = fn;

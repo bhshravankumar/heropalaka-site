@@ -132,12 +132,39 @@ def circle(it):
 
 
 def hello():
-    """the top of the first page: Hero's slate writes A, 1 and a heart by itself; for grown-ups, what this is; then a crayon line"""
-    marks = [("#FFD84D", ["M50 24 34 76", "M50 24 66 76", "M40 58H60"]), ("#8FE3FF", ["M42 34 52 25V76", "M42 76H62"]), ("#FF9CC6", ["M50 43C46 32 28 32 28 47C28 60 42 67 50 74C58 67 72 60 72 47C72 32 54 32 50 43"])]
-    g = "".join('<g class="w" stroke="%s" style="--g:%ds">%s</g>' % (c, i * 3, "".join('<path pathLength="1" d="%s" style="--t:%.1fs"/>' % (d, i * 3 + .2 + k * .55) for k, d in enumerate(ds))) for i, (c, ds) in enumerate(marks))
-    return ('<div class="hi"><a class="hs" href="/english/tracing/capital/" aria-label="Write ABC"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="90" height="80" rx="11" fill="#A0672F"/><rect x="13" y="18" width="74" height="64" rx="5" fill="#22362E"/>'
-            '<g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">%s</g></svg></a><p>Learn by playing!<small>ABC, numbers, colours, puzzles</small><small>Ages 2–6 · Free · No ads</small></p></div>'
-            '<div class="crayon" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % g
+    """the top of the first page: Hero's slate shows every game we have, one by one (site.js turns them, and nudges that game's icon below); a crayon line"""
+    items = {x[0]: x[4] for x, _b in SETS}
+    Y, C, P = "#FFD84D", "#8FE3FF", "#FF9CC6"
+
+    def wr(strokes, colour, k, x, y, t0=.15):      # our own tracing strokes, written on the slate
+        return '<g transform="translate(%g %g) scale(%g)" stroke="%s" stroke-width="%.1f">%s</g>' % (x, y, k, colour, 6.5 / k if k > .4 else 5 / k, "".join('<path class="dr" pathLength="1" d="%s" style="--t:%.2fs"/>' % (d, t0 + n * .4) for n, d in enumerate(strokes)))
+
+    def pop(inner, t):
+        return '<g class="po" style="--t:%.2fs">%s</g>' % (t, inner)
+    pics = {a["n"]: a["s"] for a in art.animals()}
+    flower = re.sub(r'data-c="[^"]*" fill="[^"]*"', 'fill="#fff"', pics["Flower"])
+    n = iter(range(99))
+    filled = re.sub(r'<g class="r" data-c="[^"]*"', lambda m: '<g class="fi" style="--t:%.2fs"' % (.5 + next(n) * .16), pics["Flower"])
+    box = '<svg x="18" y="20" width="64" height="60" viewBox="0 0 200 188" preserveAspectRatio="xMidYMid slice">%s</svg>'
+    knob = "V70Q126 62 126 94Q126 126 100 118V200"
+    half = '<clipPath id="%s"><path d="%s"/></clipPath><g class="%s"><g clip-path="url(#%s)">%s</g><path d="M100 0%s" stroke="#fff" stroke-width="4"/></g>'
+    puz = half % ("hpa", "M0 0H100%sH0Z" % knob, "pa", "hpa", pics["Elephant"], knob) + half % ("hpb", "M200 0H100%sH200Z" % knob, "pb", "hpb", pics["Elephant"], knob)
+    apple = '<g transform="translate(%d 52) scale(.78)"><path d="M0-9C-5-14-14-11-13-1C-12 8-5 13 0 10C5 13 12 8 13-1C14-11 5-14 0-9Z" fill="#E8445A"/><path d="M0-9Q0-15 5-17" stroke="#8A5733" stroke-width="3"/></g>'
+    sc = [("capital", "/english/tracing/capital/", wr(items["capital"][0]["s"], Y, .6, 20, 20)),
+          ("words", "/english/words/", pop('<text x="50" y="66" font-size="46" text-anchor="middle" fill="#fff">🐄</text>', .1)),
+          ("digits", "/numbers/tracing/digits/", "".join(wr(items["digits"][d]["s"], C, .34, 9 + k * 24, 33, .1 + k * .5) for k, d in enumerate((1, 2, 3)))),
+          ("puzzle", "/play/puzzle/", box % puz),
+          ("curves", "/english/tracing/curves/", wr(["M8 50Q22 10 36 50T64 50T92 50"], P, .64, 18, 18)),
+          ("count", "/numbers/count/", "".join(pop(apple % x, .1 + k * .45) for k, x in enumerate((27, 50, 73)))),
+          ("small", "/english/tracing/small/", wr(items["small"][0]["s"], Y, .6, 20, 12)),
+          ("paint", "/play/colouring/", box % (flower + filled)),
+          ("lines", "/english/tracing/lines/", wr(["M30 16V84", "M54 16L82 84"], C, .6, 17, 20)),
+          ("colours", "/english/colours/", "".join(pop('<circle cx="%d" cy="%d" r="13" fill="%s"/>' % q, .1 + k * .4) for k, q in enumerate(((36, 40, "#E53935"), (64, 40, "#FFD21F"), (50, 62, "#1E7BE0"))))),
+          ("pairs", "/english/tracing/pairs/", wr(items["capital"][0]["s"], Y, .46, 10, 27) + wr(items["small"][0]["s"], P, .46, 44, 21, 1.1))]
+    g = "".join('<g class="sc%s" data-k="%s" data-u="%s">%s</g>' % ("" if k else " on", key, u, b) for k, (key, u, b) in enumerate(sc))
+    return ('<div class="hi"><a class="hs" href="%s" aria-label="Play"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="90" height="80" rx="11" fill="#A0672F"/><rect x="13" y="18" width="74" height="64" rx="5" fill="#22362E"/>'
+            '<g fill="none" stroke-linecap="round" stroke-linejoin="round">%s</g></svg></a><p>Learn by playing!<small>ABC, numbers, colours, puzzles</small><small>Ages 2–6 · Free · No ads</small></p></div>'
+            '<div class="crayon" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % (sc[0][1], g)
 
 
 def home():
