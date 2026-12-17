@@ -56,6 +56,7 @@
   // the little friends of the first page: a tap, and they jump
   all('.pal').forEach(b => b.onclick = () => { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); window.HPTING(660); setTimeout(() => window.HPTING(990), 110);
     for (let i = 0; i < 6; i++) { const s = document.createElement('i'); s.textContent = ['⭐', '✨', '💛'][i % 3]; s.style.setProperty('--x', (Math.random() * 110 - 80) + 'px'); s.style.setProperty('--y', (Math.random() * 70 - 20) + 'px'); b.appendChild(s); setTimeout(() => s.remove(), 900); } });
+  setTimeout(() => document.body.classList.add('set'), 1500);      // the icons pop in once, on opening – never again
   all('.in .it i').forEach((x, i) => x.style.setProperty('--d', Math.min(i * 35, 600) + 'ms'));
 
   // the first page: the slate shows one game after another; that game's icon lights up (scrolled away: one that can be seen)
