@@ -24,6 +24,23 @@
     $('#pclear').onclick = () => { if (confirm('Clear all stars on this device?')) { try { localStorage.removeItem('hp-prog'); localStorage.removeItem('hp-last'); } catch (_) {} location.reload(); } };
   }
 
+  // Sravani, at the top right: still while the child writes; she blinks, and waves now and then. A success brings her out of her circle, clapping.
+  const srv = $('#srv'); let touch = 0, popT = 0; ['pointerdown', 'pointermove', 'keydown'].forEach(t => document.addEventListener(t, () => { touch = Date.now(); }, { passive: true }));
+  const calm = () => SET.cheer === false;
+  function act(c, ms) { if (calm() || document.hidden) return; srv.classList.add(c); setTimeout(() => srv.classList.remove(c), ms); }
+  (function blink() { setTimeout(() => { act('bl', 170); blink(); }, 3500 + Math.random() * 3500); })();
+  setInterval(() => { if (Date.now() - touch > 7000 && !$('.svpop') && !$('dialog[open]')) act('wv', 1700); }, 16000);
+  window.HPSRAVANI = kind => {               // yay: well done · again: try once more · hi: someone tapped her · big: a whole set is done
+    if (calm()) return; const old = $('.svpop'); if (old) old.remove(); clearTimeout(popT); srv.classList.remove('out');
+    if (kind === 'big') { const b = $('.svbig'); if (b) { b.innerHTML = ''; b.appendChild(full('cp')); } return; }
+    const r = srv.getBoundingClientRect(), left = r.left < innerWidth / 2, p = document.createElement('div'); p.className = 'svpop ' + (left ? 'lf ' : '') + (kind === 'yay' ? 'joy' : ''); p.setAttribute('aria-hidden', 'true');
+    p.style.top = Math.max(2, r.top - 2) + 'px'; p.style[left ? 'left' : 'right'] = (left ? r.right + 4 : Math.max(2, innerWidth - r.right - 2)) + 'px';
+    const t = document.createElement('b'); t.textContent = { yay: 'Yay!', again: 'Try again!', hi: 'Hi!' }[kind]; p.append(full(kind === 'yay' ? 'cp' : 'wv'), t); document.body.appendChild(p); srv.classList.add('out');
+    popT = setTimeout(() => { p.classList.add('bye'); setTimeout(() => { p.remove(); if (!$('.svpop')) srv.classList.remove('out'); }, 260); }, kind === 'yay' ? 2500 : 1500);
+  };
+  function full(c) { const v = srv.querySelector('svg').cloneNode(true); v.setAttribute('viewBox', '0 20 600 980'); v.setAttribute('class', 'sv ' + c); return v; }
+  srv.onclick = () => window.HPSRAVANI('hi');
+
   // a grown-ups' sum: before YouTube (unless the grown-ups switched it off) and before the settings
   let then = null;
   function ask(fn) { const x = 3 + Math.floor(Math.random() * 7), y = 4 + Math.floor(Math.random() * 6); then = fn;

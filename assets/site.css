@@ -21,9 +21,26 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .word{font:900 22px/1.2 ui-rounded,'Arial Rounded MT Bold',Nunito,'Segoe UI',system-ui,sans-serif;letter-spacing:.4px;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:4px #fff;text-shadow:0 2px 0 rgba(58,42,106,.55)}
 .word i{font-style:normal}.word i:nth-child(1){color:#E8445A}.word i:nth-child(2){color:#F79A1E}.word i:nth-child(3){color:#2FB463}.word i:nth-child(4){color:#2C8CEB}.word i:nth-child(5){color:#8E44D9}
 @supports not (paint-order:stroke){.word{-webkit-text-stroke:0}}
-@media (max-width:340px){.top{padding-left:8px;padding-right:6px;gap:0}.brand{gap:5px}.brand img{width:40px;height:40px}.word{font-size:17px;letter-spacing:0;-webkit-text-stroke:3px #fff}}
+@media (max-width:340px){.srv{width:40px;height:40px;margin-left:0}.top .ico{--i:38px}.top{padding-left:8px;padding-right:6px;gap:0}.brand{gap:5px}.brand img{width:40px;height:40px}.word{font-size:17px;letter-spacing:0;-webkit-text-stroke:3px #fff}}
+
+/* Sravani in her circle; when a child succeeds she comes out of it, clapping, and goes back */
+.srv{flex:none;width:48px;height:48px;margin-left:4px;padding:0;border:2.5px solid var(--sun);border-radius:50%;background:#FFE9AE;overflow:hidden}.srv .sv{width:100%;height:100%;transition:transform .2s;filter:drop-shadow(.6px 0 0 #20120A) drop-shadow(-.6px 0 0 #20120A) drop-shadow(0 -.6px 0 #20120A)}
+.srv.out .sv{transform:translateY(110%)}
+.eb,.hw,.cl,.cr{display:none}.bl .eo{display:none}.bl .eb{display:block}
+.wv .ar,.cp .ar,.cp .al{display:none}.wv .hw,.cp .cl,.cp .cr{display:block}
+.hw{transform-origin:402px 598px}.cl{transform-origin:198px 598px}.cr{transform-origin:402px 598px}
+.wv .hw{animation:wave .5s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+.cp .cl{animation:clapl .17s ease-in-out infinite alternate}.cp .cr{animation:clapr .17s ease-in-out infinite alternate}@keyframes clapl{to{transform:rotate(17deg)}}@keyframes clapr{to{transform:rotate(-17deg)}}
+.svpop{position:fixed;z-index:20;width:min(124px,21vh);pointer-events:none;transform-origin:80% 8%;animation:pop .32s cubic-bezier(.3,1.5,.5,1)}.svpop.lf{transform-origin:0 20%}
+.svpop .sv,.svbig .sv{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(1.2px 0 0 #20120A) drop-shadow(-1.2px 0 0 #20120A) drop-shadow(0 1.2px 0 #20120A) drop-shadow(0 -1.2px 0 #20120A)}
+.svpop b{position:absolute;right:97%;top:24%;padding:3px 13px;border-radius:99px;background:#fff;font-size:18px;white-space:nowrap;box-shadow:0 2px 10px rgba(60,40,0,.25)}.svpop.lf b{right:auto;left:97%}
+.svpop.joy .sv{animation:hop .5s ease-out 4}@keyframes hop{40%{transform:translateY(-9px)}}
+.svpop.bye{opacity:0;transform:scale(.3);transition:transform .25s ease-in,opacity .25s}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.svbig{display:inline-block;width:96px;margin-right:10px;vertical-align:bottom}.svbig:empty{display:none}
 .dock:has(.on) [aria-current]{border-color:transparent;background:none}
-@media (max-width:258px){.word{font-size:14px}.brand img{width:34px;height:34px}}
+@media (min-width:341px) and (max-width:374px){.word{font-size:19px}.brand{gap:6px}.top .ico{--i:42px}}
+@media (max-width:319px){.word{font-size:15px}.top .ico{--i:36px}.srv{width:38px;height:38px}}
+@media (max-width:272px){.word{display:none}.brand img{width:34px;height:34px}}
 
 .dock,.bar{flex:none;display:flex;align-items:center;justify-content:space-around;height:var(--row);background:#fff;border-top:1px solid var(--line)}
 .dock{box-sizing:content-box;padding-bottom:env(safe-area-inset-bottom)}
@@ -65,9 +82,6 @@ h2{font-size:16px;line-height:1.3;margin:14px 4px 8px;color:var(--kd,var(--ink))
 #burst{position:absolute;inset:0;overflow:hidden;pointer-events:none}#burst span{position:absolute;left:50%;top:50%;font-size:28px;animation:fly 1s ease-out forwards}
 @keyframes fly{from{transform:scale(.4);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}}
 .boom{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.cheer{position:absolute;z-index:4;left:8px;bottom:0;width:84px;pointer-events:none;visibility:hidden;transform:translateY(105%);transition:transform .3s,visibility .3s}.cheer img{display:block;width:100%;height:auto}
-.cheer b{position:absolute;left:70%;bottom:88%;background:#fff;border-radius:14px;padding:2px 12px;font-size:17px;box-shadow:0 2px 8px rgba(60,40,0,.16)}
-.cheer.go{transform:none;visibility:visible}.cheer.go img{animation:hop .55s ease-out 3}@keyframes hop{40%{transform:translateY(-12px)}}
 
 /* counting */
 .count{padding:16px 12px}
@@ -98,13 +112,13 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:9px 0;fo
 @media (max-width:340px){.tabs .ico{--i:38px}.ltr{gap:4px}.ltr button{font-size:17px}.sh{padding:8px 6px}.bar .cur{min-width:78px;padding:0 8px}}
 
 /* short screens; a phone held sideways puts the rows at the sides */
-@media (max-height:600px){:root{--row:50px;--i:42px}.top{height:48px}.stage{margin:5px}.cup{font-size:44px}.answers{height:66px}.answers button{width:58px;height:58px;font-size:26px}}
+@media (max-height:600px){:root{--row:50px;--i:42px}.top{height:48px}.svbig{width:64px}.stage{margin:5px}.cup{font-size:44px}.answers{height:66px}.answers button{width:58px;height:58px;font-size:26px}}
 @media (max-height:520px) and (orientation:landscape){
   body{flex-direction:row}.top,.dock,.bar{flex-direction:column;height:100%;width:56px;padding:6px 0;box-sizing:border-box;gap:4px}.top{width:calc(56px + env(safe-area-inset-left));padding-left:env(safe-area-inset-left);gap:6px}.brand{margin:0 0 auto}.brand img{width:44px;height:44px}.word{display:none}
   .dock{order:3;border-top:0;border-left:1px solid var(--line);width:calc(56px + env(safe-area-inset-right));padding-right:env(safe-area-inset-right)}main{height:100%}
   .play{flex-direction:row}.bar{border-top:0;border-left:1px solid var(--line);width:64px}.cur{min-width:0;width:56px;height:auto;flex-direction:column-reverse;gap:0;padding:4px 0}.cur b{font-size:19px}.cur b svg{width:22px}
   .sh{left:auto;top:0;width:min(400px,100%);border-radius:22px 0 0 22px}#inks{top:auto;border-radius:22px 0 0}.count{flex-direction:row}.answers{height:auto;flex-direction:column;align-items:center;width:76px;gap:8px}#things{height:100%}
-  .cheer{width:64px}}
+  .srv{margin:0}.top .brand{margin:0}.top .srv{order:1;margin-bottom:auto}.top .ico{order:2}}
 @media (max-width:258px){:root{--i:36px}.tabs .ico{--i:30px}.bar .cur{min-width:64px;gap:3px}.txt .card{padding:10px 8px}}
 @media (max-height:262px) and (orientation:landscape){:root{--i:36px}.bar,.dock,.top{gap:1px;padding-top:3px;padding-bottom:3px}.cur{padding:1px 0}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

@@ -37,9 +37,9 @@
     if ($('#answers .yes')) return;
     if (+b.dataset.k === n) {
       b.classList.add('yes'); ding(880); setTimeout(() => ding(1175), 120); say(WORDS[n] + '! Well done!'); hint('Yes! ' + n + ' ⭐');
-      const g = got(); if (!g.includes(n)) { g.push(n); try { localStorage.setItem('hp-prog', JSON.stringify(PROG)); } catch (_) {} } const c = $('.cheer'); if (SET.cheer !== false) { c.classList.add('go'); setTimeout(() => c.classList.remove('go'), 2200); }
+      const g = got(); if (!g.includes(n)) { g.push(n); try { localStorage.setItem('hp-prog', JSON.stringify(PROG)); } catch (_) {} } window.HPSRAVANI('yay');
       const k = turn; burst(); setTimeout(() => { if (k === turn) round(); }, 1900);
-    } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 500); hint("Let's count again 🙂"); say("Let's count again");
+    } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 500); hint("Let's count again"); window.HPSRAVANI('again'); say("Let's count again");
       document.querySelectorAll('.thing').forEach(t => { t.classList.remove('done'); t.querySelector('i').textContent = ''; }); counted = 0; $('#answers').innerHTML = ''; }
   }
   function burst() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const box = $('#burst'); box.innerHTML = '';

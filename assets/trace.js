@@ -108,11 +108,10 @@
   function tick() { sparks.forEach(q => { q.a -= .06; q.y -= .25; }); sparks = sparks.filter(q => q.a > 0); draw(); loop = sparks.length ? requestAnimationFrame(tick) : 0; }
   function finish() {
     const g = got(); const fresh = !g.includes(idx); if (fresh) { g.push(idx); try { localStorage.setItem(PK, JSON.stringify(PROG)); } catch (_) {} } stars2();
-    if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); $('#lvdone').showModal(); }, 1600);
-    cheer(); hint('Well done!'); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
+    if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1600);
+    window.HPSRAVANI('yay'); hint('Well done!'); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
     $('#next2').hidden = false; if (!calm) { stars(); confetti(); }
   }
-  function cheer() { const c = $('.cheer'); if (SET.cheer === false) return; c.classList.add('go'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('go'), 2600); }
   let hopT = 0; function hop() { if (calm || hopT) return; let k = 0; hopT = 1; (function f() { lift = Math.abs(Math.sin(k / 24 * Math.PI * 3)) * 5; draw(); if (++k <= 24) requestAnimationFrame(f); else { lift = hopT = 0; draw(); } })(); }      // Hero jumps: start here
   function stars() {
     const box = $('#burst'); box.innerHTML = '';

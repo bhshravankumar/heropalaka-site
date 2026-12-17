@@ -9,6 +9,7 @@ import hashlib
 import html
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.heropalaka.com"
@@ -65,6 +66,23 @@ def icon(k):
     return IC[k] if k in IC else '<b class="n%d">%s</b>' % (len(k), k)
 
 
+def sravani():
+    """Sravani as drawn (assets/img/sravani-wave.svg – her look never changes), with arms that can rest, wave or clap; site.css moves her."""
+    with open(os.path.join(HERE, "assets", "img", "sravani-wave.svg"), encoding="utf-8") as fh:
+        t = fh.read()
+    t = t[t.index("</style>") + 8:t.rindex("</svg>")]
+    t = re.sub(r"<g style='animation:geo[^>]*>", "<g class='eo'>", t)
+    t = re.sub(r"<g style='animation:geb[^>]*>", "<g class='eb'>", t)
+    arm = re.search(r"<path d='M214,420.*?</g>", t, re.S)      # the hanging arm, and the raised one behind her hair
+    left = arm.group(0)[:arm.group(0).index("<g style")]
+    t = t.replace(arm.group(0), "<g class='al'>%s</g><g class='ar' transform='translate(600 0) scale(-1 1)'>%s</g>" % (left, left))
+    t = re.sub(r" style='[^']*'", "", t)
+    sk = "stroke='#C98A5B' stroke-width='36' fill='none' stroke-linecap='round'/>"
+    t += ("<g class='hw'><path d='M402,598 Q500,580 512,462' %s<circle cx='513' cy='448' r='25' fill='#C98A5B'/></g>"
+          "<g class='cl'><path d='M198,598 Q188,672 274,650' %s<circle cx='280' cy='646' r='24' fill='#C98A5B'/></g><g class='cr'><path d='M402,598 Q412,672 326,650' %s<circle cx='320' cy='646' r='24' fill='#C98A5B'/></g>") % (sk, sk, sk)
+    return '<svg class="sv" viewBox="20 40 560 560" aria-hidden="true">%s</svg>' % t.replace("\n", "")
+
+
 def ver(name):
     with open(os.path.join(HERE, "assets", name), "rb") as fh:
         return "/assets/%s?v=%s" % (name, hashlib.md5(fh.read()).hexdigest()[:8])
@@ -82,7 +100,7 @@ def page(path, tab, title, desc, body, app=False):
 <meta name="theme-color" content="#FFF6DC"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="{css}"></head>
 <body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46"><span class="word" aria-hidden="true"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span></a>
-<a class="ico" href="{yt}" data-gate rel="noopener" aria-label="YouTube">{i_yt}</a><a class="ico" href="/search/"{c_find} aria-label="Search">{i_find}</a></header>
+<a class="ico" href="{yt}" data-gate rel="noopener" aria-label="YouTube">{i_yt}</a><a class="ico" href="/search/"{c_find} aria-label="Search">{i_find}</a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
 <main id="main">{body}</main>
 <nav class="dock" aria-label="Menu"><a class="ico" href="/"{c_kids} aria-label="Kids">{i_kids}</a><a class="ico" href="/parents/"{c_parents} aria-label="Parents">{i_parents}</a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button></nav>
 <dialog id="hpset" aria-label="Settings"><div class="dh"><h2>Settings</h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
@@ -91,7 +109,7 @@ def page(path, tab, title, desc, body, app=False):
 <div class="gr"><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer"><button type="button" class="ico go" id="gok" aria-label="OK">{i_next}</button></div></dialog>
 <script src="{js}"></script>
 </body></html>
-""".format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
+""".format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, srv=sravani(), yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
            c_kids=on("kids"), c_parents=on("parents"), c_find=on("find"), i_close=IC["close"], i_next=IC["next"], i_yt=IC["yt"], i_find=IC["find"], i_kids=IC["kids"], i_parents=IC["parents"], i_set=IC["set"],
            opts="".join('<label class="opt"><span>%s</span><input type="checkbox" role="switch" data-k="%s"></label>' % (t, k) for k, t in (
                ("voice", "Voice"), ("sound", "Sounds"), ("demo", "Show how to write"), ("arrows", "Arrows"), ("cheer", "Sravani cheers"), ("ytFree", "YouTube without asking"))),
@@ -243,8 +261,6 @@ NUMBER_PAGES = [("digits", "Numbers 0–9", "Numbers 0–9", "Trace 0 to 9. Star
 # ───────── the game pages: the slate fills the screen, two rows at the foot ─────────
 SETS = [(x, "/english/tracing/") for x in TRACE_PAGES] + [(x, "/numbers/tracing/") for x in NUMBER_PAGES]      # in the order children meet them
 SETIC = {"lines": "lines", "curves": "curves", "capital": "A", "small": "a", "pairs": "Aa", "digits": "1"}
-CHEER = '<div class="cheer" aria-hidden="true"><b>Yay!</b><img src="/assets/img/sravani-wave.svg" alt="" width="76" height="119"></div>'
-
 
 def trace_page(slug):
     order = [x[0][0] for x in SETS]
@@ -253,25 +269,25 @@ def trace_page(slug):
     nxt = SETS[k + 1] if k + 1 < len(SETS) else None
     data = {"key": sl, "title": title, "items": [{a: v for a, v in it.items() if a in ("n", "s", "c", "svg", "say", "lines")} for it in items], "lines": [list(x) for x in lines]}
     b = """<h1 class="sr">{title}</h1><section class="play">
-<div class="stage"><canvas id="slate" aria-label="Trace with your finger"></canvas><div id="burst" aria-hidden="true"></div>{cheer}<button type="button" class="bignext" id="next2" aria-label="Next" hidden>{i_next}</button>
+<div class="stage"><canvas id="slate" aria-label="Trace with your finger"></canvas><div id="burst" aria-hidden="true"></div><button type="button" class="bignext" id="next2" aria-label="Next" hidden>{i_next}</button>
 <div class="sh" id="pick" hidden><div class="tabs">{tabs}</div><div class="ltr"></div></div><div class="sh" id="inks" hidden><div class="crayons"></div></div></div>
 <div class="bar"><button type="button" class="ico ink" id="ink" aria-label="Colour" aria-expanded="false"><i></i></button><button type="button" class="ico" id="prev" aria-label="Back">{i_prev}</button>
 <button type="button" class="cur" id="open" aria-label="Choose" aria-expanded="false"><b id="now"></b>{i_up}</button><button type="button" class="ico" id="next" aria-label="Next">{i_next}</button><button type="button" class="ico" id="again" aria-label="Again">{i_again}</button></div></section>
 <p id="hint" class="sr" role="status"></p>
-<dialog id="lvdone" aria-label="All done" autofocus><p class="cup">🏆</p><p class="stars" id="cstars"></p><div class="dr"><button type="button" class="ico" data-close aria-label="Stay here">{i_again}</button><a class="ico go" href="{nxt}" aria-label="Next">{i_next}</a></div></dialog>
+<dialog id="lvdone" aria-label="All done"><div class="cup"><span class="svbig"></span>🏆</div><p class="stars" id="cstars"></p><div class="dr"><button type="button" class="ico" data-close aria-label="Stay here">{i_again}</button><a class="ico go" href="{nxt}" autofocus aria-label="Next">{i_next}</a></div></dialog>
 <script>window.TRACE={data};</script><script src="{js}" defer></script>""".format(
-        title=title, cheer=CHEER, i_prev=IC["prev"], i_next=IC["next"], i_up=IC["up"], i_again=IC["again"], nxt=(nxt[1] + nxt[0][0] + "/") if nxt else "/numbers/count/", js=ver("trace.js"),
+        title=title, i_prev=IC["prev"], i_next=IC["next"], i_up=IC["up"], i_again=IC["again"], nxt=(nxt[1] + nxt[0][0] + "/") if nxt else "/numbers/count/", js=ver("trace.js"),
         tabs="".join('<a class="ico" href="%s%s/#pick" aria-label="%s"%s>%s</a>' % (bs, x[0], x[2], ' aria-current="page"' if x[0] == sl else "", icon(SETIC[x[0]])) for x, bs in SETS),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     return page(base + sl + "/", "kids", "%s tracing for kids – free – HERO Palaka" % title, "%s: %s Free tracing for kids on phone or tablet, with a printable worksheet. No login." % (title, lead), b, True)
 
 
 def count_page():
-    b = """<h1 class="sr">Count with Hero</h1><section class="play"><div class="stage count"><div id="things"></div><div class="answers" id="answers"></div><div id="burst" aria-hidden="true"></div>{cheer}
+    b = """<h1 class="sr">Count with Hero</h1><section class="play"><div class="stage count"><div id="things"></div><div class="answers" id="answers"></div><div id="burst" aria-hidden="true"></div>
 <div class="sh" id="pick" hidden><div class="tabs lvlpick">{lv}</div></div></div>
 <div class="bar"><button type="button" class="cur" id="open" aria-label="How many" aria-expanded="false"><b id="now"></b>{up}</button><button type="button" class="ico" id="again" aria-label="New">{again}</button></div></section>
 <p id="hint" class="sr" role="status"></p><script src="{js}" defer></script>""".format(
-        cheer=CHEER, up=IC["up"], again=IC["again"], js=ver("count.js"), lv="".join('<button type="button" class="ico" data-max="%d" aria-label="1 to %d"><b>%d</b></button>' % (n, n, n) for n in (5, 10, 20)))
+        up=IC["up"], again=IC["again"], js=ver("count.js"), lv="".join('<button type="button" class="ico" data-max="%d" aria-label="1 to %d"><b>%d</b></button>' % (n, n, n) for n in (5, 10, 20)))
     return page("/numbers/count/", "kids", "Count with Hero – counting game for kids 1 to 20 – HERO Palaka",
                 "A calm counting game for young children: tap each thing to count, then pick the number. 1–5, 1–10, 1–20. Free, no login.", b, True)
 
