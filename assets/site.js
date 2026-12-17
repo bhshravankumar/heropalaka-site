@@ -19,7 +19,7 @@
   let PROG = {}; try { PROG = JSON.parse(localStorage.getItem('hp-prog') || '{}'); } catch (_) {}
   all('[data-prog]').forEach(c => { const [k, n] = c.dataset.prog.split('/'), d = Math.min((PROG[k] || []).length, +n); if (d) { c.classList.add('has'); c.style.setProperty('--p', 100 * d / n + '%'); } });
   const pl = $('#myprog .plist'); if (pl) {
-    const L = [['lines', 'Lines', 8], ['curves', 'Curves', 8], ['capital', 'ABC', 26], ['small', 'abc', 26], ['pairs', 'Aa', 52], ['digits', '123', 10], ['count', 'Count', 20]];
+    const L = [['lines', 'Lines', 8], ['curves', 'Curves', 8], ['capital', 'ABC', 26], ['small', 'abc', 26], ['pairs', 'Aa', 52], ['digits', '123', 10], ['count', 'Count', 20], ['words', 'Words', 38], ['colours', 'Colours', 10], ['paint', 'Colouring', 12], ['puzzle', 'Puzzle', 12]];
     pl.innerHTML = L.map(([k, t, n]) => { const d = Math.min((PROG[k] || []).length, n); return `<div class="prow"><span>${t}</span><span class="pb2"><i style="width:${100 * d / n}%"></i></span><b>${d}/${n}</b></div>`; }).join('');
     $('#pclear').onclick = () => { if (confirm('Clear all stars on this device?')) { try { localStorage.removeItem('hp-prog'); localStorage.removeItem('hp-last'); } catch (_) {} location.reload(); } };
   }
@@ -31,15 +31,30 @@
   (function blink() { setTimeout(() => { act('bl', 170); blink(); }, 3500 + Math.random() * 3500); })();
   setInterval(() => { if (Date.now() - touch > 7000 && !$('.svpop') && !$('dialog[open]')) act('wv', 1700); }, 16000);
   window.HPSRAVANI = kind => {               // yay: well done · again: try once more · hi: someone tapped her · big: a whole set is done
-    if (calm()) return; const old = $('.svpop'); if (old) old.remove(); clearTimeout(popT); srv.classList.remove('out');
-    if (kind === 'big') { const b = $('.svbig'); if (b) { b.innerHTML = ''; b.appendChild(full('cp')); } return; }
-    const r = srv.getBoundingClientRect(), left = r.left < innerWidth / 2, p = document.createElement('div'); p.className = 'svpop ' + (left ? 'lf ' : '') + (kind === 'yay' ? 'joy' : ''); p.setAttribute('aria-hidden', 'true');
-    p.style.top = Math.max(2, r.top - 2) + 'px'; p.style[left ? 'left' : 'right'] = (left ? r.right + 4 : Math.max(2, innerWidth - r.right - 2)) + 'px';
-    const t = document.createElement('b'); t.textContent = { yay: 'Yay!', again: 'Try again!', hi: 'Hi!' }[kind]; p.append(full(kind === 'yay' ? 'cp' : 'wv'), t); document.body.appendChild(p); srv.classList.add('out');
-    popT = setTimeout(() => { p.classList.add('bye'); setTimeout(() => { p.remove(); if (!$('.svpop')) srv.classList.remove('out'); }, 260); }, kind === 'yay' ? 2500 : 1500);
+    if (calm()) return; const old = $('.svpop'); if (old) old.remove(); clearTimeout(popT); srv.classList.remove('out', 'cp', 'wv');
+    if (kind === 'big') { const b = $('.svbig'); if (b) { b.innerHTML = ''; b.className = 'svbig cp'; b.appendChild(srv.querySelector('svg').cloneNode(true)); } return; }
+    const r = srv.getBoundingClientRect(), w = srv.offsetWidth, left = r.right < innerWidth / 2, t = document.createElement('b'), z = 2.15; t.className = 'svpop' + (left ? ' lf' : ''); t.textContent = { yay: 'Yay!', again: 'Try again!', hi: 'Hi!' }[kind];
+    t.style.top = r.top + 6 + 'px'; t.style[left ? 'left' : 'right'] = (left ? r.left + w * z + 6 : innerWidth - r.right + w * z + 6) + 'px'; document.body.appendChild(t);
+    srv.classList.remove('wv', 'cp'); srv.classList.add('out', kind === 'yay' ? 'cp' : 'wv'); srv.classList.toggle('lf', left);
+    popT = setTimeout(() => { t.remove(); srv.classList.remove('out', 'cp', 'wv'); }, kind === 'yay' ? 2300 : 1500);
   };
-  function full(c) { const v = srv.querySelector('svg').cloneNode(true); v.setAttribute('viewBox', '0 20 600 980'); v.setAttribute('class', 'sv ' + c); return v; }
   srv.onclick = () => window.HPSRAVANI('hi');
+
+  // shared by the games: voice, ting, stars, a shower of little stars, pictures as big as the room allows
+  let AC = null, spoke = false; document.addEventListener('pointerdown', () => { spoke = true; }, { capture: true, passive: true });
+  window.HPSAY = t => { if (!SET.voice || !spoke || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} };
+  window.HPTING = (f = 880) => { if (!SET.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .36); } catch (_) {} };
+  window.HPGOT = k => PROG[k] || []; window.HPSTAR = (k, i) => { const g = PROG[k] = PROG[k] || []; if (g.includes(i)) return; g.push(i); try { localStorage.setItem('hp-prog', JSON.stringify(PROG)); } catch (_) {} };
+  window.HPWELL = () => { const t = ['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)]; window.HPTING(880); setTimeout(() => window.HPTING(1175), 120); window.HPSRAVANI('yay'); const b = $('#burst'); if (!b) return t; b.innerHTML = '';
+    for (let i = 0; i < 14; i++) { const s = document.createElement('span'); s.textContent = ['⭐', '🌟', '✨', '🎉'][i % 4]; s.style.setProperty('--x', (Math.random() * 240 - 120) + 'px'); s.style.setProperty('--y', (-Math.random() * 200 - 40) + 'px'); b.appendChild(s); } return t; };
+  window.HPFIT = (b, n, max = 170, gap = 10) => { const w = b.clientWidth, h = b.clientHeight; let best = 0, cols = 1; if (!w || !h) return; for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min((w - gap * (c - 1)) / c, (h - gap * (r - 1)) / r, max); if (s > best + .5) { best = s; cols = c; } }
+    best = Math.floor(best); b.style.setProperty('--s', best + 'px'); b.style.paddingInline = Math.max(0, Math.floor((w - cols * best - gap * (cols - 1)) / 2) - 1) + 'px'; };
+  window.HPDONE = (n, href) => setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(n, 26)); if (href !== undefined) window.HPNEXT = href; $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1500);
+
+  // the little friends of the first page: a tap, and they jump
+  all('.pal').forEach(b => b.onclick = () => { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); window.HPTING(660); setTimeout(() => window.HPTING(990), 110);
+    for (let i = 0; i < 6; i++) { const s = document.createElement('i'); s.textContent = ['⭐', '✨', '💛'][i % 3]; s.style.setProperty('--x', (Math.random() * 110 - 80) + 'px'); s.style.setProperty('--y', (Math.random() * 70 - 20) + 'px'); b.appendChild(s); setTimeout(() => s.remove(), 900); } });
+  all('.in .it i').forEach((x, i) => x.style.setProperty('--d', Math.min(i * 35, 600) + 'ms'));
 
   // a grown-ups' sum: before YouTube (unless the grown-ups switched it off) and before the settings
   let then = null;

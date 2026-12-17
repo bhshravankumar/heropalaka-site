@@ -11,6 +11,8 @@ import json
 import os
 import re
 
+import art
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.heropalaka.com"
 
@@ -27,12 +29,12 @@ def svg(p, more=""):
 
 
 IC = {
-    "kids": svg('<circle cx="12" cy="12.5" r="8.5"/><path d="M8.5 15q3.5 3.2 7 0M9 11h.01M15 11h.01M10 4.500q2-2.5 4.5-1.5"/>'),
-    "parents": svg('<circle cx="8.5" cy="7.5" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M2.5 20v-1.500a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5V20M16 14.600h1.600a4 4 0 0 1 4 4V20"/>'),
+    "kids": svg('<circle cx="12" cy="12.5" r="8.5"/><path d="M8.5 15q3.5 3.2 7 0M9 11h.01M15 11h.01M10 4.5q2-2.5 4.5-1.5"/>'),
+    "parents": svg('<circle cx="8.5" cy="7.5" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M2.5 20v-1.5a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5V20M16 14.600h1.600a4 4 0 0 1 4 4V20"/>'),
     "yt": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14.5" rx="4.5" fill="#E62117"/><path d="M10 9v6.500l5.5-3.25z" fill="#fff"/></svg>',
     "set": svg('<circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2.800v2.600M12 18.600v2.600M2.8 12h2.600M18.6 12h2.600M5.5 5.500l1.8 1.800M16.7 16.700l1.8 1.800M5.5 18.500l1.8-1.800M16.7 7.300l1.8-1.8"/>'),
     "find": svg('<circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6 21 21"/>'),
-    "prev": svg('<path d="M15 5l-7 7 7 7"/>'), "next": svg('<path d="M9 5l7 7-7 7"/>'), "up": svg('<path d="M6 15l6-6 6 6"/>'), "again": svg('<path d="M4 12a8 8 0 1 0 2.6-5.900M4 4v4.500h4.5"/>'),
+    "prev": svg('<path d="M15 5l-7 7 7 7"/>'), "next": svg('<path d="M9 5l7 7-7 7"/>'), "up": svg('<path d="M6 15l6-6 6 6"/>'), "again": svg('<path d="M4 12a8 8 0 1 0 2.6-5.900M4 4v4.5h4.5"/>'),
     "close": svg('<path d="M6 6l12 12M18 6L6 18"/>'),
     "lines": svg('<path d="M5 4v16M11 4l8 16"/>'), "curves": svg('<path d="M3 12q3-8 6 0t6 0 6 0"/>'),
     "sound": svg('<path d="M4 10v4h3l5 4V6L7 10zM16 9q2 3 0 6M19 7q3.5 5 0 10"/>'), "picture": svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15l3-4 3 3 2-2 3 3"/>'),
@@ -40,7 +42,9 @@ IC = {
     "count": svg('<g fill="currentColor"><circle cx="6.5" cy="7" r="2.6"/><circle cx="15" cy="7" r="2.6"/><circle cx="6.5" cy="16" r="2.6"/></g><path d="M12.5 16h6M15.5 13v6"/>'),
     "shapes": svg('<path d="M8 4l5 8H3z"/><rect x="13" y="13" width="8" height="8" rx="1"/><circle cx="18" cy="6.5" r="3.2"/>'), "shadow": svg('<circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6" fill="currentColor" opacity=".45"/>'),
     "music": svg('<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'), "book": svg('<path d="M12 6q-4-3-9-1v13q5-2 9 1 4-3 9-1V5q-5-2-9 1zM12 6v13"/>'),
-    "cards": svg('<rect x="3" y="4" width="8" height="11" rx="2"/><rect x="13" y="9" width="8" height="11" rx="2"/>'), "pencil": svg('<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),
+    "cards": svg('<rect x="3" y="4" width="8" height="11" rx="2"/><rect x="13" y="9" width="8" height="11" rx="2"/>'), "paint": svg('<path d="M12 3a9 9 0 1 0 0 18q3 0 2-3t2.5-3H19q2 0 2-3a9 9 0 0 0-9-9z"/><circle cx="8" cy="9" r=".9"/><circle cx="13" cy="7.5" r=".9"/><circle cx="7.5" cy="14" r=".9"/>'),
+    "jigsaw": svg('<path d="M4 8h4.5q-1.5-4 1.5-4t1.5 4H16v4.5q4-1.5 4 1.5t-4 1.5V20H4z"/>'), "eye": svg('<path d="M2 12q10-13 20 0-10 13-20 0z"/><circle cx="12" cy="12" r="3"/>'), "ask": svg('<circle cx="12" cy="12" r="9"/><path d="M9 9.5q0-2.700 3-2.700t3 2.700q0 1.700-3 3V14M12 17h.01"/>'),
+    "bucket": svg('<path d="M4 8h16l-2 12H6zM5 8q7-9 14 0"/>'), "pencil": svg('<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),
     "lotus": svg('<path d="M12 19q-5-5 0-13 5 8 0 13zM12 19q-8 0-9-8 5 0 7 3M12 19q8 0 9-8-5 0-7 3"/>'), "lamp": svg('<path d="M4 13h16q-1.5 6-8 6t-8-6zM12 10q-3-3 0-7 3 4 0 7z"/>'),
 }
 
@@ -50,12 +54,13 @@ SECTIONS = [
         ("lines", "Lines", "/english/tracing/lines/", "lines", 8, "tracing standing sleeping slanting line pattern"), ("curves", "Curves", "/english/tracing/curves/", "curves", 8, "tracing circles zigzag wave pattern"),
         ("A", "ABC", "/english/tracing/capital/", "capital", 26, "capital letters alphabet tracing abcd big"), ("a", "abc", "/english/tracing/small/", "small", 26, "small letters alphabet tracing abcd"),
         ("Aa", "Aa", "/english/tracing/pairs/", "pairs", 52, "capital and small letters together"),
-        ("sound", "Phonics", "", "", 0, "letter sounds"), ("picture", "Words", "", "", 0, "first words"), ("colours", "Colours", "", "", 0, "colors names")]),
+        ("picture", "Words", "/english/words/", "words", 38, "first words animals fruits vegetables vehicles body home"), ("colours", "Colours", "/english/colours/", "colours", 10, "colors names sort"), ("sound", "Phonics", "", "", 0, "letter sounds")]),
     ("Numbers", "#4CAF6A", "#2E7F48", [
         ("123", "123", "/numbers/tracing/digits/", "digits", 10, "numbers tracing 0 9"), ("count", "Count", "/numbers/count/", "count", 20, "counting numbers 1 to 20"),
         ("shapes", "Shapes", "", "", 0, "circle square triangle"), ("shadow", "Shadows", "", "", 0, "shadow match")]),
-    ("Stories", "#E86A7A", "#B8404F", [
-        ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories"), ("cards", "Memory", "", "", 0, "memory game"), ("pencil", "Colouring", "", "", 0, "draw colour")]),
+    ("Play", "#E86A7A", "#B8404F", [
+        ("paint", "Colouring", "/play/colouring/", "paint", 12, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 12, "jigsaw animals pieces"),
+        ("cards", "Memory", "", "", 0, "memory game"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
     ("తెలుగు", "#F0A030", "#9A6200", [
         ("అ", "అ ఆ ఇ", "", "", 0, "telugu letters aksharalu"), ("కా", "గుణింతాలు", "", "", 0, "telugu guninthalu"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
         ("lotus", "పద్యాలు", "", "", 0, "telugu padyalu slokalu"), ("lamp", "పండుగలు", "", "", 0, "telugu festivals sankranti ugadi diwali")]),
@@ -79,8 +84,8 @@ def sravani():
     t = re.sub(r" style='[^']*'", "", t)
     sk = "stroke='#C98A5B' stroke-width='36' fill='none' stroke-linecap='round'/>"
     t += ("<g class='hw'><path d='M402,598 Q500,580 512,462' %s<circle cx='513' cy='448' r='25' fill='#C98A5B'/></g>"
-          "<g class='cl'><path d='M198,598 Q188,672 274,650' %s<circle cx='280' cy='646' r='24' fill='#C98A5B'/></g><g class='cr'><path d='M402,598 Q412,672 326,650' %s<circle cx='320' cy='646' r='24' fill='#C98A5B'/></g>") % (sk, sk, sk)
-    return '<svg class="sv" viewBox="20 40 560 560" aria-hidden="true">%s</svg>' % t.replace("\n", "")
+          "<g class='cl'><path d='M198,590 Q176,640 274,592' %s<circle cx='280' cy='588' r='24' fill='#C98A5B'/></g><g class='cr'><path d='M402,590 Q424,640 326,592' %s<circle cx='320' cy='588' r='24' fill='#C98A5B'/></g>") % (sk, sk, sk)
+    return '<svg class="sv" viewBox="6 70 588 588" aria-hidden="true">%s</svg>' % t.replace("\n", "")
 
 
 def ver(name):
@@ -102,18 +107,21 @@ def page(path, tab, title, desc, body, app=False):
 <body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46"><span class="word" aria-hidden="true"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span></a>
 <a class="ico" href="{yt}" data-gate rel="noopener" aria-label="YouTube">{i_yt}</a><a class="ico" href="/search/"{c_find} aria-label="Search">{i_find}</a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
 <main id="main">{body}</main>
-<nav class="dock" aria-label="Menu"><a class="ico" href="/"{c_kids} aria-label="Kids">{i_kids}</a><a class="ico" href="/parents/"{c_parents} aria-label="Parents">{i_parents}</a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button></nav>
+<nav class="dock" aria-label="Menu"><a class="dk" href="/"{c_kids}>{i_kids}<span>Kids</span></a><a class="dk" href="/parents/"{c_parents}>{i_parents}<span>Parents</span></a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button></nav>
 <dialog id="hpset" aria-label="Settings"><div class="dh"><h2>Settings</h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
-{opts}<div class="seg" role="radiogroup" aria-label="Tracing">{lv}</div></dialog>
+<fieldset class="lvl"><legend>Finger path</legend><p>How close to the line your child's finger must stay while writing.</p>{lv}</fieldset>{opts}</dialog>
 <dialog id="gate" aria-label="Grown-ups"><div class="dh"><h2>Grown-ups: <b id="gq"></b></h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
 <div class="gr"><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer"><button type="button" class="ico go" id="gok" aria-label="OK">{i_next}</button></div></dialog>
 <script src="{js}"></script>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, srv=sravani(), yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
            c_kids=on("kids"), c_parents=on("parents"), c_find=on("find"), i_close=IC["close"], i_next=IC["next"], i_yt=IC["yt"], i_find=IC["find"], i_kids=IC["kids"], i_parents=IC["parents"], i_set=IC["set"],
-           opts="".join('<label class="opt"><span>%s</span><input type="checkbox" role="switch" data-k="%s"></label>' % (t, k) for k, t in (
-               ("voice", "Voice"), ("sound", "Sounds"), ("demo", "Show how to write"), ("arrows", "Arrows"), ("cheer", "Sravani cheers"), ("ytFree", "YouTube without asking"))),
-           lv="".join('<label><input type="radio" name="lvl" value="%s"><span>%s</span></label>' % x for x in (("easy", "Easy"), ("normal", "Normal"), ("hard", "Neat"))))
+           opts="".join('<label class="opt"><span><b>%s</b><small>%s</small></span><input type="checkbox" role="switch" data-k="%s"></label>' % (t, d, k) for k, t, d in (
+               ("voice", "Voice", "Says the letters, numbers and words aloud."), ("sound", "Sounds", "The small ting when something is right."),
+               ("demo", "Show how to write", "A finger writes the letter once, then your child tries."), ("arrows", "Arrows", "Little arrows on the letter show which way to go."),
+               ("cheer", "Sravani cheers", "She claps when your child gets it right."), ("ytFree", "Open YouTube directly", "Off: a small sum for grown-ups comes first, so a child cannot go to YouTube alone. On: it opens at once."))),
+           lv="".join('<label><input type="radio" name="lvl" value="%s"><span><svg viewBox="0 0 80 34" aria-hidden="true"><path d="M8 17H72" stroke="#BFDDF3" stroke-width="%d" stroke-linecap="round"/><path d="%s" fill="none" stroke="#F08C1A" stroke-width="3" stroke-linecap="round"/></svg><b>%s</b><small>%s</small></span></label>' % x for x in (
+               ("easy", 28, "M8 17Q20 2 32 18T56 20T72 14", "Easy", "Age 2–3. Going outside a little is fine."), ("normal", 18, "M8 17Q20 8 32 18T56 19T72 16", "Normal", "Age 4–5. Stay near the line."), ("hard", 8, "M8 17Q20 14 32 17T56 18T72 17", "Neat", "Age 5+. Stay on the line."))))
 
 
 def circle(it):
@@ -125,7 +133,7 @@ def circle(it):
 
 def home():
     b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + "".join(
-        '<section style="--k:%s;--kd:%s"><h2>%s</h2><div class="g">%s</div></section>' % (c, d, t, "".join(circle(x) for x in its)) for t, c, d, its in SECTIONS) + "</div>"
+        '<section style="--k:%s;--kd:%s"><h2>%s<button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for (t, c, d, its), f in zip(SECTIONS, ("sun", "fish", "balloon", "kite"))) + "</div>"
     return page("/", "kids", "HERO Palaka – learn English, numbers and Telugu, for kids",
                 "Free learning games for young children: lines, ABC and number tracing, and counting. No login, no sign-ups.", b)
 
@@ -292,6 +300,52 @@ def count_page():
                 "A calm counting game for young children: tap each thing to count, then pick the number. 1–5, 1–10, 1–20. Free, no login.", b, True)
 
 
+WORDS = [("Animals", "🐘", [("Cow", "🐄"), ("Elephant", "🐘"), ("Monkey", "🐒"), ("Horse", "🐎"), ("Duck", "🦆"), ("Hen", "🐔"), ("Fish", "🐟"), ("Butterfly", "🦋")]),
+         ("Food", "🍌", [("Banana", "🍌"), ("Watermelon", "🍉"), ("Pineapple", "🍍"), ("Tomato", "🍅"), ("Carrot", "🥕"), ("Potato", "🥔"), ("Onion", ""), ("Brinjal", "")]),
+         ("Going places", "🚌", [("Car", "🚗"), ("Bus", "🚌"), ("Train", "🚆"), ("Auto", ""), ("Cycle", "🚲"), ("Boat", "⛵"), ("Aeroplane", "✈️")]),
+         ("My body", "👋", [("Eyes", "👀"), ("Nose", "👃"), ("Ear", "👂"), ("Mouth", "👄"), ("Hand", "✋"), ("Foot", "👣")]),
+         ("At home", "🏠", [("House", "🏠"), ("Chair", ""), ("Bed", "🛏️"), ("Door", "🚪"), ("Fan", ""), ("Clock", "🕒"), ("Book", "📖"), ("Cup", "☕"), ("Key", "🔑")])]
+COLOURS = [("Red", "#E53935", "🍎🍓🍅🌹"), ("Blue", "#1E7BE0", "💙🐳📘"), ("Green", "#36A64F", "🐸🥒🍃🥦"), ("Yellow", "#FFD21F", "🍌🍋🌻🐥"), ("Orange", "#F7861B", "🥕🍊🏀"), ("Pink", "#FF8FBF", "🌸🐷🎀"),
+           ("Purple", "#8646C9", "🍇💜🍆"), ("Brown", "#8A5733", "🐻🍫🐴"), ("Black", "#26262B", "🖤🎱"), ("White", "#FFFFFF", "🥛🐑🥚")]
+
+
+def game(path, title, page_title, desc, stage, bar, data, js, nxt, sheet=""):
+    """one screen: the game, then its row"""
+    b = """<h1 class="sr">%s</h1><section class="play"><div class="stage %s">%s<div id="burst" aria-hidden="true"></div><button type="button" class="bignext" id="next2" aria-label="Next" hidden>%s</button>%s</div><div class="bar">%s</div></section>
+<p id="hint" class="sr" role="status"></p>%s<script>window.GAME=%s;</script><script src="%s" defer></script>""" % (
+        title, js, stage, IC["next"], sheet, bar, DONE.format(i_again=IC["again"], i_next=IC["next"], nxt=nxt), json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver(js + ".js"))
+    return page(path, "kids", page_title + " – HERO Palaka", desc, b, True)
+
+
+DONE = """<dialog id="lvdone" aria-label="All done"><div class="cup"><span class="svbig"></span>🏆</div><p class="stars" id="cstars"></p><div class="dr"><button type="button" class="ico" data-close aria-label="Stay here">{i_again}</button><a class="ico go" href="{nxt}" autofocus aria-label="Next">{i_next}</a></div></dialog>"""
+ICB = '<button type="button" class="ico" id="%s" aria-label="%s">%s</button>'
+CUR = '<button type="button" class="cur" id="open" aria-label="Choose" aria-expanded="false"><b id="now"></b>%s</button>'
+
+
+def words_page():
+    data = {"key": "words", "ask": "Where is the ", "sets": [{"n": n, "i": i, "w": [{"n": w, "p": art.PICS[w] if not x else x} for w, x in its]} for n, i, its in WORDS]}
+    sh = '<div class="sh" id="pick" hidden><div class="tabs big">%s</div></div>' % "".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[0], x[1]) for i, x in enumerate(WORDS))
+    return game("/english/words/", "Words", "First words for kids – animals, food, vehicles", "First words for young children: tap a picture to hear its name, then find it. Free, no login.", '<button type="button" class="askq" id="ask" hidden></button><div id="pics"></div>',
+                CUR % IC["up"] + ICB % ("m-see", "Look", IC["eye"]) + ICB % ("m-find", "Find", IC["ask"]) + ICB % ("again", "Again", IC["again"]), data, "words", "/english/colours/", sh)
+
+
+def colours_page():
+    data = {"key": "colours", "ask": "Find ", "sets": [{"n": "Colours", "i": "", "w": [{"n": n, "c": c, "t": re.findall(".\ufe0f?", t)} for n, c, t in COLOURS]}]}
+    return game("/english/colours/", "Colours", "Colours for kids – names, find and sort", "Ten colours for young children: hear the name, find the colour, then put things in the right bucket. Free, no login.", '<button type="button" class="askq" id="ask" hidden></button><div id="pics"></div>',
+                ICB % ("m-see", "Look", IC["eye"]) + ICB % ("m-find", "Find", IC["ask"]) + ICB % ("m-sort", "Sort", IC["bucket"]) + ICB % ("again", "Again", IC["again"]), data, "words", "/play/colouring/")
+
+
+def picture_page(kind):
+    paint = kind == "colouring"
+    data = {"key": "paint" if paint else "puzzle", "pics": art.animals()}
+    tabs = "" if paint else '<div class="tabs big" id="cuts">%s</div>' % "".join('<button type="button" class="ico" data-n="%d" aria-label="%d pieces"><b>%d</b></button>' % (n, n, n) for n in (4, 6, 9))
+    sh = '<div class="sh" id="pick" hidden>%s<div class="thumbs"></div></div>' % tabs
+    bar = ICB % ("prev", "Back", IC["prev"]) + CUR % IC["up"] + ICB % ("next", "Next", IC["next"]) + ICB % ("again", "Again", IC["again"])
+    if paint:
+        return game("/play/colouring/", "Colouring", "Colouring for kids – animals", "Colouring pages for young children: pick a colour, tap a part of the animal. 12 pictures drawn by us. Free, no login.", '<div id="art"></div><div id="pal"></div>', bar, data, "colouring", "/play/puzzle/", sh)
+    return game("/play/puzzle/", "Puzzle", "Animal puzzles for kids – 4, 6 and 9 pieces", "Simple jigsaw puzzles for young children: 12 animals in 4, 6 or 9 big pieces. Free, no login.", '<div id="board"></div>', bar, data, "puzzle", "/play/colouring/", sh)
+
+
 def parents():
     sets = [{"key": x[0], "items": [{a: it[a] for a in ("n", "s", "c", "svg", "lines") if a in it} for it in x[4]], "lines": [list(y) for y in x[5]]} for x, _b in SETS]
     b = """<div class="in txt"><h1>Parents</h1>
@@ -327,7 +381,8 @@ def moved(to):
 
 
 def main():
-    pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/numbers/count/": count_page()}
+    pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/numbers/count/": count_page(),
+             "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/puzzle/": picture_page("puzzle")}
     pages.update({bs + x[0] + "/": trace_page(x[0]) for x, bs in SETS})
     old = {"/english/": "/", "/numbers/": "/", "/stories/": "/", "/telugu/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place
     for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:
