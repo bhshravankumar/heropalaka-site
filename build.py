@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.heropalaka.com"
 
 # the YouTube channel – put the real link here (empty = a search for the channel's name)
-LINKS = {"channel": ""}
+LINKS = {"channel": "https://www.youtube.com/@heropalakatelugustories"}
 
 
 def yt():
@@ -110,7 +110,7 @@ def page(path, tab, title, desc, body, app=False):
 <nav class="dock" aria-label="Menu"><a class="dk" href="/"{c_kids}>{i_kids}<span>Kids</span></a><a class="dk" href="/parents/"{c_parents}>{i_parents}<span>Parents</span></a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button></nav>
 <dialog id="hpset" aria-label="Settings"><div class="dh"><h2>Settings</h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
 <fieldset class="lvl"><legend>Finger path</legend><p>How close to the line your child's finger must stay while writing.</p>{lv}</fieldset>{opts}</dialog>
-<dialog id="gate" aria-label="Grown-ups"><div class="dh"><h2>Grown-ups: <b id="gq"></b></h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
+<dialog id="gate" aria-label="Parents"><div class="dh"><h2>Parents: <b id="gq"></b></h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
 <div class="gr"><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer"><button type="button" class="ico go" id="gok" aria-label="OK">{i_next}</button></div></dialog>
 <script src="{js}"></script>
 </body></html>
@@ -119,7 +119,7 @@ def page(path, tab, title, desc, body, app=False):
            opts="".join('<label class="opt"><span><b>%s</b><small>%s</small></span><input type="checkbox" role="switch" data-k="%s"></label>' % (t, d, k) for k, t, d in (
                ("voice", "Voice", "Says the letters, numbers and words aloud."), ("sound", "Sounds", "The small ting when something is right."),
                ("demo", "Show how to write", "A finger writes the letter once, then your child tries."), ("arrows", "Arrows", "Little arrows on the letter show which way to go."),
-               ("cheer", "Sravani cheers", "She claps when your child gets it right."), ("ytFree", "Open YouTube directly", "Off: a small sum for grown-ups comes first, so a child cannot go to YouTube alone. On: it opens at once."))),
+               ("cheer", "Sravani cheers", "She claps when your child gets it right."), ("ytFree", "Open YouTube directly", "Off: a small sum for parents comes first, so a child cannot go to YouTube alone. On: it opens at once."))),
            lv="".join('<label><input type="radio" name="lvl" value="%s"><span><svg viewBox="0 0 80 34" aria-hidden="true"><path d="M8 17H72" stroke="#BFDDF3" stroke-width="%d" stroke-linecap="round"/><path d="%s" fill="none" stroke="#F08C1A" stroke-width="3" stroke-linecap="round"/></svg><b>%s</b><small>%s</small></span></label>' % x for x in (
                ("easy", 28, "M8 17Q20 2 32 18T56 20T72 14", "Easy", "Age 2–3. Going outside a little is fine."), ("normal", 18, "M8 17Q20 8 32 18T56 19T72 16", "Normal", "Age 4–5. Stay near the line."), ("hard", 8, "M8 17Q20 14 32 17T56 18T72 17", "Neat", "Age 5+. Stay on the line."))))
 
@@ -351,7 +351,7 @@ def parents():
     b = """<div class="in txt"><h1>Parents</h1>
 <section class="card"><h2>Worksheets</h2><p>Pick a letter to print it. A4, twelve times.</p><div class="tabs" id="wtabs">{tabs}</div><div class="ltr" id="wl"></div></section>
 <section class="card" id="myprog"><h2>Your child's stars</h2><div class="plist"></div><button type="button" class="pb" id="pclear">Clear the stars</button></section>
-<section class="card"><h2>Good to know</h2><ul><li>No login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>YouTube and settings open after a small sum for grown-ups.</li><li>Stars are kept on this device only.</li></ul></section>
+<section class="card"><h2>Good to know</h2><ul><li>No login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>YouTube and settings open after a small sum for parents.</li><li>Stars are kept on this device only.</li></ul></section>
 <section class="card"><h2>How we teach writing</h2>{how}<details><summary>Where this comes from</summary><ul>{src}</ul></details></section>
 <section class="card"><h2>About us</h2><p>HERO Palaka began at home: a family making things for their own little one to learn with joy. Sravani is a curious little girl, and Hero is her talking slate.</p></section>
 <p class="ft"><a href="/privacy/">Privacy</a></p></div><div id="sheet" aria-hidden="true"></div>
@@ -371,7 +371,7 @@ def search():
 
 def privacy():
     b = """<div class="in txt"><h1>Privacy</h1><section class="card"><p>There is no login, no sign-up and no account on this website; we do not ask your child for any personal information.</p>
-<p>The games run in your browser on your device.</p><p>Links to YouTube are behind a grown-ups-only question; YouTube's own policies apply there.</p>
+<p>The games run in your browser on your device.</p><p>Links to YouTube are behind a question for parents; YouTube's own policies apply there.</p>
 <p>If anything here changes, this page will say so.</p></section></div>"""
     return page("/privacy/", "parents", "Privacy – HERO Palaka", "HERO Palaka privacy.", b)
 
