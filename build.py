@@ -94,15 +94,15 @@ def ver(name):
         return "/assets/%s?v=%s" % (name, hashlib.md5(fh.read()).hexdigest()[:8])
 
 
-def page(path, tab, title, desc, body, app=False):
+def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
     """One frame for every page. tab: kids | parents | find"""
     def on(k):
         return ' aria-current="page"' if k == tab else ""
     return """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{base}{path}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{base}/assets/img/logo-en.webp">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="HERO Palaka"><meta property="og:url" content="{base}{path}"><meta property="og:image" content="{base}/assets/share/{pic}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFF6DC"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="{css}"></head>
 <body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46"><span class="word" aria-hidden="true"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span></a>
@@ -115,12 +115,12 @@ def page(path, tab, title, desc, body, app=False):
 <div class="gr"><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer"><button type="button" class="ico go" id="gok" aria-label="OK">{i_next}</button></div></dialog>
 <script src="{js}"></script>
 </body></html>
-""".format(title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, srv=sravani(), yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
+""".format(lang=lang, pic=pic, title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, srv=sravani(), yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
            c_kids=on("kids"), c_parents=on("parents"), c_find=on("find"), i_close=IC["close"], i_next=IC["next"], i_yt=IC["yt"], i_find=IC["find"], i_kids=IC["kids"], i_parents=IC["parents"], i_set=IC["set"],
            opts="".join('<label class="opt"><span><b>%s</b><small>%s</small></span><input type="checkbox" role="switch" data-k="%s"></label>' % (t, d, k) for k, t, d in (
                ("voice", "Voice", "Says the letters, numbers and words aloud."), ("sound", "Sounds", "The small ting when something is right."),
                ("demo", "Show how to write", "A finger writes the letter once, then your child tries."), ("arrows", "Arrows", "Little arrows on the letter show which way to go."),
-               ("cheer", "Sravani cheers", "She claps when your child gets it right."), ("ytFree", "Open YouTube directly", "Off: a small sum for parents comes first, so a child cannot go to YouTube alone. On: it opens at once."))),
+               ("cheer", "Sravani cheers", "She claps when your child gets it right."), ("ytLock", "Lock YouTube", "Off: the YouTube button opens our channel. On: a small sum for parents comes first."))),
            lv="".join('<label><input type="radio" name="lvl" value="%s"><span><svg viewBox="0 0 80 34" aria-hidden="true"><path d="M8 17H72" stroke="#BFDDF3" stroke-width="%d" stroke-linecap="round"/><path d="%s" fill="none" stroke="#F08C1A" stroke-width="3" stroke-linecap="round"/></svg><b>%s</b><small>%s</small></span></label>' % x for x in (
                ("easy", 28, "M8 17Q20 2 32 18T56 20T72 14", "Easy", "Age 2–3. Going outside a little is fine."), ("normal", 18, "M8 17Q20 8 32 18T56 19T72 16", "Normal", "Age 4–5. Stay near the line."), ("hard", 8, "M8 17Q20 14 32 17T56 18T72 17", "Neat", "Age 5+. Stay on the line."))))
 
@@ -183,8 +183,8 @@ def hello():
 def home():
     b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
         '<section style="--k:%s;--kd:%s"><h2>%s<button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for (t, c, d, its), f in zip(SECTIONS, ("sun", "fish", "balloon", "kite"))) + "</div>"
-    return page("/", "kids", "HERO Palaka – learn English, numbers and Telugu, for kids",
-                "Free learning games for young children: lines, ABC and number tracing, and counting. No login, no sign-ups.", b)
+    return page("/", "kids", "HERO Palaka – free Telugu, ABC and number games for kids",
+                "పిల్లలకు తెలుగు అక్షరాలు (అ ఆ ఇ, క ఖ గ), ABC, 123: trace letters with a finger, count, colour and solve puzzles. Ages 2–6. Free, no sign-ups.", b)
 
 
 # ───────── tracing: 5 sets (owner, 15 Dec 2026) – strokes are SVG paths in a 100×100 box, in writing order ─────────
@@ -327,6 +327,40 @@ SETS = [(x, "/english/tracing/") for x in TRACE_PAGES] + [(x, "/numbers/tracing/
 SETIC = {"lines": "lines", "curves": "curves", "capital": "A", "small": "a", "pairs": "Aa", "digits": "1", "achulu": "అ", "hallulu": "క"}
 AFTER = {"digits": "/numbers/count/", "hallulu": "/play/colouring/"}      # where the trophy leads, when it is not the next set
 
+SEO = {  # what parents type into a search → title, description
+    "lines": ("Line tracing for kids – standing, sleeping, slanting lines", "Pre-writing practice: trace standing, sleeping and slanting lines with a finger. A free online game for ages 2–4, with printable worksheets."),
+    "curves": ("Curves and pattern tracing for kids", "Trace curves, circles, zigzags and waves with a finger before learning letters. A free online game for ages 2–5, with printable worksheets."),
+    "capital": ("ABC tracing game – capital letters A to Z", "Trace capital letters A to Z with a finger: arrows show where to start and which way to go. A free online ABC game, with printable worksheets."),
+    "small": ("abc tracing game – small letters a to z", "Trace small letters a to z with a finger, on lines like a notebook. A free online game for kids, with printable worksheets."),
+    "pairs": ("Capital and small letters tracing – Aa to Zz", "A then a, B then b: trace each letter in both its shapes. A free online game for kids, with printable worksheets."),
+    "digits": ("Number tracing 0 to 9 for kids", "Trace numbers 0 to 9 with a finger: arrows show the way. A free online 123 game for kids, with printable worksheets."),
+    "achulu": ("తెలుగు అచ్చులు అ ఆ ఇ ఈ – Telugu vowels tracing game", "అ నుండి అః వరకు 16 అచ్చులు వేలితో రాయడం నేర్చుకోండి. Trace the Telugu varnamala vowels (achulu) online, free; worksheets PDF too."),
+    "hallulu": ("తెలుగు హల్లులు క ఖ గ ఘ – Telugu consonants tracing game", "క నుండి ఱ వరకు 36 హల్లులు వేలితో రాయడం నేర్చుకోండి. Trace the Telugu aksharalu (hallulu) online, free; worksheets PDF too."),
+}
+
+
+def share(path, text):
+    return '<button type="button" class="pb" data-share="%s%s" data-text="%s">Share</button>' % (BASE, path, html.escape(text))
+
+
+def telugu_sheets():
+    """the page for parents and teachers: all 52 letters to print (the PDFs are written by make_media.py)"""
+    def letters(url, its, src):
+        return '<div class="ltr big">%s</div>' % "".join('<a href="%s#%d"%s>%s</a>' % (url, k, ' title="%s"' % w[1] if w[1] else "", it["n"]) for k, (it, w) in enumerate(zip(its, src)))
+
+    def pdf(name, text, pages):
+        return '<a class="dl" href="/assets/pdf/%s.pdf" target="_blank" rel="noopener"><b>%s</b><span>PDF · %d pages</span></a>' % (name, text, pages)
+    b = """<div class="in txt"><h1>తెలుగు అక్షరాలు – వర్క్‌షీట్లు<br>Telugu alphabet tracing worksheets</h1>
+<section class="card"><p>52 అక్షరాలు, A4 సైజులో. ప్రతి అక్షరం ఎక్కడ మొదలుపెట్టాలో చుక్క చూపిస్తుంది; పక్కన నాలుగు సార్లు రాయవచ్చు.</p><p>All 52 Telugu letters for tracing: a dot shows where each line starts, then four to trace. Free to print for home and school.</p>%s%s%s%s</section>
+<section class="card"><h2>అచ్చులు – 16 vowels (achulu)</h2><p>Tap a letter to write it on the screen with a finger.</p>%s</section>
+<section class="card"><h2>హల్లులు – 36 consonants (hallulu)</h2><p>Tap a letter to write it on the screen with a finger.</p>%s</section>
+<section class="card"><h2>How to use them</h2><ul><li>One row a day is enough for a small child.</li><li>First trace with a finger, then with a thick crayon, then a pencil.</li><li>Say the letter and its word together: అ – అమ్మ, ఆ – ఆవు.</li><li>If your family or school writes a letter another way, follow that.</li></ul></section></div>""" % (
+        pdf("telugu-aksharalu-52", "అన్ని అక్షరాలు – all 52", 9), pdf("telugu-achulu", "అచ్చులు – vowels", 3), pdf("telugu-hallulu", "హల్లులు – consonants", 6),
+        share("/telugu/worksheets/", "Telugu letters worksheets (PDF), free:"), letters("/telugu/tracing/achulu/", telugu.ACHULU, telugu.LETTERS), letters("/telugu/tracing/hallulu/", telugu.HALLULU, telugu.CONSONANTS))
+    return page("/telugu/worksheets/", "parents", "Telugu alphabet tracing worksheets PDF – 52 aksharalu, free – HERO Palaka",
+                "తెలుగు అక్షరమాల వర్క్‌షీట్లు: free Telugu varnamala tracing worksheets in PDF, all 52 letters, achulu and hallulu. Print for home or school.", b, pic="telugu")
+
+
 def trace_page(slug):
     order = [x[0][0] for x in SETS]
     k = order.index(slug)
@@ -346,7 +380,8 @@ def trace_page(slug):
         title=title, i_prev=IC["prev"], i_next=IC["next"], i_up=IC["up"], i_again=IC["again"], nxt=AFTER.get(sl) or nxt[1] + nxt[0][0] + "/", js=ver("trace.js"),
         tabs="".join('<a class="ico" href="%s%s/#pick" aria-label="%s"%s>%s</a>' % (bs, x[0], x[2], ' aria-current="page"' if x[0] == sl else "", icon(SETIC[x[0]])) for x, bs in SETS),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    return page(base + sl + "/", "kids", "%s tracing for kids – free – HERO Palaka" % title, "%s: %s Free tracing for kids on phone or tablet, with a printable worksheet. No login." % (title, lead), b, True)
+    t, d = SEO[sl]
+    return page(base + sl + "/", "kids", t + " – HERO Palaka", d, b, True, pic="telugu" if base.startswith("/telugu") else "home")
 
 
 def count_page():
@@ -408,14 +443,15 @@ def picture_page(kind):
 def parents():
     sets = [{"key": x[0], "items": [{a: it[a] for a in ("n", "s", "c", "svg", "lines") if a in it} for it in x[4]], "lines": [list(y) for y in x[5]]} for x, _b in SETS]
     b = """<div class="in txt"><h1>Parents</h1>
-<section class="card"><h2>Worksheets</h2><p>Pick a letter to print it. A4, twelve times.</p><div class="tabs" id="wtabs">{tabs}</div><div class="ltr" id="wl"></div></section>
+<section class="card"><h2>Worksheets</h2><p>Pick a letter to print it. A4, twelve times.</p><div class="tabs" id="wtabs">{tabs}</div><div class="ltr" id="wl"></div><a class="dl" href="/telugu/worksheets/"><b>తెలుగు – all 52 letters</b><span>PDF, 9 pages</span></a></section>
+<section class="card"><h2>Tell a friend</h2><p>Send this site to a family with small children.</p>{share}</section>
 <section class="card" id="myprog"><h2>Your child's stars</h2><div class="plist"></div><button type="button" class="pb" id="pclear">Clear the stars</button></section>
-<section class="card"><h2>Good to know</h2><ul><li>No login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>YouTube and settings open after a small sum for parents.</li><li>Stars are kept on this device only.</li></ul></section>
+<section class="card"><h2>Good to know</h2><ul><li>No login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>Settings open after a small sum for parents. There you can also lock the YouTube button.</li><li>Stars are kept on this device only.</li></ul></section>
 <section class="card"><h2>How we teach writing</h2>{how}<details><summary>Where this comes from</summary><ul>{src}</ul></details></section>
 <section class="card"><h2>About us</h2><p>HERO Palaka began at home: a family making things for their own little one to learn with joy. Sravani is a curious little girl, and Hero is her talking slate.</p></section>
 <p class="ft"><a href="/privacy/">Privacy</a></p></div><div id="sheet" aria-hidden="true"></div>
 <script>window.SETS={data};</script><script src="{js}" defer></script>""".format(
-        tabs="".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[2], icon(SETIC[x[0]])) for i, (x, _b) in enumerate(SETS)),
+        share=share("/", "Free Telugu, ABC and number games for kids:"), tabs="".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[2], icon(SETIC[x[0]])) for i, (x, _b) in enumerate(SETS)),
         how="".join("<details><summary>%s</summary><p>%s</p></details>" % (x[2], GROWN[x[0]]) for x, _b in SETS),
         src="".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, t) for t, u in SOURCES), data=json.dumps(sets, ensure_ascii=False, separators=(",", ":")), js=ver("print.js"))
     return page("/parents/", "parents", "For parents – HERO Palaka", "Printable tracing worksheets, your child's stars, and how HERO Palaka teaches writing.", b)
@@ -430,7 +466,7 @@ def search():
 
 def privacy():
     b = """<div class="in txt"><h1>Privacy</h1><section class="card"><p>There is no login, no sign-up and no account on this website; we do not ask your child for any personal information.</p>
-<p>The games run in your browser on your device.</p><p>Links to YouTube are behind a question for parents; YouTube's own policies apply there.</p>
+<p>The games run in your browser on your device.</p><p>The YouTube button opens our channel on YouTube; YouTube's own policies apply there. Parents can lock the button in the settings.</p>
 <p>If anything here changes, this page will say so.</p></section></div>"""
     return page("/privacy/", "parents", "Privacy – HERO Palaka", "HERO Palaka privacy.", b)
 
@@ -440,7 +476,7 @@ def moved(to):
 
 
 def main():
-    pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/numbers/count/": count_page(),
+    pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/puzzle/": picture_page("puzzle")}
     pages.update({bs + x[0] + "/": trace_page(x[0]) for x, bs in SETS})
     old = {"/english/": "/", "/numbers/": "/", "/stories/": "/", "/telugu/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place

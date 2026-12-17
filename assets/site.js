@@ -1,7 +1,7 @@
 /* HERO Palaka – every page: grown-ups' settings, the sum before YouTube, the pop-ups of the bottom row, stars. Saved on this device only. */
 (function () {
   const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s);
-  const DEF = { ytFree: false, cheer: true, demo: true, arrows: true, voice: true, sound: true, level: 'normal', ink: 'rainbow', board: 'paper' };
+  const DEF = { ytLock: false, cheer: true, demo: true, arrows: true, voice: true, sound: true, level: 'normal', ink: 'rainbow', board: 'paper' };
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('hp-set') || localStorage.getItem('hp-trace') || '{}'); } catch (_) {}
   const SET = window.HPSET = Object.assign({}, DEF, saved);
   window.HPKEEP = () => { try { localStorage.setItem('hp-set', JSON.stringify(SET)); } catch (_) {} document.dispatchEvent(new Event('hp-set')); };
@@ -68,14 +68,17 @@
     setTimeout(nudge, 1900); setInterval(() => { if (!document.hidden) turn(); }, 3400);
   }
 
-  // a grown-ups' sum: before YouTube (unless the grown-ups switched it off) and before the settings
+  // a parent passes the site on: the phone's own share sheet, else WhatsApp
+  all('[data-share]').forEach(b => b.onclick = async () => { const url = b.dataset.share, text = b.dataset.text; if (navigator.share) { try { await navigator.share({ title: 'HERO Palaka', text, url }); } catch (_) {} } else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener'); });
+
+  // a grown-ups' sum: before the settings, and before YouTube if the grown-ups locked it
   let then = null;
   function ask(fn) { const x = 3 + Math.floor(Math.random() * 7), y = 4 + Math.floor(Math.random() * 6); then = fn;
     $('#gq').textContent = x + ' + ' + y + ' = ?'; $('#gq').dataset.v = x + y; $('#ga').value = ''; $('#gate').classList.remove('no'); $('#gate').showModal(); $('#ga').focus(); }
   const ok = () => { const g = $('#gate'); if (+$('#ga').value === +$('#gq').dataset.v) { g.close(); const f = then; then = null; f && f(); } else { $('#ga').value = ''; g.classList.remove('no'); void g.offsetWidth; g.classList.add('no'); $('#ga').focus(); } };
   $('#gok').onclick = ok; $('#ga').onkeydown = e => { if (e.key === 'Enter') ok(); };
   document.addEventListener('click', e => { const a = e.target.closest('a[data-gate]'); if (!a) return; e.preventDefault();
-    const go = () => window.open(a.href, '_blank', 'noopener'); if (SET.ytFree) go(); else ask(go); });
+    const go = () => window.open(a.href, '_blank', 'noopener'); if (SET.ytLock) ask(go); else go(); });
 
   const sd = $('#hpset'), cog = $('#cog');
   cog.onclick = () => { window.HPSHEET(null); ask(() => {

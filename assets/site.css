@@ -166,3 +166,5 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:9px 0;fo
 @media print{html,body{height:auto;overflow:visible;display:block;background:#fff}body>*:not(main),main>*:not(#sheet){display:none!important}main{overflow:visible}#sheet{display:block}#sheet h1{font-size:32px;line-height:1.2;margin:0}#sheet p{margin:0 0 8px;color:#555}
 #sheet .cells{display:grid;grid-template-columns:repeat(3,57mm);justify-content:space-between;gap:5mm}#sheet svg{width:57mm;height:57mm;border:1px solid #ddd;border-radius:6px}}
 @media (max-width:400px){.tabs .ico{--i:min(40px,calc((100vw - 74px)/8))}#wtabs .ico{--i:min(40px,calc((100vw - 84px)/8))}}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#FFF3D6}.card .dl{text-decoration:none;color:var(--ink)}.dl span{font-size:13px;color:#7A5200;white-space:nowrap}
+.ltr.big a{aspect-ratio:1;width:min(100%,52px);margin:auto;border-radius:50%;background:#F6F1E4;display:grid;place-items:center;font-size:21px;line-height:1;color:var(--ink);text-decoration:none}
