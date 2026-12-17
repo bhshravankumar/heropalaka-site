@@ -7,23 +7,18 @@
   const INK = ['#4FA3D9', '#E86A7A', '#4CAF6A', '#F0A030', '#8E6CD9'];
   const SET = window.HPSET || { demo: true, arrows: true, sound: true, voice: true, music: false, cheer: true, level: 'normal', ink: 'rainbow' };
   const keep = () => (window.HPKEEP ? window.HPKEEP() : 0);
-  const face = m => { const f = $('.face'); if (f) f.className = 'face ' + (m || ''); };
   let sparks = [], loop = 0;
   const TH = () => SET.board === 'slate'
     ? { bg: '#22362E', line: 'rgba(255,255,255,.28)', mid: 'rgba(255,170,185,.45)', cur: 'rgba(255,255,255,.75)', later: 'rgba(255,255,255,.28)', arr: 'rgba(255,224,102,.95)', arr2: 'rgba(255,255,255,.3)', ink: 'rgba(255,255,255,.16)', chalk: '#FFFFFF' }
     : { bg: '#FFFFFF', line: '#B9D4E8', mid: '#E7B9C0', cur: '#7d8a84', later: '#cdd4d0', arr: 'rgba(76,175,106,.95)', arr2: 'rgba(150,160,155,.5)', ink: 'rgba(34,51,45,.16)', chalk: '#22332D' };
-  const board = () => { const b = $('.sl'); b.classList.toggle('slate', SET.board === 'slate'); b.classList.toggle('paper', SET.board !== 'slate'); paint(); if (size) fit(); };
+  const board = () => { $('.stage').classList.toggle('slate', SET.board === 'slate'); paint(); if (size) fit(); };
   const colour = (k, i, n) => SET.ink === 'chalk' ? TH().chalk : SET.ink !== 'rainbow' ? SET.ink : (n ? `hsl(${(k * 70 + i / n * 300) % 360},85%,55%)` : INK[k % 5]);
   const PK = 'hp-prog'; let PROG = {}; try { PROG = JSON.parse(localStorage.getItem(PK) || '{}'); } catch (_) {}
   const got = () => (PROG[D.key] = PROG[D.key] || []);
-  function status() { const it = D.items[idx], st = $('#tstat'); if (!st) return;
-    st.textContent = (D.level ? 'Level ' + D.level + ' · ' : '') + (it.kind ? it.kind + ' ' : '') + it.n + ' (' + (idx + 1) + '/' + D.items.length + ')' + (strokes.length > 1 ? ' · Line ' + Math.min(cur + 1, strokes.length) + '/' + strokes.length : ''); }
-  function stars2() {                       // ⭐ on each finished one, the count, ✓ on finished levels
-    const g = got(); document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('got', g.includes(k)));
-    $('#pcount').textContent = '⭐ ' + g.length + ' / ' + D.items.length; $('#pbar i').style.width = (100 * g.length / D.items.length) + '%';
-    document.querySelectorAll('.ttabs [data-lv]').forEach(a => { const n = (PROG[a.dataset.lv] || []).length; a.classList.toggle('lvok', n > 0 && a.dataset.lv in PROG && n >= (+a.dataset.n || 1e9)); });
+  function stars2() {                       // green = already written
+    const g = got(); document.querySelectorAll('#pick .ltr button').forEach((b, k) => b.classList.toggle('ok', g.includes(k)));
   }
-  let touched = false, idx = 0, strokes = [], cur = 0, prog = 0, ink = [], drawing = false, demo = null, size = 0, voiced = false;
+  let lift = 0, touched = false, idx = 0, strokes = [], cur = 0, prog = 0, ink = [], drawing = false, demo = null, size = 0, voiced = false;
   const svgNS = 'http://www.w3.org/2000/svg', probe = document.createElementNS(svgNS, 'path');
   const host = document.createElementNS(svgNS, 'svg'); host.style.cssText = 'position:absolute;width:0;height:0'; host.appendChild(probe); document.body.appendChild(host);
 
@@ -33,21 +28,17 @@
     return pts;
   }
   function fit() {
-    const box = cv.parentElement.getBoundingClientRect();
-    const top = cv.getBoundingClientRect().top + scrollY, below = document.fullscreenElement ? 120 : ($('.crayons').offsetHeight + $('.tools2').offsetHeight + $('.prog').offsetHeight + 40 + (($('.dock') || {}).offsetHeight || 0) + (SET.board === 'slate' ? 40 : 18));
-    size = Math.floor(Math.max(220, Math.min(box.width - 16, innerHeight - (document.fullscreenElement ? 140 : top) - below, 720)));
+    const s = cv.parentElement, w = s.clientWidth, h = s.clientHeight; if (!w || !h) return;
+    size = Math.floor(Math.max(120, Math.min(w - 4, h - 8, 900)));
     const r = devicePixelRatio || 1; cv.width = size * r; cv.height = size * r; cv.style.width = cv.style.height = size + 'px';
     cx.setTransform(r * size / 100, 0, 0, r * size / 100, 0, 0); draw();
   }
   function load(i) {
     idx = (i + D.items.length) % D.items.length; const it = D.items[idx];
     touched = false; strokes = it.s.map(d => { const pts = sample(d); return { d, pts, dot: pts.length < 6 }; }); cur = 0; prog = 0; ink = []; stopDemo();
-    $('#tname').textContent = it.n; $('#done').classList.remove('on');
-    document.querySelectorAll('.pick button').forEach((b, k) => b.classList.toggle('on', k === idx));
-    const on = document.querySelector('.pick button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
-    try { localStorage.setItem('hp-last', JSON.stringify({ u: location.pathname + '#' + idx, t: document.querySelector('.tr-top h1').textContent.replace('✍️', '').trim(), n: it.n })); } catch (_) {}
-    status(); const tn = $('#tipn'), tt = $('#tipt'); if (tn) { tn.textContent = it.n + ':'; tt.textContent = it.tip || ''; }
-    face(''); say(it.say || it.n, false); hint('Start where Hero sits ' + (strokes.length > 1 ? '– line 1, then 2…' : '') + ' 👆'); draw();
+    $('#next2').hidden = true; $('#now').innerHTML = glyph(it);
+    document.querySelectorAll('#pick .ltr button').forEach((b, k) => { b.classList.toggle('on', k === idx); b.setAttribute('aria-pressed', k === idx); });
+    say(it.say || it.n, false); hint(it.n); draw();
     cv.classList.remove('in'); void cv.offsetWidth; cv.classList.add('in');
     clearTimeout(load.t); if ((SET.demo || SET.level === 'easy') && !calm) load.t = setTimeout(() => show(true), 650);
   }
@@ -85,8 +76,8 @@
         cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(-1.6, -2.2); cx.lineTo(1, 0); cx.lineTo(-1.6, 2.2); cx.stroke(); cx.restore(); } });
     if (cur < strokes.length) {             // ⭐ where this line ends, Hero where to go next (he rides along as the child traces)
       const s = strokes[cur], p = s.pts, e = p[p.length - 1];
-      if (s.dot) { star(e[0], e[1], 4, '#FFC83D'); cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = 'bold 3.6px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText('tap', e[0] + 5.5, e[1]); }
-      else { star(e[0], e[1], 3.6, '#FFC83D'); const h = p[prog]; heroFace(h[0], h[1], 4.6); }
+      if (s.dot) { star(e[0], e[1], 4, '#FFC83D'); cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = '7px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText('👆', e[0] + 4.5, e[1] + 3); }
+      else { star(e[0], e[1], 3.6, '#FFC83D'); const h = p[prog]; heroFace(h[0], h[1] - lift, 4.6); }
       if (strokes.length > 1) { cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = 'bold 3.2px system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; const st = p[0]; cx.fillText(cur + 1, st[0] - 6.5, st[1] - 5); }
     }
     if (demo && demo.p) {                    // the pen shows the way: the road fills in order, a finger at its tip
@@ -94,7 +85,7 @@
       cx.font = '9px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillText('☝️', demo.p[0] - 2.5, demo.p[1] - 1); }
     sparks.forEach(q => { cx.fillStyle = `rgba(255,200,61,${q.a})`; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.fill(); });
   }
-  const tol = () => ({ easy: 13, normal: 10, hard: 7 }[SET.level] || 10) + (document.fullscreenElement ? 1.5 : 0);
+  const tol = () => ({ easy: 13, normal: 10, hard: 7 }[SET.level] || 10);
   function at(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 100 / r.width, (e.clientY - r.top) * 100 / r.height]; }
   function near(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) < tol(); }
   function move(e) {
@@ -103,14 +94,14 @@
     if (!calm) { sparks.push({ x: p[0] + Math.random() * 3 - 1.5, y: p[1] + Math.random() * 3 - 1.5, r: .6 + Math.random(), a: .9 }); if (!loop) tick(); }
     if (strokes[cur].dot && near(p, pts[0])) prog = pts.length - 1;
     for (let j = Math.min(pts.length - 1, prog + 8); j > prog; j--) if (near(p, pts[j])) { prog = j; break; }  // forward only: the right direction
-    if (prog >= pts.length - 2) { cur++; prog = 0; ink = []; ding(); status(); face('happy'); setTimeout(() => { if (cur < strokes.length) face(''); }, 700); if (cur >= strokes.length) finish(); else hint('Now number ' + (cur + 1) + ' ✨'); }
+    if (prog >= pts.length - 2) { cur++; prog = 0; ink = []; ding(); if (cur >= strokes.length) finish(); else hint('Line ' + (cur + 1)); }
     draw();
   }
   cv.addEventListener('pointerdown', e => {
     e.preventDefault(); cv.setPointerCapture(e.pointerId); stopDemo(); voiced = true; touched = true;
     if (cur >= strokes.length) return; drawing = true; ink.push([at(e)]);
     if (strokes[cur].dot && near(at(e), strokes[cur].pts[0])) { move(e); return; }
-    if (prog === 0 && !near(at(e), strokes[cur].pts[0])) hint('Start where Hero sits 👆');
+    if (prog === 0 && !near(at(e), strokes[cur].pts[0])) { hint('Start where Hero sits'); hop(); }
   });
   cv.addEventListener('pointermove', move);
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { drawing = false; }));
@@ -118,10 +109,11 @@
   function finish() {
     const g = got(); const fresh = !g.includes(idx); if (fresh) { g.push(idx); try { localStorage.setItem(PK, JSON.stringify(PROG)); } catch (_) {} } stars2();
     if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); $('#lvdone').showModal(); }, 1600);
-    face('happy big'); if (SET.cheer !== false) { const c = $('.friend'); if (c) { c.classList.remove('yay'); void c.offsetWidth; c.classList.add('yay'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('yay'), 2600); } }
-    hint(''); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
-    const nx = D.items[(idx + 1) % D.items.length]; $('#nextlbl').textContent = 'Next: ' + (nx.kind ? nx.kind.toLowerCase() + ' ' : '') + nx.n; $('#done').classList.add('on'); if (!calm) { stars(); confetti(); const b = $('.sl'); b.classList.remove('win'); void b.offsetWidth; b.classList.add('win'); }
+    cheer(); hint('Well done!'); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
+    $('#next2').hidden = false; if (!calm) { stars(); confetti(); }
   }
+  function cheer() { const c = $('.cheer'); if (SET.cheer === false) return; c.classList.add('go'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('go'), 2600); }
+  let hopT = 0; function hop() { if (calm || hopT) return; let k = 0; hopT = 1; (function f() { lift = Math.abs(Math.sin(k / 24 * Math.PI * 3)) * 5; draw(); if (++k <= 24) requestAnimationFrame(f); else { lift = hopT = 0; draw(); } })(); }      // Hero jumps: start here
   function stars() {
     const box = $('#burst'); box.innerHTML = '';
     for (let i = 0; i < 14; i++) { const s = document.createElement('span'); s.textContent = ['⭐', '🌟', '✨', '🎉'][i % 4];
@@ -131,7 +123,7 @@
   function tone(f, t, d, v, type) { const a = ac(), o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.value = f; o.connect(g); g.connect(a.destination);
     g.gain.setValueAtTime(v, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + t + d); o.start(a.currentTime + t); o.stop(a.currentTime + t + d + .02); }
   function confetti() {                     // a colourful blast over the slate
-    const c = document.createElement('canvas'), box = $('.sl'), r = box.getBoundingClientRect(), px = devicePixelRatio || 1;
+    const c = document.createElement('canvas'), box = $('.stage'), r = box.getBoundingClientRect(), px = devicePixelRatio || 1;
     c.className = 'boom'; c.width = r.width * px; c.height = r.height * px; box.appendChild(c); const g = c.getContext('2d'); g.scale(px, px);
     const cols = ['#E86A7A', '#4FA3D9', '#F0A030', '#4CAF6A', '#8E6CD9', '#FFC83D'], P = [];
     for (let i = 0; i < 90; i++) P.push({ x: r.width / 2, y: r.height * .55, vx: Math.random() * 12 - 6, vy: -Math.random() * 11 - 4, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, a: Math.random() * 6, va: Math.random() * .4 - .2, c: cols[i % 6] });
@@ -141,50 +133,44 @@
   }
   function ding() { if (!SET.sound) return; try { tone(880, 0, .2, .12); tone(1320, .08, .2, .08); } catch (_) {} }
   function say(t, force) { if (!SET.voice || !('speechSynthesis' in window) || (!voiced && !force)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} }
-  function hint(t) { clearTimeout(hint.t); hint.t = setTimeout(() => $('#hint').classList.add('gone'), 2600); $('#hint').classList.remove('gone'); $('#hint').textContent = t; const b = $('#hint'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  function hint(t) { $('#hint').textContent = t; }
   function stopDemo() { if (demo && demo.t) cancelAnimationFrame(demo.t); if (demo) { demo = null; draw(); } }
   function show(auto) {                     // the way to write it: a pen draws each line in order, along the arrows
     if (cur >= strokes.length || (auto === true && touched)) return;
     stopDemo(); if (auto !== true) { voiced = true; say(D.items[idx].say || D.items[idx].n, true); }
-    if (calm) { hint('Follow the arrows from Hero'); return; }
-    const all = strokes.slice(cur); let k = 0, i = 0, wait = 0; hint('Watch how to write it 👀'); face('wow');
+    if (calm) return;
+    const all = strokes.slice(cur); let k = 0, i = 0, wait = 0;
     const step = () => {
       if (wait > 0) { wait--; demo.t = requestAnimationFrame(step); return; }
-      if (k >= all.length) { demo.end = (demo.end || 0) + 1; if (demo.end > 30) { demo = null; draw(); face(''); hint('Your turn! Start where Hero sits 👆'); return; } demo.t = requestAnimationFrame(step); draw(); return; }
+      if (k >= all.length) { demo.end = (demo.end || 0) + 1; if (demo.end > 30) { demo = null; draw(); hop(); return; } demo.t = requestAnimationFrame(step); draw(); return; }
       demo = Object.assign(demo || {}, { k: k + cur, i: i, p: all[k].pts[i] }); i += 1;
       if (i >= all[k].pts.length) { k++; i = 0; wait = 18; }
       draw(); demo.t = requestAnimationFrame(step);
     };
     demo = {}; step();
   }
-  $('#show').onclick = () => show(false);
-  $('#again').onclick = () => load(idx);
-  $('#next').onclick = () => load(idx + 1);
-  $('#prev').onclick = () => load(idx - 1);
-  $('#next2').onclick = () => load(idx + 1);
-  $('#pl').onclick = () => $('.pick').scrollBy({ left: -240, behavior: 'smooth' }); $('#pr').onclick = () => $('.pick').scrollBy({ left: 240, behavior: 'smooth' });
-  addEventListener('keydown', e => { if (e.key === 'ArrowRight') load(idx + 1); if (e.key === 'ArrowLeft') load(idx - 1); });
+  $('#again').onclick = () => { voiced = true; load(idx); clearTimeout(load.t); setTimeout(() => show(true), 350); };
+  $('#next').onclick = $('#next2').onclick = () => { voiced = true; load(idx + 1); };
+  $('#prev').onclick = () => { voiced = true; load(idx - 1); };
+  addEventListener('keydown', e => { if (document.querySelector('dialog[open]')) return; if (e.key === 'ArrowRight') load(idx + 1); if (e.key === 'ArrowLeft') load(idx - 1); });
   const cr = $('.crayons'); const COLS = ['rainbow', 'chalk', '#FF6B6B', '#FFA94D', '#FFD43B', '#51CF66', '#4DABF7', '#DA77F2'];
   function paint() {
-    cr.innerHTML = `<button type="button" class="palk${SET.board === 'slate' ? ' on' : ''}" aria-pressed="${SET.board === 'slate'}" title="Hero Palaka slate">` +
+    cr.innerHTML = `<button type="button" class="palk${SET.board === 'slate' ? ' on' : ''}" aria-pressed="${SET.board === 'slate'}" aria-label="Hero Palaka slate">` +
       `<svg viewBox="0 0 34 24"><rect x="1" y="1" width="32" height="22" rx="4" fill="#A0672F"/><rect x="4.5" y="4.5" width="25" height="15" rx="2" fill="#22362E"/><circle cx="13" cy="10" r="1.6" fill="#fff"/><circle cx="21" cy="10" r="1.6" fill="#fff"/><path d="M13 14q4 3 8 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></button>` +
       COLS.map(c => `<button type="button" data-c="${c}" aria-label="${c === 'rainbow' ? 'Rainbow' : c === 'chalk' ? 'Chalk' : 'Colour'}" style="--c:${c === 'rainbow' ? 'conic-gradient(red,orange,yellow,green,blue,violet,red)' : c === 'chalk' ? TH().chalk : c}"></button>`).join('');
     cr.querySelectorAll('[data-c]').forEach(b => { b.classList.toggle('on', b.dataset.c === SET.ink); b.onclick = () => { SET.ink = b.dataset.c; keep(); paint(); draw(); try { tone(660, 0, .12, .06); } catch (_) {}
-      const sl = $('.sl'); sl.style.setProperty('--tint', b.dataset.c === 'rainbow' ? '#FF6B6B' : b.dataset.c === 'chalk' ? TH().chalk : b.dataset.c); sl.classList.remove('tint'); void sl.offsetWidth; sl.classList.add('tint');
-      const nb = cr.querySelector('[data-c="' + b.dataset.c + '"]'); if (nb) { nb.classList.add('boing'); } }; });
-    cr.querySelector('.palk').onclick = () => { SET.board = SET.board === 'slate' ? 'paper' : 'slate'; keep(); };
+      HPSHEET(null); }; });
+    $('#ink i').style.background = SET.ink === 'rainbow' ? '' : SET.ink === 'chalk' ? TH().chalk : SET.ink;
+    cr.querySelector('.palk').onclick = () => { SET.board = SET.board === 'slate' ? 'paper' : 'slate'; keep(); HPSHEET(null); };
   }
   document.addEventListener('hp-set', () => { board(); draw(); });
-  $('#full').onclick = () => { const w = $('.trace'); if (!document.fullscreenElement) (w.requestFullscreen || w.webkitRequestFullscreen).call(w); else document.exitFullscreen(); };
-  document.addEventListener('fullscreenchange', () => { $('.trace').classList.toggle('big', !!document.fullscreenElement); setTimeout(fit, 60); });
-  $('#print').onclick = () => {             // a worksheet: this item, dotted, to trace on paper
-    const it = D.items[idx], one = `<svg viewBox="0 0 100 100">${(D.lines || []).map(([y, d]) => `<line x1="2" x2="98" y1="${y}" y2="${y}" stroke="${d ? '#e7b9c0' : '#b9d4e8'}" stroke-width=".5" ${d ? 'stroke-dasharray="1.5 1.5"' : ''}/>`).join('')}${it.s.map(d => `<path d="${d}" fill="none" stroke="#888" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 3.4"/>`).join('')}</svg>`;
-    $('#sheet').innerHTML = `<h1>${it.n}</h1><p>Trace with a pencil. Start at the top. ⭐ HERO Palaka · heropalaka.com</p><div class="cells">${one.repeat(12)}</div>`;
-    window.print();
-  };
-  const pk = $('.pick'); pk.innerHTML = D.items.map((it, k) => `<button type="button" aria-label="${it.n}">${it.svg ? `<svg viewBox="-8 -8 116 116">${it.s.map(d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>` : (it.c || it.n)}</button>`).join('');
-  pk.querySelectorAll('button').forEach((b, k) => b.onclick = () => { voiced = true; load(k); });
-  addEventListener('resize', fit); board();
-  document.querySelectorAll('#lvdone [data-x]').forEach(b => b.onclick = () => $('#lvdone').close());
-  const want = parseInt(location.hash.slice(1), 10); load(isNaN(want) ? 0 : want); fit(); stars2();
+  function glyph(it) { return it.svg ? `<svg viewBox="-8 -8 116 116">${it.s.map(d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>` : (it.c || it.n); }
+  const pk = $('#pick .ltr'); pk.innerHTML = D.items.map(it => `<button type="button" aria-label="${it.n}">${glyph(it)}</button>`).join('');
+  pk.querySelectorAll('button').forEach((b, k) => b.onclick = () => { voiced = true; HPSHEET(null); load(k); });
+  const HPSHEET = window.HPSHEET; $('#open').onclick = () => HPSHEET('pick'); $('#ink').onclick = () => HPSHEET('inks');
+  new ResizeObserver(fit).observe($('.stage')); board();
+  // where to begin: the one in the address, else the first not yet written
+  const want = parseInt(location.hash.slice(1), 10), first = D.items.findIndex((_, k) => !got().includes(k)); load(isNaN(want) ? Math.max(0, first) : want); fit(); stars2();
+  if (location.hash === '#pick') { HPSHEET('pick'); history.replaceState(null, '', location.pathname); }
+  if (/^(localhost|127\.)/.test(location.hostname)) window.hpTest = { strokes: () => strokes, cur: () => cur, idx: () => idx, size: () => size };      // only for our own checks
 })();
