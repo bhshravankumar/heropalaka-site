@@ -58,7 +58,7 @@
     for (let i = 0; i < 6; i++) { const s = document.createElement('i'); s.textContent = ['⭐', '✨', '💛'][i % 3]; s.style.setProperty('--x', (Math.random() * 110 - 80) + 'px'); s.style.setProperty('--y', (Math.random() * 70 - 20) + 'px'); b.appendChild(s); setTimeout(() => s.remove(), 900); } });
   all('.in .it i').forEach((x, i) => x.style.setProperty('--d', Math.min(i * 35, 600) + 'ms'));
 
-  // the first page: the slate shows one game after another; that game's icon hops with a little hand (if it is off the screen, one that can be seen)
+  // the first page: the slate shows one game after another; that game's icon lights up (scrolled away: one that can be seen)
   const SC = [...all('.sc')], main = $('#main'); if (SC.length && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     let k = 0, still = 0; const games = [...all('.in a.it')], calmDown = () => { still = Date.now() + 1800; }; main.addEventListener('scroll', calmDown, { passive: true }); main.addEventListener('pointerdown', calmDown, { passive: true });
     const seen = x => { const r = x.getBoundingClientRect(), m = main.getBoundingClientRect(); return r.top > m.top - 4 && r.bottom < m.bottom + 4; };

@@ -3,7 +3,7 @@
     python3 build.py
 
 Every page is one screen: logo + name, YouTube and search at the top; kids, parents and settings at the foot, icons only, a circle round the chosen one
-(owner, 17 Dec 2026). Change the YouTube link in LINKS below. No ads, no tracking, no cookies.
+(owner, 17 Dec 2026). Change the YouTube link in LINKS below. No tracking, no cookies.
 """
 import hashlib
 import html
@@ -132,7 +132,7 @@ def circle(it):
 
 
 def hello():
-    """the top of the first page: Hero's slate shows every game we have, one by one (site.js turns them, and nudges that game's icon below); a crayon line"""
+    """the top of the first page: Hero's slate shows every game we have, one by one (site.js turns them, and nudges that game's icon below lights up); a crayon line"""
     items = {x[0]: x[4] for x, _b in SETS}
     Y, C, P = "#FFD84D", "#8FE3FF", "#FF9CC6"
 
@@ -162,9 +162,20 @@ def hello():
           ("colours", "/english/colours/", "".join(pop('<circle cx="%d" cy="%d" r="13" fill="%s"/>' % q, .1 + k * .4) for k, q in enumerate(((36, 40, "#E53935"), (64, 40, "#FFD21F"), (50, 62, "#1E7BE0"))))),
           ("pairs", "/english/tracing/pairs/", wr(items["capital"][0]["s"], Y, .46, 10, 27) + wr(items["small"][0]["s"], P, .46, 44, 21, 1.1))]
     g = "".join('<g class="sc%s" data-k="%s" data-u="%s">%s</g>' % ("" if k else " on", key, u, b) for k, (key, u, b) in enumerate(sc))
-    return ('<div class="hi"><a class="hs" href="%s" aria-label="Play"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="90" height="80" rx="11" fill="#A0672F"/><rect x="13" y="18" width="74" height="64" rx="5" fill="#22362E"/>'
-            '<g fill="none" stroke-linecap="round" stroke-linejoin="round">%s</g></svg></a><p>Learn by playing!<small>ABC, numbers, colours, puzzles</small><small>Ages 2–6 · Free · No ads</small></p></div>'
-            '<div class="crayon" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % (sc[0][1], g)
+    beads = "".join('<circle cx="%d" cy="8" r="4.4" fill="%s"/><circle cx="%.1f" cy="6.6" r="1.3" fill="#fff" opacity=".65"/>' % (x, c, x - 1.3) for x, c in (
+        (22, "#E8445A"), (31, "#F79A1E"), (40, "#FFD23D"), (60, "#2FB463"), (69, "#2C8CEB"), (78, "#8E44D9")))
+    slate = ('<svg viewBox="-3 -6 106 104" aria-hidden="true"><defs><linearGradient id="wd" x2="0" y2="1"><stop stop-color="#D08F4E"/><stop offset=".5" stop-color="#B0713A"/><stop offset="1" stop-color="#8F5527"/></linearGradient>'
+             '<linearGradient id="st" x2=".6" y2="1"><stop stop-color="#34534A"/><stop offset="1" stop-color="#1B2E27"/></linearGradient></defs>'
+             '<rect x="0" y="-3" width="100" height="96" rx="12" fill="#6E3F1B"/><rect x="0" y="-5" width="100" height="95" rx="12" fill="url(#wd)"/><path d="M11 -2.500H89" stroke="#F3C992" stroke-width="1.600" stroke-linecap="round" opacity=".8"/>'
+             '<g stroke="#7A4820" stroke-width=".8" fill="none" opacity=".4"><path d="M4 28q3 14 0 30M96 24q-3 16 0 34M18 87.500q20-2 44 0"/></g>'
+             '<rect x="14" y="3" width="72" height="10" rx="5" fill="#5A3314"/><path d="M15 8H85" stroke="#E8D2AE" stroke-width="1.200"/>%s'
+             '<rect x="8.500" y="16" width="83" height="69" rx="7" fill="#5A3314"/><rect x="10" y="17.500" width="80" height="66" rx="6" fill="url(#st)"/><path d="M18 76q14-9 30-4M60 27q12-4 22 2" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".045"/>'
+             '<g fill="none" stroke-linecap="round" stroke-linejoin="round">%s</g>'
+             '<g transform="rotate(-14 84 90)"><rect x="72" y="87" width="22" height="6.500" rx="3" fill="#C9C2B2"/><rect x="72" y="85.500" width="22" height="6.500" rx="3" fill="#FFFDF6"/></g></svg>') % (beads, g)
+    slate = re.sub(r"(\.\d)00\b", r"\1", slate)
+    return ('<div class="hi"><a class="hs" href="%s" aria-label="Play">%s</a><p class="ht">Learn with <span class="word"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span> and Sravani!</p>'
+            '<div class="hp"><p>Write letters and numbers, count, learn first words and colours, paint and solve puzzles.</p><p><b>Ages 2–6</b><b>Free forever</b><b>No sign-ups</b></p></div></div>'
+            '<div class="crayon" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % (sc[0][1], slate)
 
 
 def home():
