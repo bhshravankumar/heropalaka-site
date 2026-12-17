@@ -131,8 +131,17 @@ def circle(it):
     return '<a class="it" href="%s" data-prog="%s/%d"><i>%s</i><span>%s</span></a>' % (url, key, n, icon(ic), name)
 
 
+def hello():
+    """the top of the first page: Hero's slate writes A, 1 and a heart by itself; for grown-ups, what this is; then a crayon line"""
+    marks = [("#FFD84D", ["M50 24 34 76", "M50 24 66 76", "M40 58H60"]), ("#8FE3FF", ["M42 34 52 25V76", "M42 76H62"]), ("#FF9CC6", ["M50 43C46 32 28 32 28 47C28 60 42 67 50 74C58 67 72 60 72 47C72 32 54 32 50 43"])]
+    g = "".join('<g class="w" stroke="%s" style="--g:%ds">%s</g>' % (c, i * 3, "".join('<path pathLength="1" d="%s" style="--t:%.1fs"/>' % (d, i * 3 + .2 + k * .55) for k, d in enumerate(ds))) for i, (c, ds) in enumerate(marks))
+    return ('<div class="hi"><a class="hs" href="/english/tracing/capital/" aria-label="Write ABC"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="90" height="80" rx="11" fill="#A0672F"/><rect x="13" y="18" width="74" height="64" rx="5" fill="#22362E"/>'
+            '<g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">%s</g></svg></a><p>Learn by playing!<small>ABC, numbers, colours, puzzles</small><small>Ages 2–6 · Free · No ads</small></p></div>'
+            '<div class="crayon" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % g
+
+
 def home():
-    b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + "".join(
+    b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
         '<section style="--k:%s;--kd:%s"><h2>%s<button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for (t, c, d, its), f in zip(SECTIONS, ("sun", "fish", "balloon", "kite"))) + "</div>"
     return page("/", "kids", "HERO Palaka – learn English, numbers and Telugu, for kids",
                 "Free learning games for young children: lines, ABC and number tracing, and counting. No login, no sign-ups.", b)
