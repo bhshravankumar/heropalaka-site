@@ -12,6 +12,8 @@
   const opener = { pick: '#open', inks: '#ink' };
   window.HPSHEET = id => all('.sh').forEach(s => { s.hidden = !(s.id === id && s.hidden); const o = $(opener[s.id]); if (o) o.setAttribute('aria-expanded', !s.hidden);
     if (!s.hidden) { const on = s.querySelector('.ltr .on'); if (on) on.scrollIntoView({ block: 'nearest' }); } });
+  // the phone's Back button closes an open pop-up first, instead of leaving the game
+  let cw = null; const sheets = window.HPSHEET; window.HPSHEET = id => { sheets(id); const open = !!$('.sh:not([hidden])'); if (open && !cw && window.CloseWatcher) { try { cw = new CloseWatcher(); cw.onclose = () => { cw = null; sheets(null); }; } catch (_) { cw = null; } } else if (!open && cw) { const c = cw; cw = null; c.onclose = null; c.destroy(); } };
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.sh,.bar,dialog')) window.HPSHEET(null); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') window.HPSHEET(null); });
 
@@ -59,7 +61,7 @@
   // a grown-ups' sum: before YouTube (unless the grown-ups switched it off) and before the settings
   let then = null;
   function ask(fn) { const x = 3 + Math.floor(Math.random() * 7), y = 4 + Math.floor(Math.random() * 6); then = fn;
-    $('#gq').textContent = x + ' + ' + y; $('#gq').dataset.v = x + y; $('#ga').value = ''; $('#gate').classList.remove('no'); $('#gate').showModal(); $('#ga').focus(); }
+    $('#gq').textContent = x + ' + ' + y + ' = ?'; $('#gq').dataset.v = x + y; $('#ga').value = ''; $('#gate').classList.remove('no'); $('#gate').showModal(); $('#ga').focus(); }
   const ok = () => { const g = $('#gate'); if (+$('#ga').value === +$('#gq').dataset.v) { g.close(); const f = then; then = null; f && f(); } else { $('#ga').value = ''; g.classList.remove('no'); void g.offsetWidth; g.classList.add('no'); $('#ga').focus(); } };
   $('#gok').onclick = ok; $('#ga').onkeydown = e => { if (e.key === 'Enter') ok(); };
   document.addEventListener('click', e => { const a = e.target.closest('a[data-gate]'); if (!a) return; e.preventDefault();
