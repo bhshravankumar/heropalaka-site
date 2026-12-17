@@ -21,7 +21,7 @@
   let PROG = {}; try { PROG = JSON.parse(localStorage.getItem('hp-prog') || '{}'); } catch (_) {}
   all('[data-prog]').forEach(c => { const [k, n] = c.dataset.prog.split('/'), d = Math.min((PROG[k] || []).length, +n); if (d) { c.classList.add('has'); c.style.setProperty('--p', 100 * d / n + '%'); } });
   const pl = $('#myprog .plist'); if (pl) {
-    const L = [['lines', 'Lines', 8], ['curves', 'Curves', 8], ['capital', 'ABC', 26], ['small', 'abc', 26], ['pairs', 'Aa', 52], ['digits', '123', 10], ['count', 'Count', 20], ['achulu', 'అ ఆ ఇ', 15], ['words', 'Words', 38], ['colours', 'Colours', 10], ['paint', 'Colouring', 12], ['puzzle', 'Puzzle', 12]];
+    const L = [['lines', 'Lines', 8], ['curves', 'Curves', 8], ['capital', 'ABC', 26], ['small', 'abc', 26], ['pairs', 'Aa', 52], ['digits', '123', 10], ['count', 'Count', 20], ['achulu', 'అ ఆ ఇ', 16], ['hallulu', 'క ఖ గ', 36], ['words', 'Words', 38], ['colours', 'Colours', 10], ['paint', 'Colouring', 12], ['puzzle', 'Puzzle', 12]];
     pl.innerHTML = L.map(([k, t, n]) => { const d = Math.min((PROG[k] || []).length, n); return `<div class="prow"><span>${t}</span><span class="pb2"><i style="width:${100 * d / n}%"></i></span><b>${d}/${n}</b></div>`; }).join('');
     $('#pclear').onclick = () => { if (confirm('Clear all stars on this device?')) { try { localStorage.removeItem('hp-prog'); localStorage.removeItem('hp-last'); } catch (_) {} location.reload(); } };
   }

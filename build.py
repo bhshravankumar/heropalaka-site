@@ -63,7 +63,7 @@ SECTIONS = [
         ("paint", "Colouring", "/play/colouring/", "paint", 12, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 12, "jigsaw animals pieces"),
         ("cards", "Memory", "", "", 0, "memory game"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
     ("తెలుగు", "#F0A030", "#9A6200", [
-        ("అ", "అ ఆ ఇ", "/telugu/tracing/achulu/", "achulu", 15, "telugu letters aksharalu achulu vowels tracing write"), ("కా", "గుణింతాలు", "", "", 0, "telugu guninthalu"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
+        ("అ", "అ ఆ ఇ", "/telugu/tracing/achulu/", "achulu", 16, "telugu letters aksharalu achulu vowels tracing write"), ("క", "క ఖ గ", "/telugu/tracing/hallulu/", "hallulu", 36, "telugu letters aksharalu hallulu consonants tracing write"), ("కా", "గుణింతాలు", "", "", 0, "telugu guninthalu"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
         ("lotus", "పద్యాలు", "", "", 0, "telugu padyalu slokalu"), ("lamp", "పండుగలు", "", "", 0, "telugu festivals sankranti ugadi diwali")]),
 ]
 
@@ -316,13 +316,16 @@ NUMBER_PAGES = [("digits", "Numbers 0–9", "Numbers 0–9", "Trace 0 to 9. Star
 # ───────── తెలుగు (owner, 17 Dec 2026): అ … అః on the same road; the letters are drawn in telugu.py ─────────
 GROWN["achulu"] = ("Telugu letters are round, so most are written in one go, without lifting the finger. Curves and circles first make them easier. "
                    "Say the letter and its word together: అ – అమ్మ, ఆ – ఆవు. People write a few letters in slightly different ways; if your family or school does it another way, follow that.")
-TELUGU_PAGES = [("achulu", "అ ఆ ఇ", "అ ఆ ఇ – Telugu Vowels", "Trace the 15 Telugu vowels, అ to అః. Start where Hero sits, follow the arrows.", telugu.ACHULU, [])]
+GROWN["hallulu"] = ("First the round body of the letter, then the tick on top (తలకట్టు), then any small mark below. Many letters share one body: ద ధ థ, ప ఫ, న స – teach those together. "
+                    "ఙ, ఞ and ఱ are rarely used today; leave them for later.")
+TELUGU_PAGES = [("achulu", "అ ఆ ఇ", "అ ఆ ఇ – Telugu Vowels", "Trace the 16 Telugu vowels, అ to అః. Start where Hero sits, follow the arrows.", telugu.ACHULU, []),
+                ("hallulu", "క ఖ గ", "క ఖ గ – Telugu Consonants", "Trace the 36 Telugu consonants, క to ఱ. Start where Hero sits, follow the arrows.", telugu.HALLULU, [])]
 
 
 # ───────── the game pages: the slate fills the screen, two rows at the foot ─────────
 SETS = [(x, "/english/tracing/") for x in TRACE_PAGES] + [(x, "/numbers/tracing/") for x in NUMBER_PAGES] + [(x, "/telugu/tracing/") for x in TELUGU_PAGES]      # in the order children meet them
-SETIC = {"lines": "lines", "curves": "curves", "capital": "A", "small": "a", "pairs": "Aa", "digits": "1", "achulu": "అ"}
-AFTER = {"digits": "/numbers/count/", "achulu": "/play/colouring/"}      # where the trophy leads, when it is not the next set
+SETIC = {"lines": "lines", "curves": "curves", "capital": "A", "small": "a", "pairs": "Aa", "digits": "1", "achulu": "అ", "hallulu": "క"}
+AFTER = {"digits": "/numbers/count/", "hallulu": "/play/colouring/"}      # where the trophy leads, when it is not the next set
 
 def trace_page(slug):
     order = [x[0][0] for x in SETS]
@@ -330,7 +333,7 @@ def trace_page(slug):
     (sl, _tab, title, lead, items, lines), base = SETS[k]
     nxt = SETS[k + 1] if k + 1 < len(SETS) else None
     data = {"key": sl, "title": title, "items": [{a: v for a, v in it.items() if a in ("n", "s", "c", "svg", "say", "lines", "w")} for it in items], "lines": [list(x) for x in lines]}
-    if sl == "achulu":
+    if sl in ("achulu", "hallulu"):
         data["lang"] = "te"
     b = """<h1 class="sr">{title}</h1><section class="play">
 <div class="stage"><canvas id="slate" aria-label="Trace with your finger"></canvas><div id="burst" aria-hidden="true"></div><button type="button" class="bignext" id="next2" aria-label="Next" hidden>{i_next}</button>
