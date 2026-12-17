@@ -12,6 +12,7 @@ import os
 import re
 
 import art
+import telugu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.heropalaka.com"
@@ -62,7 +63,7 @@ SECTIONS = [
         ("paint", "Colouring", "/play/colouring/", "paint", 12, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 12, "jigsaw animals pieces"),
         ("cards", "Memory", "", "", 0, "memory game"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
     ("తెలుగు", "#F0A030", "#9A6200", [
-        ("అ", "అ ఆ ఇ", "", "", 0, "telugu letters aksharalu"), ("కా", "గుణింతాలు", "", "", 0, "telugu guninthalu"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
+        ("అ", "అ ఆ ఇ", "/telugu/tracing/achulu/", "achulu", 15, "telugu letters aksharalu achulu vowels tracing write"), ("కా", "గుణింతాలు", "", "", 0, "telugu guninthalu"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
         ("lotus", "పద్యాలు", "", "", 0, "telugu padyalu slokalu"), ("lamp", "పండుగలు", "", "", 0, "telugu festivals sankranti ugadi diwali")]),
 ]
 
@@ -160,7 +161,8 @@ def hello():
           ("paint", "/play/colouring/", box % (flower + filled)),
           ("lines", "/english/tracing/lines/", wr(["M30 16V84", "M54 16L82 84"], C, .6, 17, 20)),
           ("colours", "/english/colours/", "".join(pop('<circle cx="%d" cy="%d" r="13" fill="%s"/>' % q, .1 + k * .4) for k, q in enumerate(((36, 40, "#E53935"), (64, 40, "#FFD21F"), (50, 62, "#1E7BE0"))))),
-          ("pairs", "/english/tracing/pairs/", wr(items["capital"][0]["s"], Y, .46, 10, 27) + wr(items["small"][0]["s"], P, .46, 44, 21, 1.1))]
+          ("pairs", "/english/tracing/pairs/", wr(items["capital"][0]["s"], Y, .46, 10, 27) + wr(items["small"][0]["s"], P, .46, 44, 21, 1.1)),
+          ("achulu", "/telugu/tracing/achulu/", wr(items["achulu"][0]["s"], Y, .62, 19, 19))]
     g = "".join('<g class="sc%s" data-k="%s" data-u="%s">%s</g>' % ("" if k else " on", key, u, b) for k, (key, u, b) in enumerate(sc))
     beads = "".join('<circle cx="%d" cy="8" r="4.4" fill="%s"/><circle cx="%.1f" cy="6.6" r="1.3" fill="#fff" opacity=".65"/>' % (x, c, x - 1.3) for x, c in (
         (22, "#E8445A"), (31, "#F79A1E"), (40, "#FFD23D"), (60, "#2FB463"), (69, "#2C8CEB"), (78, "#8E44D9")))
@@ -174,7 +176,7 @@ def hello():
              '<g transform="rotate(-14 84 90)"><rect x="72" y="87" width="22" height="6.500" rx="3" fill="#C9C2B2"/><rect x="72" y="85.500" width="22" height="6.500" rx="3" fill="#FFFDF6"/></g></svg>') % (beads, g)
     slate = re.sub(r"(\.\d)00\b", r"\1", slate)
     return ('<div class="hi"><a class="hs" href="%s" aria-label="Play">%s</a><p class="ht">Learn with <span class="word"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span> and Sravani!</p>'
-            '<div class="hp"><p>Write letters and numbers, count, learn first words and colours, paint and solve puzzles.</p><p><b>Ages 2–6</b><b>Free forever</b><b>No sign-ups</b></p></div></div>'
+            '<div class="hp"><p>Write ABC, అ ఆ ఇ and numbers, count, learn first words and colours, paint and solve puzzles.</p><p><b>Ages 2–6</b><b>Free forever</b><b>No sign-ups</b></p></div></div>'
             '<div class="crayon" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % (sc[0][1], slate)
 
 
@@ -311,18 +313,25 @@ GROWN["digits"] = ("Numbers are written from the top, like letters. Say the shor
                    "Once a number is easy, count real things together – spoons, steps, buttons – and write the number.")
 NUMBER_PAGES = [("digits", "Numbers 0–9", "Numbers 0–9", "Trace 0 to 9. Start where Hero sits, follow the road.",
                  [{"n": d, "s": st, "c": d, "say": "%s. %s" % (d, NUM_WORDS[int(d)])} for d, st in DIGITS.items()], CAP_LINES)]
+# ───────── తెలుగు (owner, 17 Dec 2026): అ … అః on the same road; the letters are drawn in telugu.py ─────────
+GROWN["achulu"] = ("Telugu letters are round, so most are written in one go, without lifting the finger. Curves and circles first make them easier. "
+                   "Say the letter and its word together: అ – అమ్మ, ఆ – ఆవు. People write a few letters in slightly different ways; if your family or school does it another way, follow that.")
+TELUGU_PAGES = [("achulu", "అ ఆ ఇ", "అ ఆ ఇ – Telugu Vowels", "Trace the 15 Telugu vowels, అ to అః. Start where Hero sits, follow the arrows.", telugu.ACHULU, [])]
 
 
 # ───────── the game pages: the slate fills the screen, two rows at the foot ─────────
-SETS = [(x, "/english/tracing/") for x in TRACE_PAGES] + [(x, "/numbers/tracing/") for x in NUMBER_PAGES]      # in the order children meet them
-SETIC = {"lines": "lines", "curves": "curves", "capital": "A", "small": "a", "pairs": "Aa", "digits": "1"}
+SETS = [(x, "/english/tracing/") for x in TRACE_PAGES] + [(x, "/numbers/tracing/") for x in NUMBER_PAGES] + [(x, "/telugu/tracing/") for x in TELUGU_PAGES]      # in the order children meet them
+SETIC = {"lines": "lines", "curves": "curves", "capital": "A", "small": "a", "pairs": "Aa", "digits": "1", "achulu": "అ"}
+AFTER = {"digits": "/numbers/count/", "achulu": "/play/colouring/"}      # where the trophy leads, when it is not the next set
 
 def trace_page(slug):
     order = [x[0][0] for x in SETS]
     k = order.index(slug)
     (sl, _tab, title, lead, items, lines), base = SETS[k]
     nxt = SETS[k + 1] if k + 1 < len(SETS) else None
-    data = {"key": sl, "title": title, "items": [{a: v for a, v in it.items() if a in ("n", "s", "c", "svg", "say", "lines")} for it in items], "lines": [list(x) for x in lines]}
+    data = {"key": sl, "title": title, "items": [{a: v for a, v in it.items() if a in ("n", "s", "c", "svg", "say", "lines", "w")} for it in items], "lines": [list(x) for x in lines]}
+    if sl == "achulu":
+        data["lang"] = "te"
     b = """<h1 class="sr">{title}</h1><section class="play">
 <div class="stage"><canvas id="slate" aria-label="Trace with your finger"></canvas><div id="burst" aria-hidden="true"></div><button type="button" class="bignext" id="next2" aria-label="Next" hidden>{i_next}</button>
 <div class="sh" id="pick" hidden><div class="tabs">{tabs}</div><div class="ltr"></div></div><div class="sh" id="inks" hidden><div class="crayons"></div></div></div>
@@ -331,7 +340,7 @@ def trace_page(slug):
 <p id="hint" class="sr" role="status"></p>
 <dialog id="lvdone" aria-label="All done"><div class="cup"><span class="svbig"></span>🏆</div><p class="stars" id="cstars"></p><div class="dr"><button type="button" class="ico" data-close aria-label="Stay here">{i_again}</button><a class="ico go" href="{nxt}" autofocus aria-label="Next">{i_next}</a></div></dialog>
 <script>window.TRACE={data};</script><script src="{js}" defer></script>""".format(
-        title=title, i_prev=IC["prev"], i_next=IC["next"], i_up=IC["up"], i_again=IC["again"], nxt=(nxt[1] + nxt[0][0] + "/") if nxt else "/numbers/count/", js=ver("trace.js"),
+        title=title, i_prev=IC["prev"], i_next=IC["next"], i_up=IC["up"], i_again=IC["again"], nxt=AFTER.get(sl) or nxt[1] + nxt[0][0] + "/", js=ver("trace.js"),
         tabs="".join('<a class="ico" href="%s%s/#pick" aria-label="%s"%s>%s</a>' % (bs, x[0], x[2], ' aria-current="page"' if x[0] == sl else "", icon(SETIC[x[0]])) for x, bs in SETS),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     return page(base + sl + "/", "kids", "%s tracing for kids – free – HERO Palaka" % title, "%s: %s Free tracing for kids on phone or tablet, with a printable worksheet. No login." % (title, lead), b, True)

@@ -6,6 +6,7 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const INK = ['#4FA3D9', '#E86A7A', '#4CAF6A', '#F0A030', '#8E6CD9'];
   const SET = window.HPSET || { demo: true, arrows: true, sound: true, voice: true, music: false, cheer: true, level: 'normal', ink: 'rainbow' };
+  const TE = D.lang === 'te';
   const keep = () => (window.HPKEEP ? window.HPKEEP() : 0);
   let sparks = [], loop = 0;
   const TH = () => SET.board === 'slate'
@@ -34,7 +35,7 @@
     cx.setTransform(r * size / 100, 0, 0, r * size / 100, 0, 0); draw();
   }
   function load(i) {
-    idx = (i + D.items.length) % D.items.length; const it = D.items[idx];
+    idx = (i + D.items.length) % D.items.length; const it = D.items[idx]; W = it.w || 11;
     touched = false; strokes = it.s.map(d => { const pts = sample(d); return { d, pts, dot: pts.length < 6 }; }); cur = 0; prog = 0; ink = []; stopDemo();
     $('#next2').hidden = true; $('#now').innerHTML = glyph(it);
     document.querySelectorAll('#pick .ltr button').forEach((b, k) => { b.classList.toggle('on', k === idx); b.setAttribute('aria-pressed', k === idx); });
@@ -48,7 +49,7 @@
     cx.setLineDash([]);
   }
   function path(d) { return new Path2D(d); }
-  const W = 11;                               // how wide the road is (of 100)
+  let W = 11;                                 // how wide the road is (of 100); letters with small loops have a narrower one
   function line(p, a, b, col, w) { cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath(); cx.moveTo(p[a][0], p[a][1]); for (let i = a + 1; i <= b; i++) cx.lineTo(p[i][0], p[i][1]); cx.stroke(); }
   function rainbow(p, a, b, k, w) { cx.lineWidth = w; for (let i = Math.max(1, a + 1); i <= b; i++) { cx.strokeStyle = colour(k, i, p.length); cx.beginPath(); cx.moveTo(p[i - 1][0], p[i - 1][1]); cx.lineTo(p[i][0], p[i][1]); cx.stroke(); } }
   function fill(k, upto) { const p = strokes[k].pts; if (upto < 1) return; if (SET.ink === 'rainbow') rainbow(p, 0, upto, k, W); else line(p, 0, upto, colour(k), W); }
@@ -77,7 +78,7 @@
     if (cur < strokes.length) {             // ⭐ where this line ends, Hero where to go next (he rides along as the child traces)
       const s = strokes[cur], p = s.pts, e = p[p.length - 1];
       if (s.dot) { star(e[0], e[1], 4, '#FFC83D'); cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = '7px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText('👆', e[0] + 4.5, e[1] + 3); }
-      else { star(e[0], e[1], 3.6, '#FFC83D'); const h = p[prog]; heroFace(h[0], h[1] - lift, 4.6); }
+      else { star(e[0], e[1], 3.6, '#FFC83D'); const h = p[prog]; heroFace(h[0], h[1] - lift, Math.max(3.6, 4.6 * W / 11)); }
       if (strokes.length > 1) { cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = 'bold 3.2px system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; const st = p[0]; cx.fillText(cur + 1, st[0] - 6.5, st[1] - 5); }
     }
     if (demo && demo.p) {                    // the pen shows the way: the road fills in order, a finger at its tip
@@ -85,7 +86,7 @@
       cx.font = '9px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillText('☝️', demo.p[0] - 2.5, demo.p[1] - 1); }
     sparks.forEach(q => { cx.fillStyle = `rgba(255,200,61,${q.a})`; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.fill(); });
   }
-  const tol = () => ({ easy: 13, normal: 10, hard: 7 }[SET.level] || 10);
+  const tol = () => ({ easy: 13, normal: 10, hard: 7 }[SET.level] || 10) * (W + 4) / 15;
   function at(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 100 / r.width, (e.clientY - r.top) * 100 / r.height]; }
   function near(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) < tol(); }
   function move(e) {
@@ -109,7 +110,7 @@
   function finish() {
     const g = got(); const fresh = !g.includes(idx); if (fresh) { g.push(idx); try { localStorage.setItem(PK, JSON.stringify(PROG)); } catch (_) {} } stars2();
     if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1600);
-    window.HPSRAVANI('yay'); hint('Well done!'); say(['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)], true);
+    window.HPSRAVANI('yay'); hint('Well done!'); say((TE ? ['భలే!', 'శభాష్!', 'సూపర్!', 'చాలా బాగుంది!'] : ['Well done!', 'Super!', 'Great job!', 'You did it!'])[Math.floor(Math.random() * 4)], true);
     $('#next2').hidden = false; if (!calm) { stars(); confetti(); }
   }
   let hopT = 0; function hop() { if (calm || hopT) return; let k = 0; hopT = 1; (function f() { lift = Math.abs(Math.sin(k / 24 * Math.PI * 3)) * 5; draw(); if (++k <= 24) requestAnimationFrame(f); else { lift = hopT = 0; draw(); } })(); }      // Hero jumps: start here
@@ -131,7 +132,8 @@
       if (++t < 90) requestAnimationFrame(f); else c.remove(); })();
   }
   function ding() { if (!SET.sound) return; try { tone(880, 0, .2, .12); tone(1320, .08, .2, .08); } catch (_) {} }
-  function say(t, force) { if (!SET.voice || !('speechSynthesis' in window) || (!voiced && !force)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} }
+  function say(t, force) { if (!SET.voice || !('speechSynthesis' in window) || (!voiced && !force)) return; try { const te = TE && speechSynthesis.getVoices(); if (te && te.length && !te.some(v => /^te/i.test(v.lang))) return;      // no Telugu voice on this device: better silent than wrong
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = TE ? 'te-IN' : 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} }
   function hint(t) { $('#hint').textContent = t; }
   function stopDemo() { if (demo && demo.t) cancelAnimationFrame(demo.t); if (demo) { demo = null; draw(); } }
   function show(auto) {                     // the way to write it: a pen draws each line in order, along the arrows
