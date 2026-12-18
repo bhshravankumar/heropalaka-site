@@ -3,7 +3,7 @@
     python3 build.py
 
 Every page is one screen: logo + name, YouTube and search at the top; kids, parents and settings at the foot, icons only, a circle round the chosen one
-(owner, 17 Dec 2026). Change the YouTube link in LINKS below. No tracking, no cookies.
+(owner, 17 Dec 2026). Change the YouTube link in LINKS below. Visits are counted with Google Analytics WITHOUT cookies (consent denied, Google signals and ad personalisation off) – owner, 18 Dec 2026.
 """
 import hashlib
 import html
@@ -22,6 +22,12 @@ BASE = "https://www.heropalaka.com"
 
 # the YouTube channel – put the real link here (empty = a search for the channel's name)
 LINKS = {"channel": "https://www.youtube.com/@heropalakatelugustories"}
+GA_ID = "G-QTJC87BFDD"
+# counting visits, kid-safe: no cookies, no identifiers kept on the phone, nothing for ads; not sent from a local test copy
+GA = ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+      'gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});'
+      'gtag("js",new Date());gtag("config","%s",{allow_google_signals:false,allow_ad_personalization_signals:false});'
+      'if(/heropalaka\\.com$/.test(location.hostname)){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=%s";document.head.appendChild(s)}</script>') % (GA_ID, GA_ID)
 UPI = 'iamsravansharma@ybl'      # donations (owner, 18 Dec 2026): only here and on the Parents page – never inside a game
 UPI_URL = 'upi://pay?pa=iamsravansharma@ybl&pn=HERO%20Palaka&cu=INR&tn=Support%20HERO%20Palaka'
 
@@ -124,7 +130,7 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
 <link rel="canonical" href="{base}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="HERO Palaka"><meta property="og:url" content="{base}{path}"><meta property="og:image" content="{base}/assets/share/{pic}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFF6DC"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="{css}"></head>
+<link rel="stylesheet" href="{css}">{ga}</head>
 <body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46"><span class="word" aria-hidden="true"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span></a>
 <a class="ytb" href="{yt}" data-gate rel="noopener" aria-label="YouTube – HERO Palaka channel">{i_yt}</a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
 <main id="main">{body}</main>
@@ -136,7 +142,7 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
 <div class="gr"><input id="ga" inputmode="numeric" autocomplete="off" aria-label="Answer"><button type="button" class="ico go" id="gok" aria-label="OK">{i_next}</button></div></dialog>
 <script src="{js}"></script>
 </body></html>
-""".format(lang=lang, pic=pic, title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, srv=sravani(), yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
+""".format(ga=GA, lang=lang, pic=pic, title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, srv=sravani(), yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
            c_kids=on("kids"), i_love=IC["love"], give=give(), c_parents=on("parents"), c_find=on("find"), i_close=IC["close"], i_next=IC["next"], i_yt=IC["yt"], i_find=IC["find"], i_kids=IC["kids"], i_parents=IC["parents"], i_set=IC["set"],
            opts="".join('<label class="opt"><span><b>%s</b><small>%s</small></span><input type="checkbox" role="switch" data-k="%s"></label>' % (t, d, k) for k, t, d in (
                ("voice", "Voice", "Says the letters, numbers and words aloud."), ("sound", "Sounds", "The small ting when something is right."),
@@ -804,6 +810,7 @@ def search():
 def privacy():
     b = """<div class="in txt"><h1>Privacy</h1><section class="card"><p>There are no ads, no login, no sign-up and no account on this website; we do not ask your child for any personal information.</p>
 <p>The games run in your browser on your device.</p><p>The YouTube button opens our channel on YouTube; YouTube's own policies apply there. Parents can lock the button in the settings.</p>
+<p>To know how many families use HERO Palaka and which games they like, we count visits with Google Analytics – without cookies, without storing anything on your device to recognise you, and with nothing shared for advertising. We see only totals: pages, country or state, phone or computer, and where visitors came from.</p>
 <p>If anything here changes, this page will say so.</p></section></div>"""
     return page("/privacy/", "parents", "Privacy – HERO Palaka", "HERO Palaka privacy.", b)
 
