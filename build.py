@@ -3,7 +3,7 @@
     python3 build.py
 
 Every page is one screen: logo + name, YouTube and search at the top; kids, parents and settings at the foot, icons only, a circle round the chosen one
-(owner, 17 Dec 2026). Change the YouTube link in LINKS below. Visits are counted with Google Analytics WITHOUT cookies (consent denied, Google signals and ad personalisation off) – owner, 18 Dec 2026.
+(owner, 17 Dec 2026). Change the YouTube link in LINKS below. Visits are counted by our own small counter (STATS_URL, totals only, nobody tracked) – owner, 19 Dec 2026; Google Analytics without cookies only while STATS_URL is empty.
 """
 import hashlib
 import html
@@ -23,11 +23,24 @@ BASE = "https://www.heropalaka.com"
 # the YouTube channel – put the real link here (empty = a search for the channel's name)
 LINKS = {"channel": "https://www.youtube.com/@heropalakatelugustories"}
 GA_ID = "G-QTJC87BFDD"
-# counting visits, kid-safe: no cookies, no identifiers kept on the phone, nothing for ads; not sent from a local test copy
+# Our own visit counter (owner, 19 Dec 2026): paste the Google Apps Script "Web app" URL here. While it is empty, Google Analytics (above id) is used.
+# It sends only: page, seconds on the page, where the visit came from, phone/tablet/computer. No name, IP, cookie or device id.
+STATS_URL = ""
+STATS = ('<script>(function(){var U="%s",h=location.hostname;if(!U||!/heropalaka\\.com$/.test(h))return;'
+         'function S(m){m.p=location.pathname.toLowerCase();try{navigator.sendBeacon(U,JSON.stringify(m))}catch(e){}}'
+         'var n=1;try{n=sessionStorage.hp?0:1;sessionStorage.hp=1}catch(e){}'
+         'var r=document.referrer,f="direct";if(r&&r.indexOf(h)<0){f=/google\\./.test(r)?"google":/youtube\\.|youtu\\.be/.test(r)?"youtube":/whatsapp/.test(r)?"whatsapp":/facebook|instagram|t\\.co|twitter|x\\.com|telegram/.test(r)?"social":"other"}else if(r)f="in";'
+         'var w=Math.min(screen.width,screen.height),d=w<600?"phone":w<1000&&matchMedia("(pointer:coarse)").matches?"tablet":w<1000?"phone":"computer";'
+         'S({t:"v",n:n,r:f,d:d});'
+         'var on=Date.now(),seen=0,done=0;function add(){if(on){seen+=Date.now()-on;on=0}}'
+         'document.addEventListener("visibilitychange",function(){if(document.hidden)add();else on=Date.now()});'
+         'function bye(){if(done)return;done=1;add();S({t:"l",s:Math.round(seen/1000)})}addEventListener("pagehide",bye)})()</script>') % STATS_URL
 GA = ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
       'gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});'
       'gtag("js",new Date());gtag("config","%s",{allow_google_signals:false,allow_ad_personalization_signals:false});'
       'if(/heropalaka\\.com$/.test(location.hostname)){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=%s";document.head.appendChild(s)}</script>') % (GA_ID, GA_ID)
+if STATS_URL:
+    GA = STATS
 UPI = 'iamsravansharma@ybl'      # donations (owner, 18 Dec 2026): only here and on the Parents page – never inside a game
 UPI_URL = 'upi://pay?pa=iamsravansharma@ybl&pn=HERO%20Palaka&cu=INR&tn=Support%20HERO%20Palaka'
 
@@ -807,11 +820,17 @@ def search():
     return page("/search/", "find", "Search – HERO Palaka", "Search HERO Palaka games.", b)
 
 
+OWN = ("<p>To know which games children like and how long they play, our own small counter adds up visits. When a page opens and closes it sends only: which page, "
+       "how many seconds, whether the visit came from Google, YouTube or a shared link, and whether it is a phone, tablet or computer. No cookies, no name, no IP address and "
+       "nothing that can recognise your child; we see only daily totals. Nothing goes to any advertiser.</p>")
+GAP = ("<p>To know how many families use HERO Palaka and which games they like, we count visits with Google Analytics – without cookies, without storing anything on your device "
+       "to recognise you, and with nothing shared for advertising. We see only totals: pages, country or state, phone or computer, and where visitors came from.</p>")
+
+
 def privacy():
     b = """<div class="in txt"><h1>Privacy</h1><section class="card"><p>There are no ads, no login, no sign-up and no account on this website; we do not ask your child for any personal information.</p>
 <p>The games run in your browser on your device.</p><p>The YouTube button opens our channel on YouTube; YouTube's own policies apply there. Parents can lock the button in the settings.</p>
-<p>To know how many families use HERO Palaka and which games they like, we count visits with Google Analytics – without cookies, without storing anything on your device to recognise you, and with nothing shared for advertising. We see only totals: pages, country or state, phone or computer, and where visitors came from.</p>
-<p>If anything here changes, this page will say so.</p></section></div>"""
+%s<p>If anything here changes, this page will say so.</p></section></div>""" % (OWN if STATS_URL else GAP)
     return page("/privacy/", "parents", "Privacy – HERO Palaka", "HERO Palaka privacy.", b)
 
 
