@@ -12,6 +12,8 @@ import os
 import re
 
 import art
+import bank
+import pictures
 import telugu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,13 +57,16 @@ SECTIONS = [
         ("lines", "Lines", "/english/tracing/lines/", "lines", 8, "tracing standing sleeping slanting line pattern"), ("curves", "Curves", "/english/tracing/curves/", "curves", 8, "tracing circles zigzag wave pattern"),
         ("A", "ABC", "/english/tracing/capital/", "capital", 26, "capital letters alphabet tracing abcd big"), ("a", "abc", "/english/tracing/small/", "small", 26, "small letters alphabet tracing abcd"),
         ("Aa", "Aa", "/english/tracing/pairs/", "pairs", 52, "capital and small letters together"),
-        ("picture", "Words", "/english/words/", "words", 38, "first words animals fruits vegetables vehicles body home"), ("colours", "Colours", "/english/colours/", "colours", 10, "colors names sort"), ("sound", "Phonics", "", "", 0, "letter sounds")]),
+        ("picture", "Words", "/english/words/", "words", 368, "first words animals birds fruits vegetables flowers vehicles body home clothes toys music sports space planets"), ("colours", "Colours", "/english/colours/", "colours", 10, "colors names sort"), ("🌸", "Flowers", "/english/words/#flowers", "", 0, "flowers rose lotus jasmine marigold sunflower"), ("🪐", "Space", "/english/words/#space", "", 0, "planets grahalu sun moon earth mars jupiter saturn space"),
+        ("🦁", "Animals", "/english/words/#animals", "", 0, "animals wild farm birds sea"), ("🔎", "Word search", "/english/word-search/", "wsearch", 50, "word search find words grid spelling"),
+        ("🔠", "Letter grid", "/play/letter-grid/", "lgrid", 50, "letter grid find letters abc 123 telugu"), ("✍️", "My name", "/english/my-name/", "", 0, "write my name tracing peru"), ("sound", "Phonics", "", "", 0, "letter sounds")]),
     ("Numbers", "#4CAF6A", "#2E7F48", [
         ("123", "123", "/numbers/tracing/digits/", "digits", 10, "numbers tracing 0 9"), ("count", "Count", "/numbers/count/", "count", 20, "counting numbers 1 to 20"),
-        ("shapes", "Shapes", "", "", 0, "circle square triangle"), ("shadow", "Shadows", "", "", 0, "shadow match")]),
+        ("shapes", "Shapes", "/english/words/#shapes", "", 0, "circle square triangle"), ("shadow", "Shadows", "/play/shadows/", "shadow", 50, "shadow match")]),
     ("Play", "#E86A7A", "#B8404F", [
-        ("paint", "Colouring", "/play/colouring/", "paint", 12, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 12, "jigsaw animals pieces"),
-        ("cards", "Memory", "", "", 0, "memory game"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
+        ("find", "Find it", "/play/find/", "find", 60, "find seek hidden pictures letters numbers flowers animals look"), ("paint", "Colouring", "/play/colouring/", "paint", 20, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 20, "jigsaw animals pieces"),
+        ("cards", "Memory", "/play/memory/", "memory", 50, "memory game pairs cards"), ("🤔", "Odd one out", "/play/odd-one-out/", "odd", 50, "odd one out different"),
+        ("❓", "What next", "/play/what-next/", "next", 50, "pattern what comes next"), ("👀", "Spot it", "/play/spot/", "spot", 50, "spot the difference"), ("🐰", "Maze", "/play/maze/", "maze", 50, "maze way path"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
     ("తెలుగు", "#F0A030", "#9A6200", [
         ("అ", "అ ఆ ఇ", "/telugu/tracing/achulu/", "achulu", 16, "telugu letters aksharalu achulu vowels tracing write"), ("క", "క ఖ గ", "/telugu/tracing/hallulu/", "hallulu", 36, "telugu letters aksharalu hallulu consonants tracing write"), ("కా", "గుణింతాలు", "", "", 0, "telugu guninthalu"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
         ("lotus", "పద్యాలు", "", "", 0, "telugu padyalu slokalu"), ("lamp", "పండుగలు", "", "", 0, "telugu festivals sankranti ugadi diwali")]),
@@ -94,8 +99,16 @@ def ver(name):
         return "/assets/%s?v=%s" % (name, hashlib.md5(fh.read()).hexdigest()[:8])
 
 
+HOMEBTN = ('<a class="ico hm" href="/" aria-label="Home – all games"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="30" rx="6" fill="#B0713A"/>'
+           '<rect x="7" y="9" width="26" height="22" rx="3" fill="#22362E"/><path d="M12 22l8-7 8 7M14.5 20.5V27h11v-6.5" fill="none" stroke="#FFD84D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+           '<path d="M18.5 27v-3.5h3V27" fill="none" stroke="#FFD84D" stroke-width="2.2"/></svg></a>')
+
+
 def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
-    """One frame for every page. tab: kids | parents | find"""
+    """One frame for every page. tab: kids | parents | find. A game (app) gets Hero's slate with a house as the first button of its own row:
+    the way back to all the games, even where the menu at the foot is out of sight (owner, 18 Dec 2026)"""
+    if app:
+        body = body.replace('<div class="bar">', '<div class="bar">' + HOMEBTN, 1)
     def on(k):
         return ' aria-current="page"' if k == tab else ""
     return """<!doctype html>
@@ -106,9 +119,9 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
 <meta name="theme-color" content="#FFF6DC"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="{css}"></head>
 <body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46"><span class="word" aria-hidden="true"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span></a>
-<a class="ico" href="{yt}" data-gate rel="noopener" aria-label="YouTube">{i_yt}</a><a class="ico" href="/search/"{c_find} aria-label="Search">{i_find}</a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
+<a class="ytb" href="{yt}" data-gate rel="noopener" aria-label="YouTube – HERO Palaka channel">{i_yt}</a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
 <main id="main">{body}</main>
-<nav class="dock" aria-label="Menu"><a class="dk" href="/"{c_kids}>{i_kids}<span>Kids</span></a><a class="dk" href="/parents/"{c_parents}>{i_parents}<span>Parents</span></a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button></nav>
+<nav class="dock" aria-label="Menu"><a class="dk" href="/"{c_kids}>{i_kids}<span>Kids</span></a><a class="dk" href="/parents/"{c_parents}>{i_parents}<span>Parents</span></a><a class="ico" href="/search/"{c_find} aria-label="Search">{i_find}</a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button></nav>
 <dialog id="hpset" aria-label="Settings"><div class="dh"><h2>Settings</h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
 <fieldset class="lvl"><legend>Finger path</legend><p>How close to the line your child's finger must stay while writing.</p>{lv}</fieldset>{opts}</dialog>
 <dialog id="gate" aria-label="Parents"><div class="dh"><h2>Parents: <b id="gq"></b></h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
@@ -129,7 +142,7 @@ def circle(it):
     ic, name, url, key, n, _w = it
     if not url:
         return '<span class="it soon" aria-label="%s – coming soon"><i>%s</i><span>%s</span></span>' % (name, icon(ic), name)
-    return '<a class="it" href="%s" data-prog="%s/%d"><i>%s</i><span>%s</span></a>' % (url, key, n, icon(ic), name)
+    return '<a class="it" href="%s"%s><i>%s</i><span>%s</span></a>' % (url, ' data-prog="%s/%d"' % (key, n) if key else "", icon(ic), name)
 
 
 def hello():
@@ -371,12 +384,16 @@ def trace_page(slug):
         data["lang"] = "te"
     b = """<h1 class="sr">{title}</h1><section class="play">
 <div class="stage"><canvas id="slate" aria-label="Trace with your finger"></canvas><div id="burst" aria-hidden="true"></div><button type="button" class="bignext" id="next2" aria-label="Next" hidden>{i_next}</button>
-<div class="sh" id="pick" hidden><div class="tabs">{tabs}</div><div class="ltr"></div></div><div class="sh" id="inks" hidden><div class="crayons"></div></div></div>
+<div class="sh" id="pick" hidden><div class="tabs">{tabs}</div><div class="tabs looks">{looks}</div><div class="ltr"></div></div><div class="sh" id="inks" hidden><div class="crayons"></div></div></div>
 <div class="bar"><button type="button" class="ico ink" id="ink" aria-label="Colour" aria-expanded="false"><i></i></button><button type="button" class="ico" id="prev" aria-label="Back">{i_prev}</button>
 <button type="button" class="cur" id="open" aria-label="Choose" aria-expanded="false"><b id="now"></b>{i_up}</button><button type="button" class="ico" id="next" aria-label="Next">{i_next}</button><button type="button" class="ico" id="again" aria-label="Again">{i_again}</button></div></section>
 <p id="hint" class="sr" role="status"></p>
 <dialog id="lvdone" aria-label="All done"><div class="cup"><span class="svbig"></span>🏆</div><p class="stars" id="cstars"></p><div class="dr"><button type="button" class="ico" data-close aria-label="Stay here">{i_again}</button><a class="ico go" href="{nxt}" autofocus aria-label="Next">{i_next}</a></div></dialog>
 <script>window.TRACE={data};</script><script src="{js}" defer></script>""".format(
+        looks="".join('<button type="button" class="ico" data-look="%s" aria-label="%s">%s</button>' % x for x in (
+            ("road", "Road", '<svg viewBox="0 0 40 40"><path d="M8 32Q20 4 32 32" fill="none" stroke="#A8D5F2" stroke-width="9" stroke-linecap="round"/></svg>'),
+            ("dots", "Dots", '<svg viewBox="0 0 40 40"><g fill="#2A78AB">%s</g></svg>' % "".join('<circle cx="%.1f" cy="%.1f" r="2.2"/>' % (8 + 24 * t, 32 - 56 * t * (1 - t)) for t in (0, .14, .28, .42, .58, .72, .86, 1))),
+            ("write", "Write", '<svg viewBox="0 0 40 40"><path d="M9 31l2-7 15-15 5 5-15 15z" fill="#F7861B" stroke="#3A2A26" stroke-width="2" stroke-linejoin="round"/></svg>'))),
         title=title, i_prev=IC["prev"], i_next=IC["next"], i_up=IC["up"], i_again=IC["again"], nxt=AFTER.get(sl) or nxt[1] + nxt[0][0] + "/", js=ver("trace.js"),
         tabs="".join('<a class="ico" href="%s%s/#pick" aria-label="%s"%s>%s</a>' % (bs, x[0], x[2], ' aria-current="page"' if x[0] == sl else "", icon(SETIC[x[0]])) for x, bs in SETS),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")))
@@ -388,17 +405,12 @@ def count_page():
     b = """<h1 class="sr">Count with Hero</h1><section class="play"><div class="stage count"><div id="things"></div><div class="answers" id="answers"></div><div id="burst" aria-hidden="true"></div>
 <div class="sh" id="pick" hidden><div class="tabs lvlpick">{lv}</div></div></div>
 <div class="bar"><button type="button" class="cur" id="open" aria-label="How many" aria-expanded="false"><b id="now"></b>{up}</button><button type="button" class="ico" id="again" aria-label="New">{again}</button></div></section>
-<p id="hint" class="sr" role="status"></p><script src="{js}" defer></script>""".format(
+<p id="hint" class="sr" role="status"></p><script>window.HPTHINGS={things};</script><script src="{js}" defer></script>""".format(things=json.dumps(sorted({e for _g, _i, k, its in bank.GROUPS if k in ("animals", "birds", "sea", "bugs", "fruits", "veg", "flowers", "travel", "toys", "sky") for _n, e, _c in its if e and "\u200d" not in e}), ensure_ascii=False),
         up=IC["up"], again=IC["again"], js=ver("count.js"), lv="".join('<button type="button" class="ico" data-max="%d" aria-label="1 to %d"><b>%d</b></button>' % (n, n, n) for n in (5, 10, 20)))
     return page("/numbers/count/", "kids", "Count with Hero – counting game for kids 1 to 20 – HERO Palaka",
                 "A calm counting game for young children: tap each thing to count, then pick the number. 1–5, 1–10, 1–20. Free, no login.", b, True)
 
 
-WORDS = [("Animals", "🐘", [("Cow", "🐄"), ("Elephant", "🐘"), ("Monkey", "🐒"), ("Horse", "🐎"), ("Duck", "🦆"), ("Hen", "🐔"), ("Fish", "🐟"), ("Butterfly", "🦋")]),
-         ("Food", "🍌", [("Banana", "🍌"), ("Watermelon", "🍉"), ("Pineapple", "🍍"), ("Tomato", "🍅"), ("Carrot", "🥕"), ("Potato", "🥔"), ("Onion", ""), ("Brinjal", "")]),
-         ("Going places", "🚌", [("Car", "🚗"), ("Bus", "🚌"), ("Train", "🚆"), ("Auto", ""), ("Cycle", "🚲"), ("Boat", "⛵"), ("Aeroplane", "✈️")]),
-         ("My body", "👋", [("Eyes", "👀"), ("Nose", "👃"), ("Ear", "👂"), ("Mouth", "👄"), ("Hand", "✋"), ("Foot", "👣")]),
-         ("At home", "🏠", [("House", "🏠"), ("Chair", ""), ("Bed", "🛏️"), ("Door", "🚪"), ("Fan", ""), ("Clock", "🕒"), ("Book", "📖"), ("Cup", "☕"), ("Key", "🔑")])]
 COLOURS = [("Red", "#E53935", "🍎🍓🍅🌹"), ("Blue", "#1E7BE0", "💙🐳📘"), ("Green", "#36A64F", "🐸🥒🍃🥦"), ("Yellow", "#FFD21F", "🍌🍋🌻🐥"), ("Orange", "#F7861B", "🥕🍊🏀"), ("Pink", "#FF8FBF", "🌸🐷🎀"),
            ("Purple", "#8646C9", "🍇💜🍆"), ("Brown", "#8A5733", "🐻🍫🐴"), ("Black", "#26262B", "🖤🎱"), ("White", "#FFFFFF", "🥛🐑🥚")]
 
@@ -416,15 +428,87 @@ ICB = '<button type="button" class="ico" id="%s" aria-label="%s">%s</button>'
 CUR = '<button type="button" class="cur" id="open" aria-label="Choose" aria-expanded="false"><b id="now"></b>%s</button>'
 
 
+PICS = pictures.all_pics()
+
+
+def bank_sets():
+    """every group of the bank with its pictures (an emoji, or our own drawing)"""
+    return [{"n": n, "i": i, "k": k, "f": bank.FAMILY.get(k, k), "w": [dict({"n": w, "p": e or PICS[w]}, **({"c": c} if c else {})) for w, e, c in its]} for n, i, k, its in bank.GROUPS]
+
+
+def find_page():
+    modes = [("mix", "🎲"), ("flowers", "🌸"), ("animals", "🐘"), ("birds", "🦜"), ("sea", "🐳"), ("bugs", "🐞"), ("fruits", "🍎"), ("veg", "🥕"), ("space", "🪐"), ("travel", "🚌"),
+             ("toys", "🧸"), ("shapes", "🔺"), ("num", "123"), ("cap", "ABC"), ("small", "abc"), ("te", "అ"), ("col", "🎨")]
+    te = [x["n"] for x in telugu.ACHULU + telugu.HALLULU if len(x["n"]) == 1]
+    data = {"key": "find", "groups": bank_sets(), "te": te, "modes": modes, "cols": {k: c for k, (_n, c, _t) in zip("rbgyopunkw", COLOURS)}}
+    sh = ('<div class="sh" id="pick" hidden><div class="tabs big wrap">%s</div><div class="tabs lvls">%s</div></div>' % (
+        "".join('<button type="button" class="ico" data-m="%s" aria-label="%s"><b class="n%d">%s</b></button>' % (k, k, len(i), i) for k, i in modes),
+        "".join('<button type="button" class="ico" data-l="%d" aria-label="Level %d"><b>%s</b></button>' % (l, l, "⭐" * n) for n, l in ((1, 1), (2, 3), (3, 6)))))
+    stage = '<button type="button" class="askq find" id="ask"></button><div id="field"></div>'
+    bar = CUR % IC["up"] + '<span class="lv" aria-label="Level">⭐<b id="lv">1</b></span>' + ICB % ("again", "New", IC["again"])
+    return game("/play/find/", "Find it", "Find it – a seek and find game for kids: pictures, numbers, letters", "Find every flower, animal, planet, number or letter hidden on the screen. "
+                "New every time, slowly harder. ABC, 123 and Telugu letters too. Free, no login.", stage, bar, data, "find", "/english/words/", sh)
+
+
+def name_page():
+    """My name: a parent types the child's name once; the child writes it, letter by letter, with the ABC strokes (kept on this device only)"""
+    h = trace_page("capital")
+    h = h.replace("/english/tracing/capital/", "/english/my-name/").replace('"key":"capital"', '"key":"myname"')
+    h = re.sub(r"<title>.*?</title>", "<title>Write my name – name tracing for kids – HERO Palaka</title>", h)
+    h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', r"\1A parent types the child's name once, then the child traces it letter by letter. The name stays on this device only. Free, no login.", h)
+    form = ('<form class="nm" id="nmf"><label>Child&#39;s name<input id="nm" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="SRAVANI"></label>'
+            '<button class="ico go" aria-label="OK">%s</button></form>' % IC["next"])
+    h = h.replace('<div class="tabs looks">', form + '<div class="tabs looks">', 1)
+    pre = ("<script>(function(){var T=window.TRACE,n='';try{n=(localStorage.getItem('hp-name')||'').toUpperCase().replace(/[^A-Z]/g,'')}catch(e){}"
+           "var by={};T.items.forEach(function(x){by[x.n]=x});if(n){T.items=n.split('').map(function(c){return by[c]});T.key='myname-'+n}"
+           "document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('nmf'),i=document.getElementById('nm');i.value=n;"
+           "f.onsubmit=function(e){e.preventDefault();try{localStorage.setItem('hp-name',i.value.toUpperCase().replace(/[^A-Z]/g,''))}catch(_){}location.reload()};"
+           "if(!n)setTimeout(function(){window.HPSHEET&&window.HPSHEET('pick');i.focus()},400)})})();</script>")
+    return h.replace('<script src="/assets/trace.js', pre + '<script src="/assets/trace.js', 1)
+
+
+PLAYS = [  # path, game, title, page title, description, icon for the sheet
+    ("/play/memory/", "memory", "Memory", "Memory game for kids – find the pairs", "Turn two cards and find the pairs: animals, fruits, flowers, planets and more. A new set every time. Free, no login."),
+    ("/play/odd-one-out/", "odd", "Odd one out", "Odd one out – which one is different?", "Three of a kind and one that is not: find the different one. Hundreds of pictures, new every round. Free, no login."),
+    ("/play/what-next/", "next", "What comes next", "What comes next – patterns for kids", "Look at the pattern and pick what comes next. Easy at first, slowly harder. Free, no login."),
+    ("/play/shadows/", "shadow", "Shadows", "Shadow match for kids – whose shadow is it?", "Look at the shadow and find the picture that made it. Hundreds of pictures. Free, no login."),
+    ("/play/spot/", "spot", "Spot it", "Spot the difference for kids", "Two pictures, a few things changed: find what is different. New every time. Free, no login."),
+    ("/play/letter-grid/", "lgrid", "Letter grid", "Letter grid – find every letter: ABC, abc, 123, అ ఆ", "A grid of letters: find every A, every b, every 7 or every అ. Look-alike letters later. Free, no login."),
+    ("/english/word-search/", "wsearch", "Word search", "Word search for kids – with pictures", "Short words with their pictures hidden in a grid: slide your finger across the word. For ages 5 and up. Free, no login."),
+    ("/play/maze/", "maze", "Maze", "Maze for kids – help the bunny find the carrot", "Slide your finger to take the little one to its food. A new maze every time, bigger as you go. Free, no login."),
+]
+
+
+def play_page(path, kind, title, ptitle, desc):
+    data = {"key": kind, "game": kind}
+    if kind not in ("lgrid", "maze"):
+        data["groups"] = bank_sets()
+    if kind == "lgrid":
+        data["te"] = [x["n"] for x in telugu.ACHULU + telugu.HALLULU if len(x["n"]) == 1]
+        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"]]
+    modes = "".join('<button type="button" class="ico" data-m="%s" aria-label="%s"><b class="n%d">%s</b></button>' % (k, i, len(i), i) for k, i in data.get("modes", []))
+    sh = '<div class="sh" id="pick" hidden>%s<div class="tabs lvls">%s</div></div>' % ('<div class="tabs big">%s</div>' % modes if modes else "",
+        "".join('<button type="button" class="ico" data-l="%d" aria-label="Level %d"><b>%s</b></button>' % (l, l, "⭐" * l) for l in (1, 2, 3)))
+    nxt = dict((k, p) for p, k, *_r in PLAYS)
+    order = [k for _p, k, *_r in PLAYS]
+    return game(path, title, ptitle, desc, '<button type="button" class="askq find" id="ask" hidden></button><div id="pb"></div>',
+                CUR % IC["up"] + ICB % ("again", "New", IC["again"]), data, "play", nxt[order[(order.index(kind) + 1) % len(order)]], sh)
+
+
 def words_page():
-    data = {"key": "words", "ask": "Where is the ", "sets": [{"n": n, "i": i, "w": [{"n": w, "p": art.PICS[w] if not x else x} for w, x in its]} for n, i, its in WORDS]}
-    sh = '<div class="sh" id="pick" hidden><div class="tabs big">%s</div></div>' % "".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[0], x[1]) for i, x in enumerate(WORDS))
+    data = {"key": "words", "ask": "Where is the ", "sets": bank_sets()}
+    sh = '<div class="sh" id="pick" hidden><div class="tabs big wrap">%s</div></div>' % "".join('<button type="button" class="ico" data-i="%d" data-k="%s" aria-label="%s">%s</button>' % (i, x[2], x[0], x[1]) for i, x in enumerate(bank.GROUPS))
     return game("/english/words/", "Words", "First words for kids – animals, food, vehicles", "First words for young children: tap a picture to hear its name, then find it. Free, no login.", '<button type="button" class="askq" id="ask" hidden></button><div id="pics"></div>',
                 CUR % IC["up"] + ICB % ("m-see", "Look", IC["eye"]) + ICB % ("m-find", "Find", IC["ask"]) + ICB % ("again", "Again", IC["again"]), data, "words", "/english/colours/", sh)
 
 
 def colours_page():
-    data = {"key": "colours", "ask": "Find ", "sets": [{"n": "Colours", "i": "", "w": [{"n": n, "c": c, "t": re.findall(".\ufe0f?", t)} for n, c, t in COLOURS]}]}
+    things = {k: [] for k in "rbgyopunkw"}
+    for _g, _i, _k, its in bank.GROUPS:
+        for w, e, c in its:
+            if c and e and e not in things[c] and _k not in ("feelings",):
+                things[c].append(e)
+    data = {"key": "colours", "ask": "Find ", "sets": [{"n": "Colours", "i": "", "w": [{"n": n, "c": c, "t": list(dict.fromkeys(re.findall(".\ufe0f?", t) + things[k]))} for k, (n, c, t) in zip("rbgyopunkw", COLOURS)]}]}
     return game("/english/colours/", "Colours", "Colours for kids – names, find and sort", "Ten colours for young children: hear the name, find the colour, then put things in the right bucket. Free, no login.", '<button type="button" class="askq" id="ask" hidden></button><div id="pics"></div>',
                 ICB % ("m-see", "Look", IC["eye"]) + ICB % ("m-find", "Find", IC["ask"]) + ICB % ("m-sort", "Sort", IC["bucket"]) + ICB % ("again", "Again", IC["again"]), data, "words", "/play/colouring/")
 
@@ -436,8 +520,8 @@ def picture_page(kind):
     sh = '<div class="sh" id="pick" hidden>%s<div class="thumbs"></div></div>' % tabs
     bar = ICB % ("prev", "Back", IC["prev"]) + CUR % IC["up"] + ICB % ("next", "Next", IC["next"]) + ICB % ("again", "Again", IC["again"])
     if paint:
-        return game("/play/colouring/", "Colouring", "Colouring for kids – animals", "Colouring pages for young children: pick a colour, tap a part of the animal. 12 pictures drawn by us. Free, no login.", '<div id="art"></div><div id="pal"></div>', bar, data, "colouring", "/play/puzzle/", sh)
-    return game("/play/puzzle/", "Puzzle", "Animal puzzles for kids – 4, 6 and 9 pieces", "Simple jigsaw puzzles for young children: 12 animals in 4, 6 or 9 big pieces. Free, no login.", '<div id="board"></div>', bar, data, "puzzle", "/play/colouring/", sh)
+        return game("/play/colouring/", "Colouring", "Colouring for kids – animals, flowers, space", "Colouring pages for young children: pick a colour, tap a part of the animal. 20 pictures drawn by us, and each one comes alive when it is finished. Free, no login.", '<div id="art"></div><div id="pal"></div>', bar, data, "colouring", "/play/puzzle/", sh)
+    return game("/play/puzzle/", "Puzzle", "Animal puzzles for kids – 4, 6 and 9 pieces", "Simple jigsaw puzzles for young children: 20 pictures in 4, 6 or 9 big pieces. Free, no login.", '<div id="board"></div>', bar, data, "puzzle", "/play/colouring/", sh)
 
 
 def parents():
@@ -477,7 +561,8 @@ def moved(to):
 
 def main():
     pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
-             "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/puzzle/": picture_page("puzzle")}
+             "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
+             **{p: play_page(p, k, t, pt, d) for p, k, t, pt, d in PLAYS}, "/play/puzzle/": picture_page("puzzle")}
     pages.update({bs + x[0] + "/": trace_page(x[0]) for x, bs in SETS})
     old = {"/english/": "/", "/numbers/": "/", "/stories/": "/", "/telugu/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place
     for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:

@@ -1,7 +1,7 @@
 /* HERO Palaka – Count with Hero. Touch each thing once (one touch, one number), then pick how many. Calm: no timer, a wrong pick just says "count again". */
 (function () {
   const $ = s => document.querySelector(s), SET = window.HPSET || {};
-  const THINGS = ['🥭', '⭐', '🎈', '🐟', '🍎', '🦋', '🌼', '🚗', '🐤', '🍌'];
+  const THINGS = (window.HPTHINGS || ['🥭', '⭐', '🎈', '🐟', '🍎', '🦋', '🌼', '🚗', '🐤', '🍌']).filter(t => !window.HPOK || window.HPOK(t));      // ~250 things from the word bank: something new to count nearly every time
   const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   let max = 5, n = 0, counted = 0, voiced = false, PROG = {};
   try { PROG = JSON.parse(localStorage.getItem('hp-prog') || '{}'); max = +(localStorage.getItem('hp-count-max') || 5); } catch (_) {}

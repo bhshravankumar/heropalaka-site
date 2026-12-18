@@ -44,6 +44,8 @@
 
   // shared by the games: voice, ting, stars, a shower of little stars, pictures as big as the room allows
   let AC = null, spoke = false; document.addEventListener('pointerdown', () => { spoke = true; }, { capture: true, passive: true });
+  // older phones: 100dvh is not known there and 100vh is taller than the screen, so the menu at the foot fell out of sight – the real height
+  const fitH = () => { if (!(window.CSS && CSS.supports('height', '100dvh'))) document.body.style.height = window.innerHeight + 'px'; }; fitH(); addEventListener('resize', fitH);
   window.HPSAY = t => { if (!SET.voice || !spoke || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} };
   window.HPTING = (f = 880) => { if (!SET.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .36); } catch (_) {} };
   window.HPGOT = k => PROG[k] || []; window.HPSTAR = (k, i) => { const g = PROG[k] = PROG[k] || []; if (g.includes(i)) return; g.push(i); try { localStorage.setItem('hp-prog', JSON.stringify(PROG)); } catch (_) {} };
@@ -51,7 +53,19 @@
     for (let i = 0; i < 14; i++) { const s = document.createElement('span'); s.textContent = ['⭐', '🌟', '✨', '🎉'][i % 4]; s.style.setProperty('--x', (Math.random() * 240 - 120) + 'px'); s.style.setProperty('--y', (-Math.random() * 200 - 40) + 'px'); b.appendChild(s); } return t; };
   window.HPFIT = (b, n, max = 170, gap = 10) => { const w = b.clientWidth, h = b.clientHeight; let best = 0, cols = 1; if (!w || !h) return; for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min((w - gap * (c - 1)) / c, (h - gap * (r - 1)) / r, max); if (s > best + .5) { best = s; cols = c; } }
     best = Math.floor(best); b.style.setProperty('--s', best + 'px'); b.style.paddingInline = Math.max(0, Math.floor((w - cols * best - gap * (cols - 1)) / 2) - 1) + 'px'; };
-  window.HPDONE = (n, href) => setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(n, 26)); if (href !== undefined) window.HPNEXT = href; $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1500);
+  // an emoji this phone can't draw (an older phone) is left out of the games, never shown as an empty box
+  const EOK = {}; let ecx = null, ew = 0;
+  window.HPOK = t => { if (!t || /^</.test(t)) return true; if (t in EOK) return EOK[t]; try {
+    if (!ecx) { const c = document.createElement('canvas'); c.width = c.height = 32; ecx = c.getContext('2d', { willReadFrequently: true }); ecx.font = '24px sans-serif'; ecx.textBaseline = 'top'; ew = ecx.measureText('😀').width || 24; }
+    ecx.clearRect(0, 0, 32, 32); ecx.fillText(t, 0, 2); const d = ecx.getImageData(0, 0, 32, 32).data; let col = false, ink = false;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 40) { ink = true; if (Math.abs(d[i] - d[i + 1]) > 18 || Math.abs(d[i + 1] - d[i + 2]) > 18) { col = true; break; } }
+    return (EOK[t] = ink && (col || /[♟🕷]/u.test(t)) && ecx.measureText(t).width < ew * 1.5); } catch (_) { return (EOK[t] = true); } };
+  const GAMES = [['/play/find/', '🔍', 'Find it', '#B9A2F0'], ['/play/colouring/', '🎨', 'Colouring', '#FFB3C0'], ['/play/puzzle/', '🧩', 'Puzzle', '#FFB3C0'], ['/english/words/', '🦁', 'Words', '#A8D5F2'],
+    ['/english/colours/', '🌈', 'Colours', '#A8D5F2'], ['/numbers/count/', '🍎', 'Count', '#A9E0B8'], ['/english/tracing/capital/', 'A', 'ABC', '#A8D5F2'], ['/numbers/tracing/digits/', '123', '123', '#A9E0B8'],
+    ['/telugu/tracing/achulu/', 'అ', 'అ ఆ ఇ', '#FFD79A'], ['/english/words/#space', '🪐', 'Space', '#A8D5F2'], ['/english/words/#flowers', '🌸', 'Flowers', '#A8D5F2']].concat(window.HPMORE || []);
+  window.HPOTHERS = () => { const d = $('#lvdone'); if (!d || d.querySelector('.more')) return; const here = location.pathname + location.hash, pick = GAMES.filter(g => g[0] !== here && g[0].split('#')[0] !== location.pathname).sort(() => Math.random() - .5).slice(0, 3);
+    const m = document.createElement('div'); m.className = 'more'; m.innerHTML = pick.map((g, i) => `<a href="${g[0]}" style="--c:${g[3]};--d:${.3 + i * .12}s"><i>${g[1]}</i>${g[2]}</a>`).join('') + `<a class="yv" data-gate href="${($('.ytb') || {}).href || '#'}" rel="noopener" style="--c:#fff;--d:.7s"><i><svg viewBox="0 0 24 24" width="40" height="40"><rect x="1.5" y="5" width="21" height="14.5" rx="4.5" fill="#E62117"/><path d="M10 9v6.5l5.5-3.25z" fill="#fff"/></svg></i>Videos</a>`; d.querySelector('.dr').before(m); };
+  window.HPDONE = (n, href) => setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(n, 26)); if (href !== undefined) window.HPNEXT = href; window.HPOTHERS(); $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1500);
 
   // the little friends of the first page: a tap, and they jump
   all('.pal').forEach(b => b.onclick = () => { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); window.HPTING(660); setTimeout(() => window.HPTING(990), 110);

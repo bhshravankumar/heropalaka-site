@@ -60,16 +60,18 @@
     cx.strokeStyle = '#fff'; cx.lineWidth = r * .1; cx.beginPath(); cx.arc(0, r * .05, r * .32, .3, Math.PI - .3); cx.stroke(); cx.restore(); }
   function star(x, y, r, col) { cx.save(); cx.translate(x, y); cx.fillStyle = col; cx.beginPath();
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; cx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } cx.closePath(); cx.fill(); cx.restore(); }
+  let LOOK = 'road'; try { LOOK = localStorage.getItem('hp-look') || 'road'; } catch (_) {}      // road · dots (only dots to follow) · write (nothing to follow: from memory)
+  function dots(p, c) { cx.fillStyle = c; for (let i = 0; i < p.length; i += 4) { cx.beginPath(); cx.arc(p[i][0], p[i][1], 1.25, 0, 7); cx.fill(); } }
   function draw() {
     cx.clearRect(0, 0, 100, 100); if (SET.board === 'slate') { cx.fillStyle = TH().bg; cx.fillRect(0, 0, 100, 100); } guides();
     cx.lineCap = cx.lineJoin = 'round'; cx.setLineDash([]);
     const slate = SET.board === 'slate', road = slate ? 'rgba(255,255,255,.16)' : 'rgba(79,163,217,.16)', roadNow = slate ? 'rgba(255,255,255,.28)' : 'rgba(79,163,217,.28)';
     strokes.forEach((s, k) => {             // every line is a wide road; the one to do now a little stronger; done ones in colour
       if (s.dot) { const [x, y] = s.pts[0]; cx.fillStyle = k < cur ? colour(k) : (k === cur ? roadNow : road); cx.beginPath(); cx.arc(x, y, W / 2, 0, 7); cx.fill(); return; }
-      if (k < cur) fill(k, s.pts.length - 1); else line(s.pts, 0, s.pts.length - 1, k === cur ? roadNow : road, W);
+      if (k < cur) fill(k, s.pts.length - 1); else if (LOOK === 'dots') dots(s.pts, k === cur ? (slate ? 'rgba(255,255,255,.8)' : 'rgba(42,120,171,.8)') : (slate ? 'rgba(255,255,255,.4)' : 'rgba(42,120,171,.4)')); else if (LOOK === 'road') line(s.pts, 0, s.pts.length - 1, k === cur ? roadNow : road, W);
     });
     if (cur < strokes.length) fill(cur, prog);
-    if (SET.arrows) strokes.forEach((s, k) => { if (k < cur || s.dot) return; const p = s.pts, step = 8;   // arrows inside the road
+    if (SET.arrows && LOOK === 'road') strokes.forEach((s, k) => { if (k < cur || s.dot) return; const p = s.pts, step = 8;   // arrows inside the road
       for (let i = Math.max(step, k === cur ? prog + 4 : step); i < p.length - 3; i += step) {
         let back = false; for (let j = 0; j < i - 6; j += 2) if (Math.hypot(p[j][0] - p[i][0], p[j][1] - p[i][1]) < 2.5) { back = true; break; }   // going back over the same road: one set of arrows is enough
         if (back) continue; const a = Math.atan2(p[i + 2][1] - p[i][1], p[i + 2][0] - p[i][0]);
@@ -78,7 +80,7 @@
     if (cur < strokes.length) {             // ⭐ where this line ends, Hero where to go next (he rides along as the child traces)
       const s = strokes[cur], p = s.pts, e = p[p.length - 1];
       if (s.dot) { star(e[0], e[1], 4, '#FFC83D'); cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = '7px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText('👆', e[0] + 4.5, e[1] + 3); }
-      else { star(e[0], e[1], 3.6, '#FFC83D'); const h = p[prog]; heroFace(h[0], h[1] - lift, Math.max(3.6, 4.6 * W / 11)); }
+      else { if (LOOK !== 'write') star(e[0], e[1], 3.6, '#FFC83D'); const h = p[prog]; heroFace(h[0], h[1] - lift, Math.max(3.6, 4.6 * W / 11)); }
       if (strokes.length > 1) { cx.fillStyle = slate ? '#fff' : '#22332D'; cx.font = 'bold 3.2px system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; const st = p[0]; cx.fillText(cur + 1, st[0] - 6.5, st[1] - 5); }
     }
     if (demo && demo.p) {                    // the pen shows the way: the road fills in order, a finger at its tip
@@ -109,7 +111,7 @@
   function tick() { sparks.forEach(q => { q.a -= .06; q.y -= .25; }); sparks = sparks.filter(q => q.a > 0); draw(); loop = sparks.length ? requestAnimationFrame(tick) : 0; }
   function finish() {
     const g = got(); const fresh = !g.includes(idx); if (fresh) { g.push(idx); try { localStorage.setItem(PK, JSON.stringify(PROG)); } catch (_) {} } stars2();
-    if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1600);
+    if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); window.HPOTHERS && window.HPOTHERS(); $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1600);
     window.HPSRAVANI('yay'); hint('Well done!'); say((TE ? ['భలే!', 'శభాష్!', 'సూపర్!', 'చాలా బాగుంది!'] : ['Well done!', 'Super!', 'Great job!', 'You did it!'])[Math.floor(Math.random() * 4)], true);
     $('#next2').hidden = false; if (!calm) { stars(); confetti(); }
   }
@@ -166,6 +168,8 @@
   }
   document.addEventListener('hp-set', () => { board(); draw(); });
   function glyph(it) { return it.svg ? `<svg viewBox="-8 -8 116 116">${it.s.map(d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>` : (it.c || it.n); }
+  document.querySelectorAll('#pick [data-look]').forEach(b => { b.classList.toggle('on', b.dataset.look === LOOK); b.onclick = () => { LOOK = b.dataset.look; try { localStorage.setItem('hp-look', LOOK); } catch (_) {}
+    document.querySelectorAll('#pick [data-look]').forEach(x => x.classList.toggle('on', x === b)); HPSHEET(null); draw(); }; });
   const pk = $('#pick .ltr'); pk.innerHTML = D.items.map(it => `<button type="button" aria-label="${it.n}">${glyph(it)}</button>`).join('');
   pk.querySelectorAll('button').forEach((b, k) => b.onclick = () => { voiced = true; HPSHEET(null); load(k); });
   const HPSHEET = window.HPSHEET; $('#open').onclick = () => HPSHEET('pick'); $('#ink').onclick = () => HPSHEET('inks');
