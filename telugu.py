@@ -129,24 +129,35 @@ def _pts(s):
 
 
 def _sign(i, x, y, k, box):
-    """the vowel sign (or signs) for letter form i; (x, y) = where the తలకట్టు turns, box = the letter's body"""
+    """the vowel sign (or signs) for letter form i, drawn the way the school books (and the Mandali font) write them:
+    signs that sit on top take the place of the తలకట్టు; (x, y) = where the తలకట్టు turns, box = the letter's body"""
     x0, y0, x1, y1 = box
-    my, cx = (y0 + y1) / 2, (x0 + x1) / 2
-    f = lambda *pp: " ".join(p if p == "|" else "%.1f,%.1f" % (x + p[0] * k, y + p[1] * k) for p in pp)  # noqa: E731
+    my, cx, ty = (y0 + y1) / 2, (x0 + x1) / 2, y0 - 5
     g = lambda *pp: " ".join(p if p == "|" else "%.1f,%.1f" % p for p in pp)  # noqa: E731
-    TICK = f((-14, -12), (0, 0), "|", (22, -25))
-    DHEER = f((-14, -12), (0, 0), "|", (12, -18), (22, -22), (30, -16), (29, -6), (22, -1))
-    GUDI = f((2, 0), (-8, -8), (-6, -18), (4, -22), (14, -18), (14, -8), (6, -4))
-    GUDI2 = GUDI + " " + f((16, -6), (26, -12), (30, -22))
-    KOMMU = f((16, -20), (4, -18), (-4, -10), (-2, -2), (6, 0))
-    KOMMU2 = f((30, -28), (16, -20), (4, -18), (-4, -10), (-2, -2), (6, 0))
-    AU = f((-6, -4), (0, -16), (12, -20), (18, -12), "|", (24, -20), (32, -24))
-    HOOK = g((x1 + 2, my - 10), (x1 + 10, my - 12), (x1 + 15, my - 4), (x1 + 15, my + 8), (x1 + 9, my + 14))
-    HOOK2 = HOOK + " " + g((x1 + 16, my + 18), (x1 + 24, my + 12), (x1 + 24, my + 4))
-    RU = g((cx - 12, y1 + 5), (cx - 6, y1 + 12), (cx + 2, y1 + 10), (cx + 2, y1 + 4), "|", (cx + 6, y1 + 12), (cx + 14, y1 + 10), (cx + 14, y1 + 3))
-    AI = g((cx - 10, y1 + 4), (cx - 4, y1 + 11), (cx + 4, y1 + 11), (cx + 10, y1 + 4))
-    return [[TICK], [DHEER], [GUDI], [GUDI2], [TICK, HOOK], [TICK, HOOK2], [TICK, RU], [KOMMU], [KOMMU2], [KOMMU, AI], [KOMMU, HOOK], [KOMMU2, HOOK],
-            [AU], [TICK, ring(x1 + 11, my, 7)], [TICK, ring(x1 + 9, my - 10, 5), ring(x1 + 9, my + 10, 5)]][i]
+    TICK = g((x - 14 * k, y - 12 * k), (x, y), "|", (x + 22 * k, y - 25 * k))
+    BAR = g((x0 - 1, ty + 6), (x0 + 2, ty), (x1 + 2, ty))                                         # ె: a flat line along the top
+    LOOP = g((x1 + 9, ty + 1), (x1 + 13, ty + 7), (x1 + 10, ty + 13), (x1 + 4, ty + 12), (x1 + 3, ty + 6))   # the round end of ా / ొ
+    DHEER = g((x0 + 2, ty), (x1 + 2, ty)) + " " + LOOP
+    UP = g((x1 + 2, ty), (x1 + 8, ty - 5), (x1 + 9, ty - 13), (x1 + 4, ty - 17), (x1 - 1, ty - 13))       # ే: the line turns up at the end
+    GUDI = g((cx + 4, y0 + 2), (cx + 8, ty - 5), (cx + 3, ty - 13), (cx - 5, ty - 11), (cx - 6, ty - 4), (cx + 1, ty - 1), (cx + 10, ty - 5))
+    GUDI2 = GUDI + " " + g((cx + 12, ty - 12), (cx + 7, ty - 20), (cx - 1, ty - 19), (cx, ty - 12), (cx + 8, ty - 11))
+    U = g((x1 + 1, my - 4), (x1 + 9, my - 8), (x1 + 15, my), (x1 + 15, y1 - 8), (x1 + 9, y1), (x1 + 1, y1 - 2))      # ు on the right
+    UU2 = g((x1 + 17, my - 7), (x1 + 25, my - 11), (x1 + 30, my - 5), (x1 + 26, my + 1), (x1 + 19, my - 2))      # ూ: ు and a small loop above its end
+    RU = g((x1 - 4, y1 - 1), (x1 + 4, y1 + 6), (x1 + 8, y1 + 16), (x1 + 6, y1 + 26), (x1, y1 + 29), (x1 - 4, y1 + 25), (x1, y1 + 21), (x1 + 4, y1 + 24))
+    AI = g((x0 + 8, y1 + 5), (x0 + 3, y1 + 9), (x0 + 5, y1 + 15), (x0 + 11, y1 + 15), "|", (x1, y1 + 15))
+    BIGLOOP = g((x1 + 2, ty), (x1 + 12, ty + 1), (x1 + 15, ty + 9), (x1 + 11, ty + 16), (x1 + 4, ty + 15), (x1 + 3, ty + 8))
+    AU = BIGLOOP + " " + g((x1 + 10, ty + 8), (x1 + 16, ty + 4))
+    return [[TICK], [DHEER], [GUDI], [GUDI2], [TICK, U], [TICK, U, UU2], [TICK, RU], [BAR], [BAR + " " + " ".join(UP.split()[1:])], [BAR, AI],
+            [BAR + " " + " ".join(BIGLOOP.split()[1:])], [BAR + " " + " ".join(BIGLOOP.split()[1:]), UP], [BAR + " " + " ".join(AU.split()[1:])],
+            [TICK, ring(x1 + 13, my + 4, 9)], [TICK, ring(x1 + 9, my - 6, 4.5), ring(x1 + 9, my + 10, 4.5)]][i]
+
+
+def fit(strokes, size=74):
+    """all strokes together, as big as `size` and in the middle of the slate"""
+    p = [q for s in strokes for q in _pts(s)]
+    xa, xb, ya, yb = min(q[0] for q in p), max(q[0] for q in p), min(q[1] for q in p), max(q[1] for q in p)
+    k = size / max(xb - xa, yb - ya)
+    return [move(s, k, 50 - (xa + xb) / 2 * k, k, 50 - (ya + yb) / 2 * k) for s in strokes]
 
 
 def guninthalu():
@@ -164,7 +175,7 @@ def guninthalu():
         box = (min(q[0] for q in pp), min(q[1] for q in pp), max(q[0] for q in pp), max(q[1] for q in pp))
         forms = []
         for i, sg in enumerate(SIGNS):
-            strokes = [move(s, .8, 10, .8, 10) for s in body + _sign(i, x, y, k, box)]
-            forms.append({"n": c + sg, "s": [path(s) for s in middle(strokes)], "c": c + sg, "w": max(6, wd - 2), "say": c + sg})
+            strokes = fit(body + _sign(i, x, y, k, box))
+            forms.append({"n": c + sg, "s": [path(s) for s in strokes], "c": c + sg, "w": max(6, wd - 1), "say": c + sg})
         out.append((c, forms))
     return out

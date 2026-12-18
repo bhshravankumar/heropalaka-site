@@ -163,10 +163,10 @@ def share_row(path="/", text="Free Telugu, Hindi, ABC and number games for kids 
 
 def give():
     """the ❤️ card: free for kids, share in one tap, and (for the grown-ups) a way to support us – a UPI button and its QR, the ID itself is not printed"""
-    return ('<p class="gv1">No ads. No sign-ups. No subscriptions.<br>Made with love by a small family team.</p>%s'
-            '<div class="give"><h3>💛 Support HERO Palaka</h3><p>If HERO Palaka helps your child, you can support us with any amount. It helps us make more games and videos.</p>'
-            '<a class="paynow" href="%s">💛 Support with UPI</a><p class="small">Opens GPay, PhonePe, Paytm or any UPI app. On a computer, scan this with your phone:</p>'
-            '<img src="/assets/img/upi-qr.svg" width="150" height="150" alt="UPI QR code to support HERO Palaka"></div>') % (share_row(), html.escape(UPI_URL))
+    return ('<p class="gv1">No ads, no sign-ups, no subscriptions.<br>Made with love by a small family team.</p>%s'
+            '<div class="give"><h3>💛 Support HERO Palaka</h3><p>Does it help your child? Any amount helps us make more.</p>'
+            '<a class="paynow" href="%s">💛 Support with UPI</a><p class="small onphone">Opens GPay, PhonePe, Paytm or any UPI app.</p>'
+            '<div class="oncomp"><p class="small">Scan with your phone:</p><img src="/assets/img/upi-qr.svg" width="150" height="150" alt="UPI QR code to support HERO Palaka"></div></div>') % (share_row(), html.escape(UPI_URL))
 
 
 def circle(it):
