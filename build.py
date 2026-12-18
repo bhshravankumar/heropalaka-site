@@ -22,6 +22,8 @@ BASE = "https://www.heropalaka.com"
 
 # the YouTube channel – put the real link here (empty = a search for the channel's name)
 LINKS = {"channel": "https://www.youtube.com/@heropalakatelugustories"}
+UPI = 'iamsravansharma@ybl'      # donations (owner, 18 Dec 2026): only here and on the Parents page – never inside a game
+UPI_URL = 'upi://pay?pa=iamsravansharma@ybl&pn=HERO%20Palaka&cu=INR&tn=Support%20HERO%20Palaka'
 
 
 def yt():
@@ -36,6 +38,7 @@ IC = {
     "kids": svg('<circle cx="12" cy="12.5" r="8.5"/><path d="M8.5 15q3.5 3.2 7 0M9 11h.01M15 11h.01M10 4.5q2-2.5 4.5-1.5"/>'),
     "parents": svg('<circle cx="8.5" cy="7.5" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M2.5 20v-1.5a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5V20M16 14.600h1.600a4 4 0 0 1 4 4V20"/>'),
     "yt": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14.5" rx="4.5" fill="#E62117"/><path d="M10 9v6.500l5.5-3.25z" fill="#fff"/></svg>',
+    "love": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.8 2.5 12.3 3.1 8.6 3.7 5 7.8 3.6 12 7.2 16.2 3.6 20.3 5 20.9 8.6c.6 3.7-1.9 7.2-8.9 11.9z" fill="#F0546A"/></svg>',
     "set": svg('<circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2.800v2.600M12 18.600v2.600M2.8 12h2.600M18.6 12h2.600M5.5 5.500l1.8 1.800M16.7 16.700l1.8 1.800M5.5 18.500l1.8-1.800M16.7 7.300l1.8-1.8"/>'),
     "find": svg('<circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6 21 21"/>'),
     "prev": svg('<path d="M15 5l-7 7 7 7"/>'), "next": svg('<path d="M9 5l7 7-7 7"/>'), "up": svg('<path d="M6 15l6-6 6 6"/>'), "again": svg('<path d="M4 12a8 8 0 1 0 2.6-5.900M4 4v4.5h4.5"/>'),
@@ -125,7 +128,8 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
 <body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46"><span class="word" aria-hidden="true"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span></a>
 <a class="ytb" href="{yt}" data-gate rel="noopener" aria-label="YouTube – HERO Palaka channel">{i_yt}</a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
 <main id="main">{body}</main>
-<nav class="dock" aria-label="Menu"><a class="dk" href="/"{c_kids}>{i_kids}<span>Kids</span></a><a class="dk" href="/parents/"{c_parents}>{i_parents}<span>Parents</span></a><a class="ico" href="/search/"{c_find} aria-label="Search">{i_find}</a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button></nav>
+<nav class="dock" aria-label="Menu"><a class="dk" href="/" aria-label="Kids"{c_kids}>{i_kids}<span>Kids</span></a><a class="dk" href="/parents/" aria-label="Parents"{c_parents}>{i_parents}<span>Parents</span></a><a class="ico" href="/search/"{c_find} aria-label="Search">{i_find}</a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button><button class="ico" type="button" id="love" aria-label="Free for kids, forever">{i_love}</button></nav>
+<dialog id="lovebox" aria-label="Free for kids, forever"><div class="dh"><h2>❤️ Free for kids, forever</h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>{give}</dialog>
 <dialog id="hpset" aria-label="Settings"><div class="dh"><h2>Settings</h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
 <fieldset class="lvl"><legend>Finger path</legend><p>How close to the line your child's finger must stay while writing.</p>{lv}</fieldset>{opts}</dialog>
 <dialog id="gate" aria-label="Parents"><div class="dh"><h2>Parents: <b id="gq"></b></h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>
@@ -133,13 +137,21 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
 <script src="{js}"></script>
 </body></html>
 """.format(lang=lang, pic=pic, title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, srv=sravani(), yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
-           c_kids=on("kids"), c_parents=on("parents"), c_find=on("find"), i_close=IC["close"], i_next=IC["next"], i_yt=IC["yt"], i_find=IC["find"], i_kids=IC["kids"], i_parents=IC["parents"], i_set=IC["set"],
+           c_kids=on("kids"), i_love=IC["love"], give=give(), c_parents=on("parents"), c_find=on("find"), i_close=IC["close"], i_next=IC["next"], i_yt=IC["yt"], i_find=IC["find"], i_kids=IC["kids"], i_parents=IC["parents"], i_set=IC["set"],
            opts="".join('<label class="opt"><span><b>%s</b><small>%s</small></span><input type="checkbox" role="switch" data-k="%s"></label>' % (t, d, k) for k, t, d in (
                ("voice", "Voice", "Says the letters, numbers and words aloud."), ("sound", "Sounds", "The small ting when something is right."),
                ("demo", "Show how to write", "A finger writes the letter once, then your child tries."), ("arrows", "Arrows", "Little arrows on the letter show which way to go."),
                ("cheer", "Sravani cheers", "She claps when your child gets it right."), ("ytLock", "Lock YouTube", "Off: the YouTube button opens our channel. On: a small sum for parents comes first."))),
            lv="".join('<label><input type="radio" name="lvl" value="%s"><span><svg viewBox="0 0 80 34" aria-hidden="true"><path d="M8 17H72" stroke="#BFDDF3" stroke-width="%d" stroke-linecap="round"/><path d="%s" fill="none" stroke="#F08C1A" stroke-width="3" stroke-linecap="round"/></svg><b>%s</b><small>%s</small></span></label>' % x for x in (
                ("easy", 28, "M8 17Q20 2 32 18T56 20T72 14", "Easy", "Age 2–3. Going outside a little is fine."), ("normal", 18, "M8 17Q20 8 32 18T56 19T72 16", "Normal", "Age 4–5. Stay near the line."), ("hard", 8, "M8 17Q20 14 32 17T56 18T72 17", "Neat", "Age 5+. Stay on the line."))))
+
+
+def give():
+    """the ❤️ card: free for kids, share, and (for the grown-ups) a way to support us"""
+    return ('<p class="gv1">No ads. No sign-ups. No subscriptions.<br>Made with love by a small family team.</p>%s'
+            '<div class="give"><h3>💛 Support HERO Palaka</h3><p>If HERO Palaka helps your child, you can support us with any amount. It helps us make more games and videos.</p>'
+            '<img src="/assets/img/upi-qr.svg" width="170" height="170" alt="UPI QR code to support HERO Palaka"><p class="upi"><b>%s</b> <button type="button" class="pb" data-copy="%s">Copy</button></p>'
+            '<a class="pb paynow" href="%s">Pay with UPI</a><p class="small">Scan with any UPI app – GPay, PhonePe, Paytm.</p></div>') % (share("/", "Free Telugu, Hindi, ABC and number games for kids – no ads:"), UPI, UPI, html.escape(UPI_URL))
 
 
 def circle(it):
@@ -753,6 +765,7 @@ def parents():
     b = """<div class="in txt"><h1>Parents</h1>
 <section class="card"><h2>Worksheets</h2><p>Pick a letter to print it. A4, twelve times.</p><div class="tabs" id="wtabs">{tabs}</div><div class="ltr" id="wl"></div><a class="dl" href="/telugu/worksheets/"><b>తెలుగు – all 52 letters</b><span>PDF, 9 pages</span></a></section>
 <section class="card"><h2>Guides</h2><ul><li><a href="/parents/teach-abc/">How to teach ABC at home</a></li><li><a href="/parents/telugu-letters/">తెలుగు అక్షరాలు ఎలా నేర్పించాలి</a></li><li><a href="/parents/hindi-letters/">हिंदी वर्णमाला कैसे सिखाएँ</a></li><li><a href="/parents/screen-time/">Learning games and screen time</a></li></ul><p><a href="/english/letters/">A–Z</a> · <a href="/telugu/letters/">తెలుగు అక్షరాలు</a> · <a href="/hindi/letters/">हिंदी वर्णमाला</a></p></section>
+<section class="card"><h2>Free for kids, forever</h2>{give}</section>
 <section class="card"><h2>Tell a friend</h2><p>Send this site to a family with small children.</p>{share}</section>
 <section class="card" id="myprog"><h2>Your child's stars</h2><div class="plist"></div><button type="button" class="pb" id="pclear">Clear the stars</button></section>
 <section class="card"><h2>Good to know</h2><ul><li>No ads, no login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>Settings open after a small sum for parents. There you can also lock the YouTube button.</li><li>Stars are kept on this device only.</li></ul></section>
@@ -760,7 +773,7 @@ def parents():
 <section class="card"><h2>About us</h2><p>HERO Palaka began at home: a family making things for their own little one to learn with joy. Sravani is a curious little girl, and Hero is her talking slate.</p></section>
 <p class="ft"><a href="/privacy/">Privacy</a></p></div><div id="sheet" aria-hidden="true"></div>
 <script>window.SETS={data};</script><script src="{js}" defer></script>""".format(
-        share=share("/", "Free Telugu, ABC and number games for kids:"), tabs="".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[2], icon(SETIC[x[0]])) for i, (x, _b) in enumerate(SETS)),
+        give=give(), share=share("/", "Free Telugu, ABC and number games for kids:"), tabs="".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[2], icon(SETIC[x[0]])) for i, (x, _b) in enumerate(SETS)),
         how="".join("<details><summary>%s</summary><p>%s</p></details>" % (x[2], GROWN[x[0]]) for x, _b in SETS),
         src="".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, t) for t, u in SOURCES), data=json.dumps(sets, ensure_ascii=False, separators=(",", ":")), js=ver("print.js"))
     return page("/parents/", "parents", "For parents – HERO Palaka", "Printable tracing worksheets, your child's stars, and how HERO Palaka teaches writing.", b)

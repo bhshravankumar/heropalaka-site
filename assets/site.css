@@ -252,3 +252,8 @@ h2 .hl{color:inherit;text-decoration:none}h1.cat{color:var(--k);margin:14px 4px 
 .lt .go{display:grid;place-items:center;width:86px;height:86px;margin:18px auto 0;border-radius:50%;background:#F08C1A;box-shadow:0 6px 16px rgba(240,140,26,.45);animation:nudge 1.4s ease-in-out infinite}.lt .go svg{width:46px}
 .pn{margin:34px 4px 20px;padding:10px 14px;border-radius:16px;background:#fff;color:var(--mute);font-size:15px}.pn summary{font-weight:800;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.ord.on .s,.ord.on .n,.lt .go{animation:none;stroke-dashoffset:0;opacity:1}}
+#lovebox{max-width:380px}.gv1{text-align:center;margin:0 0 10px;color:var(--mute)}#lovebox .pb[data-share]{display:block;margin:0 auto 12px}.give{text-align:center;border-top:1px solid var(--line);padding-top:10px}.give h3{margin:4px 0}.give p{margin:6px 0;font-size:15px}
+.give img{display:block;margin:8px auto;border-radius:12px;background:#fff}.give .upi{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.give .paynow{display:inline-block;text-decoration:none}.give .small{font-size:12px;color:var(--mute)}
+#love svg{width:28px;height:28px;animation:hb 6s ease-in-out 5s infinite}@keyframes hb{0%,86%,100%{transform:none}90%{transform:scale(1.25)}94%{transform:scale(.95)}97%{transform:scale(1.15)}}@media (prefers-reduced-motion:reduce){#love svg{animation:none}}
+@media (max-width:360px){.dock .dk{padding:0 10px 0 7px;gap:5px;font-size:14px}.dock .ico{--i:40px}}@media (max-width:330px){.dock .dk span{display:none}.dock .dk{padding:0 8px}}
+#lovebox{max-height:92dvh;overflow:auto}.give img{width:min(170px,40dvh);height:auto}

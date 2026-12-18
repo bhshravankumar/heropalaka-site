@@ -83,6 +83,8 @@
   }
 
   // a parent passes the site on: the phone's own share sheet, else WhatsApp
+  const lv = $('#love'), lb = $('#lovebox'); if (lv && lb) lv.onclick = () => { window.HPSHEET && window.HPSHEET(null); lb.showModal(); };
+  all('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch (_) { prompt('UPI ID', b.dataset.copy); } });
   all('[data-share]').forEach(b => b.onclick = async () => { const url = b.dataset.share, text = b.dataset.text; if (navigator.share) { try { await navigator.share({ title: 'HERO Palaka', text, url }); } catch (_) {} } else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener'); });
 
   // a grown-ups' sum: before the settings, and before YouTube if the grown-ups locked it
