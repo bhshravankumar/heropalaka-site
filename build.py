@@ -146,12 +146,27 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
                ("easy", 28, "M8 17Q20 2 32 18T56 20T72 14", "Easy", "Age 2–3. Going outside a little is fine."), ("normal", 18, "M8 17Q20 8 32 18T56 19T72 16", "Normal", "Age 4–5. Stay near the line."), ("hard", 8, "M8 17Q20 14 32 17T56 18T72 17", "Neat", "Age 5+. Stay on the line."))))
 
 
+def share_row(path="/", text="Free Telugu, Hindi, ABC and number games for kids – no ads, no sign-ups"):
+    """share in one tap: WhatsApp, Facebook, X, Telegram, e-mail (plain links, nothing loaded from them)"""
+    import urllib.parse as U
+    url = BASE + path
+    q = lambda v: U.quote(v, safe="")  # noqa: E731
+    icons = [
+        ("WhatsApp", "https://wa.me/?text=" + q(text + " " + url), '<circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M7 17.5l.9-2.9a5.6 5.6 0 1 1 2.2 2.1z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 9.6c.2 1.6 1.6 3.3 3.4 3.9l.8-.8 1.2.6-.3 1.1c-2.7.2-5.6-2.6-5.5-5.3l1.1-.3.6 1.2z" fill="#fff"/>'),
+        ("Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + q(url), '<circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.2 19v-5.6h1.9l.3-2.2h-2.2V9.8c0-.6.2-1.1 1.1-1.1h1.2V6.8a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.4H8.8v2.2h1.9V19z" fill="#fff"/>'),
+        ("X", "https://twitter.com/intent/tweet?text=" + q(text) + "&url=" + q(url), '<circle cx="12" cy="12" r="11" fill="#111"/><path d="M7.5 7h2.8l6.2 10h-2.8zM16.3 7l-3.4 3.9M7.7 17l3.4-3.9" stroke="#fff" stroke-width="1.4" fill="none"/>'),
+        ("Telegram", "https://t.me/share/url?url=" + q(url) + "&text=" + q(text), '<circle cx="12" cy="12" r="11" fill="#2AABEE"/><path d="M6 11.6l11-4.3-1.8 9.6-3.4-2.6-1.7 1.6.2-2.6 4.4-4-5.6 3.3z" fill="#fff"/>'),
+        ("E-mail", "mailto:?subject=" + q("HERO Palaka – free learning games for kids") + "&body=" + q(text + "\n" + url), '<circle cx="12" cy="12" r="11" fill="#F08C1A"/><rect x="6.5" y="8" width="11" height="8" rx="1.2" fill="#fff"/><path d="M6.8 8.5l5.2 4 5.2-4" fill="none" stroke="#F08C1A" stroke-width="1.2"/>'),
+    ]
+    return '<div class="shr">%s</div>' % "".join('<a href="%s" target="_blank" rel="noopener" aria-label="Share on %s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><span>%s</span></a>' % (html.escape(u), n, i, n) for n, u, i in icons)
+
+
 def give():
-    """the ❤️ card: free for kids, share, and (for the grown-ups) a way to support us"""
+    """the ❤️ card: free for kids, share in one tap, and (for the grown-ups) a way to support us – a UPI button and its QR, the ID itself is not printed"""
     return ('<p class="gv1">No ads. No sign-ups. No subscriptions.<br>Made with love by a small family team.</p>%s'
             '<div class="give"><h3>💛 Support HERO Palaka</h3><p>If HERO Palaka helps your child, you can support us with any amount. It helps us make more games and videos.</p>'
-            '<img src="/assets/img/upi-qr.svg" width="170" height="170" alt="UPI QR code to support HERO Palaka"><p class="upi"><b>%s</b> <button type="button" class="pb" data-copy="%s">Copy</button></p>'
-            '<a class="pb paynow" href="%s">Pay with UPI</a><p class="small">Scan with any UPI app – GPay, PhonePe, Paytm.</p></div>') % (share("/", "Free Telugu, Hindi, ABC and number games for kids – no ads:"), UPI, UPI, html.escape(UPI_URL))
+            '<a class="paynow" href="%s">💛 Support with UPI</a><p class="small">Opens GPay, PhonePe, Paytm or any UPI app. On a computer, scan this with your phone:</p>'
+            '<img src="/assets/img/upi-qr.svg" width="150" height="150" alt="UPI QR code to support HERO Palaka"></div>') % (share_row(), html.escape(UPI_URL))
 
 
 def circle(it):
@@ -773,7 +788,7 @@ def parents():
 <section class="card"><h2>About us</h2><p>HERO Palaka began at home: a family making things for their own little one to learn with joy. Sravani is a curious little girl, and Hero is her talking slate.</p></section>
 <p class="ft"><a href="/privacy/">Privacy</a></p></div><div id="sheet" aria-hidden="true"></div>
 <script>window.SETS={data};</script><script src="{js}" defer></script>""".format(
-        give=give(), share=share("/", "Free Telugu, ABC and number games for kids:"), tabs="".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[2], icon(SETIC[x[0]])) for i, (x, _b) in enumerate(SETS)),
+        give=give(), share=share_row(), tabs="".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[2], icon(SETIC[x[0]])) for i, (x, _b) in enumerate(SETS)),
         how="".join("<details><summary>%s</summary><p>%s</p></details>" % (x[2], GROWN[x[0]]) for x, _b in SETS),
         src="".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, t) for t, u in SOURCES), data=json.dumps(sets, ensure_ascii=False, separators=(",", ":")), js=ver("print.js"))
     return page("/parents/", "parents", "For parents – HERO Palaka", "Printable tracing worksheets, your child's stars, and how HERO Palaka teaches writing.", b)
