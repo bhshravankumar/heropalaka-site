@@ -35,7 +35,7 @@ GROUPS = [
         ("Rice", "🍚", "w"), ("Bread", "🍞", "n"), ("Milk", "🥛", "w"), ("Egg", "🥚", "w"), ("Cake", "🎂", "p"), ("Ice cream", "🍦", "w"), ("Biscuit", "🍪", "n"),
         ("Chocolate", "🍫", "n"), ("Sweet", "🍬", "p"), ("Lollipop", "🍭", "p"), ("Popcorn", "🍿", "w"), ("Honey", "🍯", "y"), ("Cheese", "🧀", "y"),
         ("Butter", "🧈", "y"), ("Juice", "🧃", ""), ("Tea", "🍵", "g"), ("Pizza", "🍕", ""), ("Doughnut", "🍩", "p"), ("Cupcake", "🧁", "p"), ("Pancakes", "🥞", "n"),
-        ("Salt", "🧂", "w"), ("Water", "💧", "b")]),
+        ("Salt", "🧂", "w"), ("Water", "💧", "b"), ("Croissant", "🥐", "n"), ("Waffle", "🧇", "y"), ("Momo", "🥟", "w"), ("Pudding", "🍮", "y"), ("Pie", "🥧", "n")]),
     ("Flowers", "🌸", "flowers", [
         ("Rose", "🌹", "r"), ("Sunflower", "🌻", "y"), ("Tulip", "🌷", "p"), ("Cherry blossom", "🌸", "p"), ("Hibiscus", "🌺", "r"), ("Daisy", "🌼", "y"),
         ("Lotus", "", "p"), ("Jasmine", "", "w"), ("Marigold", "", "o"), ("Bouquet", "💐", ""), ("White flower", "💮", "w")]),
@@ -43,7 +43,8 @@ GROUPS = [
         ("Car", "🚗", "r"), ("Bus", "🚌", "y"), ("Train", "🚆", ""), ("Auto", "", "y"), ("Cycle", "🚲", ""), ("Boat", "⛵", "w"), ("Aeroplane", "✈️", ""),
         ("Bike", "🏍️", ""), ("Scooter", "🛵", ""), ("Lorry", "🚚", ""), ("Tractor", "🚜", "g"), ("Ambulance", "🚑", "w"), ("Fire engine", "🚒", "r"),
         ("Police car", "🚓", ""), ("Taxi", "🚕", "y"), ("Helicopter", "🚁", ""), ("Rocket", "🚀", ""), ("Ship", "🚢", ""), ("Jeep", "🚙", "b"), ("Tram", "🚋", ""),
-        ("Racing car", "🏎️", "r"), ("Skateboard", "🛹", "")]),
+        ("Racing car", "🏎️", "r"), ("Skateboard", "🛹", ""), ("Van", "🚐", "w"), ("Truck", "🚛", ""), ("Steam engine", "🚂", ""), ("Speedboat", "🚤", ""), ("Canoe", "🛶", "n"),
+        ("Small plane", "🛩️", ""), ("Cable car", "🚠", ""), ("Kick scooter", "🛴", ""), ("Auto rickshaw", "🛺", "y")]),
     ("At home", "🏠", "home", [
         ("House", "🏠", ""), ("Chair", "", "r"), ("Bed", "🛏️", ""), ("Door", "🚪", "n"), ("Fan", "", ""), ("Clock", "🕒", ""), ("Book", "📖", ""), ("Cup", "☕", "w"),
         ("Key", "🔑", "y"), ("Lamp", "🪔", "o"), ("Umbrella", "☂️", "u"), ("Bucket", "🪣", ""), ("Broom", "🧹", ""), ("Soap", "🧼", ""), ("Toothbrush", "🪥", ""),
@@ -58,7 +59,7 @@ GROUPS = [
         ("Teddy bear", "🧸", "n"), ("Ball", "⚽", "w"), ("Balloon", "🎈", "r"), ("Kite", "🪁", ""), ("Puzzle", "🧩", "g"), ("Doll", "🪆", "r"), ("Blocks", "🧱", "r"), ("Dice", "🎲", "w"), ("Drum", "🥁", ""), ("Yo-yo", "🪀", ""), ("Robot", "🤖", ""), ("Game", "🎮", "k"), ("Magic hat", "🎩", "k"),
         ("Paint", "🎨", ""), ("Crayon", "🖍️", "r"), ("Swing", "", ""), ("Slide", "", "")]),
     ("School", "🎒", "school", [
-        ("Pencil", "✏️", "y"), ("Pen", "🖊️", "b"), ("Book", "📕", "r"), ("Notebook", "📒", "y"), ("Ruler", "📏", "y"), ("Bag", "🎒", "r"), ("Slate", "", "k"), ("Globe", "🌍", "b"), ("Bus", "🚌", "y"), ("Clock", "⏰", "r"), ("Paper clip", "📎", ""), ("Calculator", "🧮", ""), ("Pin", "📌", "r")]),
+        ("Pencil", "✏️", "y"), ("Pen", "🖊️", "b"), ("Book", "📕", "r"), ("Notebook", "📒", "y"), ("Ruler", "📏", "y"), ("Bag", "🎒", "r"), ("Slate", "", "k"), ("Globe", "🌍", "b"), ("Bus", "🚌", "y"), ("Clock", "⏰", "r"), ("Paper clip", "📎", ""), ("Calculator", "🧮", ""), ("Pin", "📌", "r"), ("Set square", "📐", ""), ("Books", "📚", ""), ("Paintbrush", "🖌️", ""), ("Microscope", "🔬", "")]),
     ("Sky and weather", "🌈", "sky", [
         ("Sun", "☀️", "y"), ("Moon", "🌙", "y"), ("Star", "⭐", "y"), ("Cloud", "☁️", "w"), ("Rain", "🌧️", ""), ("Rainbow", "🌈", ""), ("Snowman", "⛄", "w"),
         ("Snowflake", "❄️", "b"), ("Thunder", "⚡", "y"), ("Wind", "🌬️", ""), ("Fire", "🔥", "o"), ("Wave", "🌊", "b"), ("Umbrella", "☔", "u"), ("Tornado", "🌪️", ""),
@@ -66,14 +67,14 @@ GROUPS = [
     ("Space", "🪐", "space", [
         ("Sun", "", "y"), ("Mercury", "", ""), ("Venus", "", ""), ("Earth", "", "b"), ("Mars", "", "r"), ("Jupiter", "", ""), ("Saturn", "", ""), ("Uranus", "", ""),
         ("Neptune", "", "b"), ("Moon", "", ""), ("Star", "🌟", "y"), ("Rocket", "🚀", ""), ("Satellite", "🛰️", ""), ("Comet", "☄️", ""), ("Telescope", "🔭", ""),
-        ("Astronaut", "🧑‍🚀", "w"), ("Flying saucer", "🛸", "")]),
+        ("Astronaut", "🧑‍🚀", "w"), ("Flying saucer", "🛸", ""), ("Full moon", "🌕", "y"), ("New moon", "🌑", ""), ("Half moon", "🌓", ""), ("Crescent moon", "🌒", "")]),
     ("Trees and nature", "🌳", "nature", [
         ("Tree", "🌳", "g"), ("Leaf", "🍃", "g"), ("Cactus", "🌵", "g"), ("Palm tree", "🌴", "g"), ("Plant", "🌱", "g"), ("Maple leaf", "🍁", "r"),
         ("Clover", "🍀", "g"), ("Mountain", "⛰️", ""), ("Volcano", "🌋", ""), ("Island", "🏝️", ""), ("Rock", "🪨", ""), ("Wood", "🪵", "n"), ("Pine tree", "🌲", "g"),
         ("Leaves", "🍂", "o"), ("Herb", "🌿", "g"), ("Sea", "🌊", "b"), ("Desert", "🏜️", ""), ("Tent", "⛺", ""), ("Feather", "🪶", "")]),
     ("Music", "🎵", "music", [
         ("Drum", "🥁", ""), ("Guitar", "🎸", ""), ("Violin", "🎻", "n"), ("Trumpet", "🎺", "y"), ("Piano", "🎹", ""), ("Flute", "", "n"), ("Saxophone", "🎷", "y"),
-        ("Microphone", "🎤", ""), ("Bell", "🔔", "y"), ("Headphones", "🎧", ""), ("Radio", "📻", ""), ("Music note", "🎵", "")]),
+        ("Microphone", "🎤", ""), ("Bell", "🔔", "y"), ("Headphones", "🎧", ""), ("Radio", "📻", ""), ("Music note", "🎵", ""), ("Banjo", "🪕", "n"), ("Accordion", "🪗", ""), ("Long drum", "🪘", "n")]),
     ("Sports", "⚽", "sports", [
         ("Football", "⚽", "w"), ("Cricket", "🏏", ""), ("Basketball", "🏀", "o"), ("Tennis", "🎾", "y"), ("Badminton", "🏸", ""), ("Volleyball", "🏐", "w"),
         ("Table tennis", "🏓", ""), ("Running", "🏃", ""), ("Swimming", "🏊", ""), ("Cycling", "🚴", ""), ("Medal", "🏅", "y"), ("Trophy", "🏆", "y"),
@@ -110,6 +111,10 @@ GROUPS = [
         ("Badger", "🦡", ""), ("Bison", "🦬", "n"), ("Mammoth", "🦣", "n"), ("Ox", "🐂", "n"), ("Ram", "🐏", "w"), ("Poodle", "🐩", "w"),
         ("Hamster", "🐹", ""), ("Unicorn", "🦄", "w"), ("Dragon", "🐉", "g"), ("Dinosaur", "🦕", "g"), ("T-rex", "🦖", "g"), ("Snake", "🐍", "g"),
         ("Parrot fish", "🐠", "y"), ("Worm", "🪱", "p"), ("Fly", "🪰", ""), ("Dodo", "🦤", ""), ("Monkey face", "🐵", "n"), ("Tiger face", "🐯", "o")]),
+    ("Animal faces", "🐶", "faces", [
+        ("Dog face", "🐶", ""), ("Cat face", "🐱", "y"), ("Mouse face", "🐭", ""), ("Rabbit face", "🐰", "w"), ("Fox face", "🦊", "o"), ("Bear face", "🐻", "n"),
+        ("Panda face", "🐼", "w"), ("Koala face", "🐨", ""), ("Tiger face", "🐯", "o"), ("Lion face", "🦁", "y"), ("Cow face", "🐮", "w"), ("Pig face", "🐷", "p"),
+        ("Frog face", "🐸", "g"), ("Monkey face", "🐵", "n"), ("Hen face", "🐔", "w"), ("Horse face", "🐴", "n"), ("Unicorn face", "🦄", "w"), ("Wolf face", "🐺", "")]),
     ("Shapes", "🔺", "shapes", [
         ("Circle", "", ""), ("Square", "", ""), ("Triangle", "", ""), ("Rectangle", "", ""), ("Star", "", ""), ("Heart", "", ""), ("Oval", "", ""),
         ("Diamond", "", ""), ("Half circle", "", ""), ("Hexagon", "", "")]),
@@ -117,7 +122,7 @@ GROUPS = [
 
 # groups of one family are never the "wrong" ones for each other in Find it (a duck is an animal too)
 FAMILY = {"animals": "a", "birds": "a", "sea": "a", "bugs": "a", "fruits": "f", "veg": "f", "food": "f", "sky": "s", "space": "s", "nature": "s",
-          "toys": "t", "sports": "t", "music": "t", "school": "h", "home": "h", "clothes": "h", "helpers": "p", "feelings": "p", "body": "p", "wild": "a", "kitchen": "f", "places": "pl", "tools": "h", "festivals": "fe"}
+          "toys": "t", "sports": "t", "music": "t", "school": "h", "home": "h", "clothes": "h", "helpers": "p", "feelings": "p", "body": "p", "wild": "a", "kitchen": "f", "places": "pl", "tools": "h", "festivals": "fe", "faces": "a"}
 
 COLOUR = {"r": "Red", "b": "Blue", "g": "Green", "y": "Yellow", "o": "Orange", "p": "Pink", "u": "Purple", "n": "Brown", "k": "Black", "w": "White"}
 

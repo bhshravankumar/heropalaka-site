@@ -118,3 +118,53 @@ def items(letters):
 
 
 ACHULU, HALLULU = items(LETTERS), items(CONSONANTS)
+
+
+# ───────── గుణింతాలు (Dec 2026): each letter that wears a తలకట్టు, with every vowel sign drawn in its place ─────────
+SIGNS = ["", "ా", "ి", "ీ", "ు", "ూ", "ృ", "ె", "ే", "ై", "ొ", "ో", "ౌ", "ం", "ః"]
+
+
+def _pts(s):
+    return [tuple(map(float, q.split(","))) for q in s.split() if q != "|"]
+
+
+def _sign(i, x, y, k, box):
+    """the vowel sign (or signs) for letter form i; (x, y) = where the తలకట్టు turns, box = the letter's body"""
+    x0, y0, x1, y1 = box
+    my, cx = (y0 + y1) / 2, (x0 + x1) / 2
+    f = lambda *pp: " ".join(p if p == "|" else "%.1f,%.1f" % (x + p[0] * k, y + p[1] * k) for p in pp)  # noqa: E731
+    g = lambda *pp: " ".join(p if p == "|" else "%.1f,%.1f" % p for p in pp)  # noqa: E731
+    TICK = f((-14, -12), (0, 0), "|", (22, -25))
+    DHEER = f((-14, -12), (0, 0), "|", (12, -18), (22, -22), (30, -16), (29, -6), (22, -1))
+    GUDI = f((2, 0), (-8, -8), (-6, -18), (4, -22), (14, -18), (14, -8), (6, -4))
+    GUDI2 = GUDI + " " + f((16, -6), (26, -12), (30, -22))
+    KOMMU = f((16, -20), (4, -18), (-4, -10), (-2, -2), (6, 0))
+    KOMMU2 = f((30, -28), (16, -20), (4, -18), (-4, -10), (-2, -2), (6, 0))
+    AU = f((-6, -4), (0, -16), (12, -20), (18, -12), "|", (24, -20), (32, -24))
+    HOOK = g((x1 + 2, my - 10), (x1 + 10, my - 12), (x1 + 15, my - 4), (x1 + 15, my + 8), (x1 + 9, my + 14))
+    HOOK2 = HOOK + " " + g((x1 + 16, my + 18), (x1 + 24, my + 12), (x1 + 24, my + 4))
+    RU = g((cx - 12, y1 + 5), (cx - 6, y1 + 12), (cx + 2, y1 + 10), (cx + 2, y1 + 4), "|", (cx + 6, y1 + 12), (cx + 14, y1 + 10), (cx + 14, y1 + 3))
+    AI = g((cx - 10, y1 + 4), (cx - 4, y1 + 11), (cx + 4, y1 + 11), (cx + 10, y1 + 4))
+    return [[TICK], [DHEER], [GUDI], [GUDI2], [TICK, HOOK], [TICK, HOOK2], [TICK, RU], [KOMMU], [KOMMU2], [KOMMU, AI], [KOMMU, HOOK], [KOMMU2, HOOK],
+            [AU], [TICK, ring(x1 + 11, my, 7)], [TICK, ring(x1 + 9, my - 10, 5), ring(x1 + 9, my + 10, 5)]][i]
+
+
+def guninthalu():
+    """[(letter, [15 items])] – only the letters whose తలకట్టు is a stroke of its own (tick(...)) are here"""
+    out = []
+    for c, _w, wd, st in CONSONANTS:
+        tk = [s for s in st if s.count("|") == 1 and len(s.split()) == 4]
+        if not tk or len(c) > 1:
+            continue
+        a, v, _bar, b = tk[0].split()
+        (x, y), (bx, _by) = tuple(map(float, v.split(","))), tuple(map(float, b.split(",")))
+        k = (bx - x) / 22
+        body = [s for s in st if s != tk[0]]
+        pp = [q for s in body for q in _pts(s)]
+        box = (min(q[0] for q in pp), min(q[1] for q in pp), max(q[0] for q in pp), max(q[1] for q in pp))
+        forms = []
+        for i, sg in enumerate(SIGNS):
+            strokes = [move(s, .8, 10, .8, 10) for s in body + _sign(i, x, y, k, box)]
+            forms.append({"n": c + sg, "s": [path(s) for s in middle(strokes)], "c": c + sg, "w": max(6, wd - 2), "say": c + sg})
+        out.append((c, forms))
+    return out

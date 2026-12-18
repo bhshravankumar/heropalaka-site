@@ -6,8 +6,8 @@
   const G = D.groups.map(g => Object.assign({}, g, { w: g.w.filter(x => window.HPOK(x.p)) })).filter(g => g.w.length >= 4);
   const ALL = G.flatMap(g => g.w.map(x => Object.assign({ g: g.k, f: g.f }, x)));
   const INKS = ['#E8445A', '#F08C1A', '#2FB463', '#2C8CEB', '#8E44D9', '#E0457B', '#13A39A', '#C2410C'];
-  const LOOK = { b: 'dpq', d: 'bpq', p: 'qbd', q: 'pdb', m: 'nw', n: 'mhu', u: 'nv', w: 'mv', E: 'FB', F: 'EP', O: 'QCD', Q: 'OG', C: 'GO', M: 'NW', W: 'MV', '6': '9', '9': '6', '1': '7', '7': '1', '3': '8', '8': '3', 'అ': 'ఆఅ', 'ఇ': 'ఈ', 'ఉ': 'ఊ', 'ఎ': 'ఏఐ', 'ఒ': 'ఓఔ', 'ద': 'ధథ', 'ప': 'ఫవ', 'బ': 'భ', 'చ': 'ఛ', 'ట': 'ఠ', 'డ': 'ఢ' };
-  const SETS = { num: '0123456789'.split(''), cap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), small: 'abcdefghijklmnopqrstuvwxyz'.split(''), te: D.te };
+  const LOOK = { b: 'dpq', d: 'bpq', p: 'qbd', q: 'pdb', m: 'nw', n: 'mhu', u: 'nv', w: 'mv', E: 'FB', F: 'EP', O: 'QCD', Q: 'OG', C: 'GO', M: 'NW', W: 'MV', '6': '9', '9': '6', '1': '7', '7': '1', '3': '8', '8': '3', 'అ': 'ఆఅ', 'ఇ': 'ఈ', 'ఉ': 'ఊ', 'ఎ': 'ఏఐ', 'ఒ': 'ఓఔ', 'ద': 'ధథ', 'ప': 'ఫవ', 'బ': 'భ', 'చ': 'ఛ', 'ట': 'ఠ', 'డ': 'ఢ', 'ब': 'वक', 'व': 'ब', 'घ': 'धछ', 'ध': 'घ', 'भ': 'मस', 'म': 'भ', 'प': 'षय', 'ष': 'प', 'ड': 'ङड़', 'ङ': 'ड', 'थ': 'य', 'य': 'थप', 'द': 'ढ', 'ढ': 'द' };
+  const SETS = { num: '0123456789'.split(''), cap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), small: 'abcdefghijklmnopqrstuvwxyz'.split(''), te: D.te, hi: D.hi || [] };
   const COL = { r: 'red', b: 'blue', g: 'green', y: 'yellow', o: 'orange', p: 'pink', u: 'purple', n: 'brown', k: 'black', w: 'white' };
   let mode = localStorage.getItem('hp-find-mode') || 'mix', lvl = 1, wins = 0, turn = 0, need = 0, got = 0, total = +(localStorage.getItem('hp-find-n') || 0);
   const save = () => { try { localStorage.setItem('hp-find-mode', mode); localStorage.setItem('hp-find-n', total); } catch (_) {} };
@@ -15,12 +15,12 @@
   function make() {                              // → {say, show, targets:[thing], others:[thing]}; a thing: {p (picture) | t (text), n (its name)}
     const N = Math.min(8 + (lvl - 1) * 3, 30), k = Math.min(2 + Math.ceil(lvl / 2), 6), kinds = mode === 'mix' ? ['kind', 'kind', 'same', 'num', 'cap', 'small', 'col', 'te'] : [mode];
     const m = R(kinds), rest = N - k;
-    if (['num', 'cap', 'small', 'te'].includes(m)) {
+    if (['num', 'cap', 'small', 'te', 'hi'].includes(m)) {
       const S = SETS[m], c = R(S), like = (LOOK[c] || '').split('').filter(x => S.includes(x)), name = m === 'num' ? 'number ' + c : m === 'cap' ? 'letter ' + c : m === 'small' ? 'small ' + c : 'అక్షరం';
       const pool = S.filter(x => x !== c), oth = [];
       for (let i = 0; i < rest; i++) oth.push(lvl >= 3 && like.length && Math.random() < .45 ? R(like) : R(pool));
-      const t = x => ({ t: x, n: m === 'num' ? 'number ' + x : m === 'te' ? x : 'letter ' + x, te: m === 'te' });
-      return { say: m === 'te' ? 'Find every ' + c : 'Find every ' + name, show: `<b class="${m === 'te' ? 'te' : ''}">${c}</b>`, targets: Array(k).fill(0).map(() => t(c)), others: oth.map(t) };
+      const t = x => ({ t: x, n: m === 'num' ? 'number ' + x : m === 'te' || m === 'hi' ? x : 'letter ' + x, te: m === 'te' });
+      return { say: m === 'te' || m === 'hi' ? 'Find every ' + c : 'Find every ' + name, show: `<b class="${m === 'te' ? 'te' : ''}">${c}</b>`, targets: Array(k).fill(0).map(() => t(c)), others: oth.map(t) };
     }
     if (m === 'col') {
       const cs = Object.keys(COL).filter(c => ALL.filter(x => x.c === c).length >= k), c = R(cs), yes = shuf(ALL.filter(x => x.c === c)).slice(0, k);

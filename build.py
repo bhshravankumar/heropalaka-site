@@ -13,6 +13,7 @@ import re
 
 import art
 import bank
+import hindi
 import pictures
 import telugu
 
@@ -64,12 +65,15 @@ SECTIONS = [
         ("123", "123", "/numbers/tracing/digits/", "digits", 10, "numbers tracing 0 9"), ("count", "Count", "/numbers/count/", "count", 20, "counting numbers 1 to 20"),
         ("shapes", "Shapes", "/english/words/#shapes", "", 0, "circle square triangle"), ("shadow", "Shadows", "/play/shadows/", "shadow", 50, "shadow match")]),
     ("Play", "#E86A7A", "#B8404F", [
-        ("find", "Find it", "/play/find/", "find", 60, "find seek hidden pictures letters numbers flowers animals look"), ("paint", "Colouring", "/play/colouring/", "paint", 20, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 20, "jigsaw animals pieces"),
+        ("find", "Find it", "/play/find/", "find", 60, "find seek hidden pictures letters numbers flowers animals look"), ("paint", "Colouring", "/play/colouring/", "paint", 40, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 40, "jigsaw animals pieces"),
         ("cards", "Memory", "/play/memory/", "memory", 50, "memory game pairs cards"), ("🤔", "Odd one out", "/play/odd-one-out/", "odd", 50, "odd one out different"),
-        ("❓", "What next", "/play/what-next/", "next", 50, "pattern what comes next"), ("👀", "Spot it", "/play/spot/", "spot", 50, "spot the difference"), ("🐰", "Maze", "/play/maze/", "maze", 50, "maze way path"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
+        ("❓", "What next", "/play/what-next/", "next", 50, "pattern what comes next"), ("👀", "Spot it", "/play/spot/", "spot", 50, "spot the difference"), ("🐰", "Maze", "/play/maze/", "maze", 50, "maze way path"), ("🔢", "Dots", "/play/dots/", "dots", 50, "dot to dot connect numbers join"), ("✳️", "Muggu", "/play/muggu/", "muggu", 50, "muggu rangoli kolam dots draw sankranti"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
     ("తెలుగు", "#F0A030", "#9A6200", [
-        ("అ", "అ ఆ ఇ", "/telugu/tracing/achulu/", "achulu", 16, "telugu letters aksharalu achulu vowels tracing write"), ("క", "క ఖ గ", "/telugu/tracing/hallulu/", "hallulu", 36, "telugu letters aksharalu hallulu consonants tracing write"), ("కా", "గుణింతాలు", "", "", 0, "telugu guninthalu"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
+        ("అ", "అ ఆ ఇ", "/telugu/tracing/achulu/", "achulu", 16, "telugu letters aksharalu achulu vowels tracing write"), ("క", "క ఖ గ", "/telugu/tracing/hallulu/", "hallulu", 36, "telugu letters aksharalu hallulu consonants tracing write"), ("కా", "గుణింతాలు", "/telugu/guninthalu/ka/", "gun-ka", 15, "telugu guninthalu ka kaa ki kee matra"), ("❓", "ఏది కి?", "/telugu/guninthalu/game/", "gun", 50, "telugu guninthalu game matra which"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
         ("lotus", "పద్యాలు", "", "", 0, "telugu padyalu slokalu"), ("lamp", "పండుగలు", "", "", 0, "telugu festivals sankranti ugadi diwali")]),
+    ("हिंदी", "#E0457B", "#A82858", [
+        ("अ", "अ आ इ", "/hindi/tracing/swar/", "swar", 13, "hindi letters swar vowels tracing akshar"), ("क", "क ख ग", "/hindi/tracing/vyanjan/", "vyanjan", 36, "hindi letters vyanjan consonants tracing"),
+        ("🔠", "अ grid", "/play/letter-grid/#hi", "", 0, "hindi letter grid find")]),
 ]
 
 
@@ -189,13 +193,16 @@ def hello():
              '<g transform="rotate(-14 84 90)"><rect x="72" y="87" width="22" height="6.500" rx="3" fill="#C9C2B2"/><rect x="72" y="85.500" width="22" height="6.500" rx="3" fill="#FFFDF6"/></g></svg>') % (beads, g)
     slate = re.sub(r"(\.\d)00\b", r"\1", slate)
     return ('<div class="hi"><a class="hs" href="%s" aria-label="Play">%s</a><p class="ht">Learn with <span class="word"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span> and Sravani!</p>'
-            '<div class="hp"><p>Write ABC, అ ఆ ఇ and numbers, count, learn first words and colours, paint and solve puzzles.</p><p><b>Ages 2–6</b><b>Free forever</b><b>No sign-ups</b></p></div></div>'
+            '<div class="hp"><p>Write ABC, అ ఆ ఇ and numbers, count, learn first words and colours, paint and solve puzzles.</p><p><b>Ages 2–6</b><b>Free forever</b><b>No ads</b><b>No sign-ups</b></p></div></div>'
             '<div class="crayon" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % (sc[0][1], slate)
 
 
 def home():
     b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
-        '<section style="--k:%s;--kd:%s"><h2>%s<button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for (t, c, d, its), f in zip(SECTIONS, ("sun", "fish", "balloon", "kite"))) + "</div>"
+        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, CATS[n][0], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, ((t, c, d, its), f) in enumerate(zip(SECTIONS, ("sun", "fish", "balloon", "kite", "balloon")))) + "</div>"
+    b += '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": "HERO Palaka", "url": BASE + "/", "inLanguage": ["en", "te", "hi"]},
+        {"@type": "Organization", "name": "HERO Palaka", "url": BASE + "/", "logo": BASE + "/apple-touch-icon.png", "sameAs": [LINKS["channel"]]}]}, ensure_ascii=False)
     return page("/", "kids", "HERO Palaka – free Telugu, ABC and number games for kids",
                 "పిల్లలకు తెలుగు అక్షరాలు (అ ఆ ఇ, క ఖ గ), ABC, 123: trace letters with a finger, count, colour and solve puzzles. Ages 2–6. Free, no sign-ups.", b)
 
@@ -329,6 +336,8 @@ NUMBER_PAGES = [("digits", "Numbers 0–9", "Numbers 0–9", "Trace 0 to 9. Star
 # ───────── తెలుగు (owner, 17 Dec 2026): అ … అః on the same road; the letters are drawn in telugu.py ─────────
 GROWN["achulu"] = ("Telugu letters are round, so most are written in one go, without lifting the finger. Curves and circles first make them easier. "
                    "Say the letter and its word together: అ – అమ్మ, ఆ – ఆవు. People write a few letters in slightly different ways; if your family or school does it another way, follow that.")
+GROWN["swar"] = GROWN["vyanjan"] = ("Hindi letters hang from a head line (शिरोरेखा). As at school, the child writes the body of the letter first, then the standing line (खड़ी पाई), "
+                                     "and the head line last, left to right. Say the letter and its word as they write.")
 GROWN["hallulu"] = ("First the round body of the letter, then the tick on top (తలకట్టు), then any small mark below. Many letters share one body: ద ధ థ, ప ఫ, న స – teach those together. "
                     "ఙ, ఞ and ఱ are rarely used today; leave them for later.")
 TELUGU_PAGES = [("achulu", "అ ఆ ఇ", "అ ఆ ఇ – Telugu Vowels", "Trace the 16 Telugu vowels, అ to అః. Start where Hero sits, follow the arrows.", telugu.ACHULU, []),
@@ -336,11 +345,15 @@ TELUGU_PAGES = [("achulu", "అ ఆ ఇ", "అ ఆ ఇ – Telugu Vowels", "Trac
 
 
 # ───────── the game pages: the slate fills the screen, two rows at the foot ─────────
-SETS = [(x, "/english/tracing/") for x in TRACE_PAGES] + [(x, "/numbers/tracing/") for x in NUMBER_PAGES] + [(x, "/telugu/tracing/") for x in TELUGU_PAGES]      # in the order children meet them
-SETIC = {"lines": "lines", "curves": "curves", "capital": "A", "small": "a", "pairs": "Aa", "digits": "1", "achulu": "అ", "hallulu": "క"}
-AFTER = {"digits": "/numbers/count/", "hallulu": "/play/colouring/"}      # where the trophy leads, when it is not the next set
+HINDI_PAGES = [("swar", "अ आ इ", "अ आ इ – Hindi Vowels (स्वर)", "Trace the 13 Hindi vowels, अ to अः. Body first, then the standing line, the head line last.", hindi.SWAR, []),
+               ("vyanjan", "क ख ग", "क ख ग – Hindi Consonants (व्यंजन)", "Trace the Hindi consonants, क to ज्ञ. Body first, then the standing line, the head line last.", hindi.VYANJAN, [])]
+SETS = [(x, "/english/tracing/") for x in TRACE_PAGES] + [(x, "/numbers/tracing/") for x in NUMBER_PAGES] + [(x, "/telugu/tracing/") for x in TELUGU_PAGES] + [(x, "/hindi/tracing/") for x in HINDI_PAGES]      # in the order children meet them
+SETIC = {"lines": "lines", "curves": "curves", "capital": "A", "small": "a", "pairs": "Aa", "digits": "1", "achulu": "అ", "hallulu": "క", "swar": "अ", "vyanjan": "क"}
+AFTER = {"digits": "/numbers/count/", "vyanjan": "/play/colouring/"}      # where the trophy leads, when it is not the next set
 
 SEO = {  # what parents type into a search → title, description
+    "swar": ("हिंदी स्वर अ आ इ ई – Hindi vowels tracing game for kids", "अ से अः तक 13 स्वर उंगली से लिखें: पहले अक्षर, फिर खड़ी पाई, आख़िर में शिरोरेखा। Free online Hindi letters game, with printable worksheets."),
+    "vyanjan": ("हिंदी व्यंजन क ख ग घ – Hindi consonants tracing game", "क से ज्ञ तक व्यंजन उंगली से लिखें। Free online Hindi letters game for kids, with printable worksheets."),
     "lines": ("Line tracing for kids – standing, sleeping, slanting lines", "Pre-writing practice: trace standing, sleeping and slanting lines with a finger. A free online game for ages 2–4, with printable worksheets."),
     "curves": ("Curves and pattern tracing for kids", "Trace curves, circles, zigzags and waves with a finger before learning letters. A free online game for ages 2–5, with printable worksheets."),
     "capital": ("ABC tracing game – capital letters A to Z", "Trace capital letters A to Z with a finger: arrows show where to start and which way to go. A free online ABC game, with printable worksheets."),
@@ -382,6 +395,8 @@ def trace_page(slug):
     data = {"key": sl, "title": title, "items": [{a: v for a, v in it.items() if a in ("n", "s", "c", "svg", "say", "lines", "w")} for it in items], "lines": [list(x) for x in lines]}
     if sl in ("achulu", "hallulu"):
         data["lang"] = "te"
+    if sl in ("swar", "vyanjan"):
+        data["lang"] = "hi"
     b = """<h1 class="sr">{title}</h1><section class="play">
 <div class="stage"><canvas id="slate" aria-label="Trace with your finger"></canvas><div id="burst" aria-hidden="true"></div><button type="button" class="bignext" id="next2" aria-label="Next" hidden>{i_next}</button>
 <div class="sh" id="pick" hidden><div class="tabs">{tabs}</div><div class="tabs looks">{looks}</div><div class="ltr"></div></div><div class="sh" id="inks" hidden><div class="crayons"></div></div></div>
@@ -438,9 +453,9 @@ def bank_sets():
 
 def find_page():
     modes = [("mix", "🎲"), ("flowers", "🌸"), ("animals", "🐘"), ("birds", "🦜"), ("sea", "🐳"), ("bugs", "🐞"), ("fruits", "🍎"), ("veg", "🥕"), ("space", "🪐"), ("travel", "🚌"),
-             ("toys", "🧸"), ("shapes", "🔺"), ("num", "123"), ("cap", "ABC"), ("small", "abc"), ("te", "అ"), ("col", "🎨")]
+             ("toys", "🧸"), ("shapes", "🔺"), ("num", "123"), ("cap", "ABC"), ("small", "abc"), ("te", "అ"), ("hi", "अ"), ("col", "🎨")]
     te = [x["n"] for x in telugu.ACHULU + telugu.HALLULU if len(x["n"]) == 1]
-    data = {"key": "find", "groups": bank_sets(), "te": te, "modes": modes, "cols": {k: c for k, (_n, c, _t) in zip("rbgyopunkw", COLOURS)}}
+    data = {"key": "find", "groups": bank_sets(), "te": te, "hi": [x["n"] for x in hindi.SWAR + hindi.VYANJAN if len(x["n"]) == 1], "modes": modes, "cols": {k: c for k, (_n, c, _t) in zip("rbgyopunkw", COLOURS)}}
     sh = ('<div class="sh" id="pick" hidden><div class="tabs big wrap">%s</div><div class="tabs lvls">%s</div></div>' % (
         "".join('<button type="button" class="ico" data-m="%s" aria-label="%s"><b class="n%d">%s</b></button>' % (k, k, len(i), i) for k, i in modes),
         "".join('<button type="button" class="ico" data-l="%d" aria-label="Level %d"><b>%s</b></button>' % (l, l, "⭐" * n) for n, l in ((1, 1), (2, 3), (3, 6)))))
@@ -448,6 +463,203 @@ def find_page():
     bar = CUR % IC["up"] + '<span class="lv" aria-label="Level">⭐<b id="lv">1</b></span>' + ICB % ("again", "New", IC["again"])
     return game("/play/find/", "Find it", "Find it – a seek and find game for kids: pictures, numbers, letters", "Find every flower, animal, planet, number or letter hidden on the screen. "
                 "New every time, slowly harder. ABC, 123 and Telugu letters too. Free, no login.", stage, bar, data, "find", "/english/words/", sh)
+
+
+GUN = telugu.guninthalu()
+GUN_SLUG = ["ka", "ga", "gha", "cha", "chha", "jha", "tta", "dda", "ddha", "ta", "tha", "da", "dha", "na", "pa", "pha", "bha", "ma", "ya", "ra", "va", "sha", "ssa", "sa", "ha", "lla"]
+
+
+def gun_page(i):
+    """గుణింతాలు of one letter: క కా కి కీ … కః (the tracing slate), and a row of the other letters to go to"""
+    c, forms = GUN[i]
+    h = trace_page("achulu")
+    data = {"key": "gun-" + GUN_SLUG[i], "title": c + " గుణింతాలు", "items": forms, "lines": [], "lang": "te"}
+    h = re.sub(r"<script>window\.TRACE=.*?;</script>", lambda m: "<script>window.TRACE=%s;</script>" % json.dumps(data, ensure_ascii=False, separators=(",", ":")), h, flags=re.S)
+    path = "/telugu/guninthalu/%s/" % GUN_SLUG[i]
+    h = h.replace("/telugu/tracing/achulu/", path)
+    h = re.sub(r"<title>.*?</title>", "<title>%s గుణింతాలు – %s – Telugu guninthalu tracing – HERO Palaka</title>" % (c, " ".join(f["n"] for f in forms[:5])), h)
+    h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + "%s గుణింతాలు వేలితో రాయండి: %s. Free Telugu guninthalu game for kids." % (c, " ".join(f["n"] for f in forms)), h)
+    row = '<div class="gl">%s</div>' % "".join('<a href="/telugu/guninthalu/%s/"%s>%s</a>' % (GUN_SLUG[j], ' aria-current="page"' if j == i else "", GUN[j][0]) for j in range(len(GUN)))
+    h = re.sub(r'<div class="tabs">.*?</div>', lambda m: m.group(0).replace(' aria-current="page"', "") + row, h, count=1, flags=re.S)
+    return h
+
+
+
+# ───────── one page for every letter (Dec 2026, for search): the letter, its word, how it is written, a button to trace it ─────────
+TE_SLUG = ("a aa i ii u uu ru ruu e ee ai o oo au am aha ka kha ga gha nga cha chha ja jha nya tta ttha dda ddha nna ta tha da dha na pa pha ba bha ma ya ra la va sha ssa sa ha lla ksha rra").split()
+HI_SLUG = ("a aa i ii u uu ri e ai o au am ah ka kha ga gha nga cha chha ja jha nya tta ttha dda ddha nna ta tha da dha na pa pha ba bha ma ya ra la va sha ssa sa ha ksha tra gya").split()
+EMOJI = {n.lower(): e for _g, _i, _k, its in bank.GROUPS for n, e, _c in its if e}
+
+
+def order_svg(strokes, lines=()):
+    """the letter as drawn by us, every stroke in its own colour with its number at the start"""
+    cols = ["#E8445A", "#2C8CEB", "#2FB463", "#8E44D9", "#F08C1A", "#13A39A"]
+    out = "".join('<path d="M2 %g H98" stroke="%s" stroke-width=".5"%s/>' % (y, "#E7B9C0" if d else "#B9D4E8", ' stroke-dasharray="1.5 1.5"' if d else "") for y, d in lines)
+    for k, d in enumerate(strokes):
+        m = re.match(r"M([\d.]+)[ ,]([\d.]+)", d)
+        out += '<path class="s" pathLength="1" style="--d:%.1fs" d="%s" fill="none" stroke="%s" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' % (.3 + k * 1.0, d, cols[k % 6])
+        if m:
+            x, y = float(m.group(1)), float(m.group(2))
+            out += '<g class="n" style="--d:%.1fs"><circle cx="%g" cy="%g" r="4.2" fill="#fff" stroke="%s" stroke-width="1.4"/><text x="%g" y="%g" font-size="5.5" font-weight="800" text-anchor="middle" fill="%s">%d</text></g>' % (.3 + k * 1.0, x, y, cols[k % 6], x, y + 2, cols[k % 6], k + 1)
+    return '<svg viewBox="-6 -6 112 112" class="ord" role="img" aria-label="writing order">%s</svg>' % out
+
+
+LETTER_SETS = [  # set, url base, tracing page, language words, slugs
+    ("capital", "/english/letters/", "/english/tracing/capital/", "en", [L.lower() for L in CAPS]),
+    ("achulu", "/telugu/letters/", "/telugu/tracing/achulu/", "te", TE_SLUG[:16]),
+    ("hallulu", "/telugu/letters/", "/telugu/tracing/hallulu/", "te", TE_SLUG[16:]),
+    ("swar", "/hindi/letters/", "/hindi/tracing/swar/", "hi", HI_SLUG[:13]),
+    ("vyanjan", "/hindi/letters/", "/hindi/tracing/vyanjan/", "hi", HI_SLUG[13:]),
+]
+
+
+def letter_pages():
+    sets = {x[0]: x for x, _b in SETS}
+    out, hubs = {}, {}
+    for key, base, trace, lang, slugs in LETTER_SETS:
+        items, lines = sets[key][4], sets[key][5]
+        allk = [y for y in LETTER_SETS if y[1] == base]
+        seq = [(sets[y[0]][4][i], y, i) for y in allk for i in range(len(y[4]))]
+        for i, it in enumerate(items):
+            slug = slugs[i]
+            pos = next(j for j, (a, y, k) in enumerate(seq) if y[0] == key and k == i)
+            prev, nxt = seq[pos - 1] if pos else None, seq[pos + 1] if pos + 1 < len(seq) else None
+            c = it["n"]
+            word = it.get("say", "").split(". ", 1)[1] if ". " in it.get("say", "") else ""
+            if lang == "en":
+                word = WORDS[c.lower()]
+                emo = EMOJI.get(word, "")
+                h1, title = "%s %s – %s for %s" % (c, c.lower(), c, word.title()), "Letter %s for kids – how to write %s and %s, %s for %s" % (c, c, c.lower(), c, word.title())
+                desc = "How to write the letter %s: %d stroke%s, where to start and which way to go. Trace %s with your finger, learn %s for %s, print a worksheet. Free." % (c, len(it["s"]), "s" if len(it["s"]) > 1 else "", c, c, word)
+                body = ("<p>%s is letter %d of the English alphabet. Its small letter is <b>%s</b>. <b>%s for %s</b>%s.</p><p>Capital %s is written in %d stroke%s. Start at the number 1 and follow the colours in order: 1, 2, 3. "
+                        "Say the sound while your child writes, and let them trace it with a finger before using a pencil.</p>") % (c, i + 1, c.lower(), c, word.title(), " " + emo if emo else "", c, len(it["s"]), "s" if len(it["s"]) > 1 else "")
+            elif lang == "te":
+                h1 = "%s – %s" % (c, word) if word else c
+                title = "%s అక్షరం ఎలా రాయాలి – Telugu letter %s – %s" % (c, c, ("%s అంటే %s" % (c, word)) if word else "pillala kosam")
+                desc = "%s అక్షరం రాసే క్రమం: %d గీతలు, ఎక్కడ మొదలుపెట్టాలి. వేలితో రాయండి%s. Free Telugu letters for kids." % (c, len(it["s"]), (", %s – %s" % (c, word)) if word else "")
+                body = ("<p><b>%s</b> తెలుగులో %s. %s</p><p>ఈ అక్షరాన్ని %d గీతల్లో రాస్తాం. 1 దగ్గర మొదలుపెట్టి, రంగుల వరుసలో రాయండి. ముందు వేలితో, తర్వాత పెన్సిల్‌తో.</p>"
+                        "<p>%s is a Telugu %s. It is written in %d stroke%s: start at 1 and follow the colours.</p>") % (
+                    c, "అచ్చు" if key == "achulu" else "హల్లు", ("%s అంటే <b>%s</b>." % (c, word)) if word else "", len(it["s"]), c, "vowel (అచ్చు)" if key == "achulu" else "consonant (హల్లు)", len(it["s"]), "s" if len(it["s"]) > 1 else "")
+            else:
+                h1 = "%s – %s" % (c, word) if word else c
+                title = "%s अक्षर कैसे लिखें – Hindi letter %s%s" % (c, c, (" – %s से %s" % (c, word)) if word else "")
+                desc = "%s लिखने का क्रम: %d रेखाएँ – पहले अक्षर, फिर खड़ी पाई, आख़िर में शिरोरेखा। उंगली से लिखें%s. Free Hindi letters for kids." % (c, len(it["s"]), (", %s से %s" % (c, word)) if word else "")
+                body = ("<p><b>%s</b> हिंदी का %s है। %s</p><p>इसे %d रेखाओं में लिखते हैं: 1 से शुरू करें और रंगों के क्रम में लिखें। शिरोरेखा सबसे आख़िर में।</p>"
+                        "<p>%s is a Hindi %s, written in %d strokes: body first, then the standing line, the head line last.</p>") % (
+                    c, "स्वर" if key == "swar" else "व्यंजन", ("%s से <b>%s</b>।" % (c, word)) if word else "", len(it["s"]), c, "vowel (स्वर)" if key == "swar" else "consonant (व्यंजन)", len(it["s"]))
+            path = base + slug + "/"
+            ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": title, "description": desc, "inLanguage": {"en": "en", "te": "te", "hi": "hi"}[lang],
+                  "educationalLevel": "Preschool", "learningResourceType": "Activity", "isAccessibleForFree": True, "url": BASE + path, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}}
+            pv = '<a class="ar" href="%s%s/" aria-label="%s">‹</a>' % (prev[1][1], prev[1][4][prev[2]], prev[0]["n"]) if prev else '<span class="ar"></span>'
+            nx = '<a class="ar" href="%s%s/" aria-label="%s">›</a>' % (nxt[1][1], nxt[1][4][nxt[2]], nxt[0]["n"]) if nxt else '<span class="ar"></span>'
+            emo = EMOJI.get(word, "") if lang == "en" else ""
+            chip = '<button type="button" class="wd" data-say="%s">%s<b>%s</b></button>' % (html.escape(it.get("say", c)), ("<span>%s</span>" % emo) if emo else "", html.escape(word.title() if lang == "en" else word)) if word else ""
+            b = ('<div class="in lt"><h1 class="sr">%s</h1><div class="lstage">%s<button type="button" class="draw %s" aria-label="%s">%s</button>%s</div>%s'
+                 '<a class="go" href="%s#%d" aria-label="Write %s"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 31l2-7 15-15 5 5-15 15z" fill="#fff"/></svg></a>'
+                 '<details class="pn"><summary>For parents</summary>%s<p><a href="%s">All letters</a> · <a href="/parents/">Worksheets to print</a></p></details></div>'
+                 '<script type="application/ld+json">%s</script><script>document.querySelectorAll(".draw").forEach(function(b){b.onclick=function(){var s=b.querySelector("svg");s.classList.remove("on");void s.offsetWidth;s.classList.add("on")}});'
+                 'document.querySelectorAll(".wd").forEach(function(b){b.onclick=function(){window.HPSAY&&window.HPSAY(b.dataset.say)}});document.querySelector(".draw svg").classList.add("on")</script>') % (
+                html.escape(title), pv, lang, c, order_svg(it["s"], lines if lang == "en" else ()), nx, chip, trace, i, c, body, base, json.dumps(ld, ensure_ascii=False))
+            out[path] = page(path, "kids", title + " – HERO Palaka", desc, b, lang={"en": "en", "te": "te", "hi": "hi"}[lang], pic={"te": "telugu"}.get(lang, "home"))
+            hubs.setdefault(base, []).append((path, c, word))
+    names = {"/english/letters/": ("ABC – every letter, how to write it", "A to Z: how to write every capital letter, with its word. Tap a letter."),
+             "/telugu/letters/": ("తెలుగు అక్షరాలు – అ నుండి ఱ వరకు, ఎలా రాయాలి", "All 52 Telugu letters: how to write each one, stroke by stroke, with a word. అచ్చులు, హల్లులు."),
+             "/hindi/letters/": ("हिंदी वर्णमाला – अ से ज्ञ तक, कैसे लिखें", "All 49 Hindi letters: how to write each one, stroke by stroke, with a word. स्वर, व्यंजन.")}
+    for base, its in hubs.items():
+        t, d = names[base]
+        b = '<div class="in txt lt"><h1>%s</h1><p>%s</p><div class="lgrid">%s</div></div>' % (t, d, "".join('<a href="%s"><b>%s</b><small>%s</small></a>' % (p, c, html.escape(w)) for p, c, w in its))
+        out[base] = page(base, "kids", t + " – HERO Palaka", d, b)
+    return out
+
+
+
+GUIDES = [  # path, language, title, description, sections [(heading, paragraphs)], links
+    ("/parents/teach-abc/", "en", "How to teach your child to write ABC at home (ages 3 to 6)",
+     "A simple, calm way to teach writing at home: lines and curves first, then capital letters, then small letters. Ten minutes a day, with free tracing games and worksheets.",
+     [("Start before letters", ["Every letter is made of a few simple moves: a standing line, a sleeping line, a slant, a curve and a circle. "
+                                "A child who can draw these moves well finds letters easy. Spend the first week on lines and curves only."]),
+      ("Then capital letters", ["Capital letters are made of straight lines and big curves, so they come before small letters. "
+                                "Start with the easy ones: L, T, I, H, E, F. Then A, V, W, X, M, N. Curved letters like C, O, S, G come last."]),
+       ("Finger first, pencil later", ["Let your child trace the letter with a finger on the screen or in a plate of rice or sand. The finger learns the path. "
+                                       "Only then give a thick pencil or crayon and a printed worksheet."]),
+       ("Always from the top", ["Most letters start at the top. Say the move out loud while your child writes: “down, down, across”. "
+                                "This habit makes later handwriting quick and neat."]),
+       ("Short and happy", ["Ten minutes a day is plenty for a three or four year old. Stop while it is still fun. "
+                            "Praise the effort, not only a perfect letter."])],
+     [("/english/tracing/lines/", "Lines"), ("/english/tracing/curves/", "Curves"), ("/english/tracing/capital/", "ABC tracing"), ("/english/letters/", "Every letter, how to write it"), ("/parents/", "Worksheets")]),
+    ("/parents/telugu-letters/", "te", "పిల్లలకు తెలుగు అక్షరాలు ఎలా నేర్పించాలి – How to teach Telugu letters",
+     "ఇంట్లో రోజుకు పది నిమిషాలు: అచ్చులు, హల్లులు, గుణింతాలు – ఏ క్రమంలో, ఎలా. Free Telugu tracing games and worksheets for kids.",
+     [("ముందు గుండ్రటి గీతలు", ["తెలుగు అక్షరాలు చాలావరకు గుండ్రంగా ఉంటాయి. అందుకే ముందు సున్నాలు, వంపులు, అలలు వేయించండి. "
+                               "Telugu letters are round, so circles and curves come first."]),
+      ("అచ్చులు, తర్వాత హల్లులు", ["అ ఆ ఇ ఈ తో మొదలుపెట్టండి. ప్రతి అక్షరంతో ఒక పదం చెప్పండి: అ – అమ్మ, ఆ – ఆవు. "
+                                  "హల్లుల్లో ఒకే ఆకారం ఉన్నవి కలిపి నేర్పించండి: ద ధ, ప ఫ వ, బ భ."]),
+      ("తలకట్టు చివర", ["హల్లు రాసేటప్పుడు ముందు అక్షరం శరీరం, తర్వాత తలకట్టు. ఈ అలవాటు గుణింతాలకు సహాయపడుతుంది. "
+                         "Write the body of the letter first and the tick (తలకట్టు) last."]),
+      ("గుణింతాలు", ["హల్లులు బాగా వచ్చాక గుణింతాలు: క కా కి కీ. ఒక్కో గుర్తు ఒక్కో రోజు చాలు. "
+                     "“ఏది కి?” లాంటి ఆటలు గుర్తులను గుర్తుపట్టడానికి బాగా పనిచేస్తాయి."]),
+      ("చిన్నగా, సంతోషంగా", ["రోజుకు పది నిమిషాలు చాలు. బాగా రాసినప్పుడు మెచ్చుకోండి. తప్పు రాస్తే మళ్ళీ చేసి చూపించండి – తిట్టకండి."])],
+     [("/telugu/tracing/achulu/", "అ ఆ ఇ"), ("/telugu/tracing/hallulu/", "క ఖ గ"), ("/telugu/guninthalu/ka/", "గుణింతాలు"), ("/telugu/letters/", "ప్రతి అక్షరం ఎలా రాయాలి"), ("/telugu/worksheets/", "Worksheets – 52 letters")]),
+    ("/parents/hindi-letters/", "hi", "बच्चों को हिंदी वर्णमाला कैसे सिखाएँ – How to teach Hindi letters",
+     "घर पर रोज़ दस मिनट: स्वर, व्यंजन, शिरोरेखा – किस क्रम में और कैसे। Free Hindi tracing games for kids.",
+     [("शिरोरेखा सबसे आख़िर में", ["स्कूल में बच्चों को पहले अक्षर का आकार, फिर खड़ी पाई और सबसे आख़िर में ऊपर की रेखा (शिरोरेखा) लिखना सिखाया जाता है। "
+                                   "Body first, then the standing line, the head line last."]),
+      ("पहले स्वर", ["अ आ इ ई से शुरू करें, हर अक्षर के साथ एक शब्द बोलें: अ – अनार, आ – आम।"]),
+      ("एक जैसे व्यंजन साथ में", ["जिन व्यंजनों का आकार मिलता है, उन्हें साथ सिखाएँ: ब व, घ ध, प ष, म भ। इससे फ़र्क़ जल्दी समझ आता है।"]),
+      ("थोड़ा और खुशी से", ["रोज़ दस मिनट काफ़ी हैं। पहले उंगली से, फिर पेंसिल से। अच्छा लिखने पर तारीफ़ करें।"])],
+     [("/hindi/tracing/swar/", "स्वर अ आ इ"), ("/hindi/tracing/vyanjan/", "व्यंजन क ख ग"), ("/hindi/letters/", "हर अक्षर कैसे लिखें"), ("/play/letter-grid/#hi", "अक्षर खोजें")]),
+    ("/parents/screen-time/", "en", "Learning games and screen time for small children",
+     "How we keep HERO Palaka gentle for small children – short sessions, no timers, no ads – and simple ways to make screen time count.",
+     [("Short and together", ["For children under five, a few short sessions with a grown-up nearby work best. Sit with them, name the pictures, count together."]),
+      ("Then off the screen", ["After a tracing game, write the same letter on paper, in sand or with chalk. After a colouring page, colour a printed one. "
+                              "The screen shows the way; the hands learn it."]),
+      ("How we keep it calm", ["There are no timers, no wrong-answer buzzers and no ads. Nothing to buy, nothing to sign up for. "
+                               "Stars are kept on your own device only."])],
+     [("/parents/", "Worksheets to print"), ("/privacy/", "Privacy"), ("/", "All games")]),
+]
+
+
+def guide_pages():
+    out = {}
+    for path, lang, title, desc, secs, links in GUIDES:
+        b = '<div class="in txt"><h1>%s</h1>%s<section class="card"><h2>%s</h2><ul>%s</ul></section></div>' % (
+            html.escape(title), "".join('<section class="card"><h2>%s</h2>%s</section>' % (html.escape(h), "".join("<p>%s</p>" % html.escape(p) for p in ps)) for h, ps in secs),
+            {"en": "Try it", "te": "ఆడండి", "hi": "खेलें"}[lang], "".join('<li><a href="%s">%s</a></li>' % (u, html.escape(t)) for u, t in links))
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "inLanguage": lang, "author": {"@type": "Organization", "name": "HERO Palaka"}, "url": BASE + path}
+        out[path] = page(path, "parents", title + " – HERO Palaka", desc, b + '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False), lang=lang)
+    return out
+
+
+
+CATS = [  # path, section index, page title, description, heading for parents, paragraphs, links
+    ("/english/", 0, "English for kids – ABC tracing, first words, colours", "Free English learning games for kids aged 2 to 6: trace ABC and abc with a finger, 500 first words with pictures, colours, word search, letter grid and writing your own name.",
+     "English games for young children", ["Children start with lines and curves, then trace capital letters A to Z and small letters a to z with a finger. Each letter shows where to start and which way to go.",
+     "Words has more than 500 pictures in 30 groups – animals, birds, fruits, vegetables, flowers, planets, vehicles, clothes, feelings – with a new mix every time. Colours, Word search and Letter grid make the same words into games.",
+     "Everything is free, with no ads and no sign-up."], [("/english/letters/", "Every letter A–Z, how to write it"), ("/parents/teach-abc/", "How to teach ABC at home")]),
+    ("/numbers/", 1, "Numbers for kids – 123 tracing, counting, shapes", "Free number games for kids: trace 0 to 9, count things up to 20, learn shapes and match shadows. No ads, no sign-up.",
+     "Number games for young children", ["Trace numbers 0 to 9 with a finger, then count real things: touch each one once and pick how many. Shapes and Shadows train the eyes for maths.",
+     "No timers and no wrong-answer buzzers – a wrong pick only says “let's count again”."], [("/numbers/tracing/digits/", "Trace 0–9"), ("/numbers/count/", "Count 1–20")]),
+    ("/play/", 2, "Learning games for kids – colouring, puzzles, memory, maze, muggu", "Free learning games for children aged 2 to 6: colouring pages that come alive, jigsaw puzzles, memory, odd one out, patterns, spot the difference, mazes, dot to dot and muggu.",
+     "Play and learn", ["Forty colouring pages drawn by us – animals, flowers, festivals, birds and vehicles – and each one comes alive when it is finished. The same pictures become jigsaw puzzles of 4, 6 or 9 pieces.",
+     "Find it, Memory, Odd one out, What comes next, Spot it, Maze, Dots and Muggu take from a bank of 500 pictures, so nearly every round is new, and each slowly gets harder."], [("/play/find/", "Find it"), ("/play/muggu/", "Muggu")]),
+    ("/telugu/", 3, "తెలుగు అక్షరాలు – Telugu letters for kids: అ ఆ ఇ, క ఖ గ, గుణింతాలు", "పిల్లల కోసం తెలుగు: అచ్చులు, హల్లులు వేలితో రాయడం, గుణింతాలు, ఆటలు. Free Telugu learning games and worksheets – no ads, no sign-up.",
+     "తెలుగు నేర్చుకుందాం", ["అ నుండి అః వరకు 16 అచ్చులు, క నుండి ఱ వరకు 36 హల్లులు – ప్రతి అక్షరం ఎక్కడ మొదలుపెట్టాలో, ఏ వైపు రాయాలో చూపిస్తుంది. తర్వాత 26 అక్షరాలకు గుణింతాలు: క కా కి కీ … కః.",
+     "Trace all 52 Telugu letters and the guninthalu with a finger, play “ఏది కి?”, and print worksheets of every letter."], [("/telugu/letters/", "ప్రతి అక్షరం ఎలా రాయాలి"), ("/parents/telugu-letters/", "తెలుగు ఎలా నేర్పించాలి"), ("/telugu/worksheets/", "Worksheets – 52 letters")]),
+    ("/hindi/", 4, "हिंदी वर्णमाला – Hindi letters for kids: अ आ इ, क ख ग", "बच्चों के लिए हिंदी: स्वर और व्यंजन उंगली से लिखें, अक्षर खोजें। Free Hindi learning games – no ads, no sign-up.",
+     "हिंदी सीखें", ["अ से अः तक 13 स्वर और क से ज्ञ तक 36 व्यंजन – पहले अक्षर, फिर खड़ी पाई, आख़िर में शिरोरेखा, जैसे स्कूल में सिखाते हैं।",
+     "Trace the Hindi letters with a finger, find them in the letter grid and in Find it."], [("/hindi/letters/", "हर अक्षर कैसे लिखें"), ("/parents/hindi-letters/", "हिंदी कैसे सिखाएँ")]),
+]
+
+
+def cat_pages():
+    out = {}
+    lang = {"/telugu/": "te", "/hindi/": "hi"}
+    for path, k, title, desc, h, ps, links in CATS:
+        t, c, d, its = SECTIONS[k]
+        b = ('<div class="in"><h1 class="cat" style="--k:%s">%s</h1><section style="--k:%s;--kd:%s"><div class="g">%s</div></section>'
+             '<section class="card about"><h2>%s</h2>%s<ul>%s</ul></section></div>') % (
+            c, t, c, d, "".join(circle(x) for x in its), html.escape(h), "".join("<p>%s</p>" % html.escape(p) for p in ps), "".join('<li><a href="%s">%s</a></li>' % (u, html.escape(x)) for u, x in links))
+        out[path] = page(path, "kids", title + " – HERO Palaka", desc, b, lang=lang.get(path, "en"), pic="telugu" if path == "/telugu/" else "home")
+    return out
 
 
 def name_page():
@@ -467,6 +679,9 @@ def name_page():
     return h.replace('<script src="/assets/trace.js', pre + '<script src="/assets/trace.js', 1)
 
 
+DOTS = [{'n': 'Star', 'e': '⭐', 'c': '#FFD23D', 'p': [[50.0, 10.0], [60.6, 39.4], [91.8, 40.4], [67.1, 59.6], [75.9, 89.6], [50.0, 72.0], [24.1, 89.6], [32.9, 59.6], [8.2, 40.4], [39.4, 39.4]]}, {'n': 'Heart', 'e': '❤️', 'c': '#E8445A', 'p': [[50, 90], [18, 60], [10, 38], [18, 20], [34, 14], [50, 26], [66, 14], [82, 20], [90, 38], [82, 60]]}, {'n': 'House', 'e': '🏠', 'c': '#F79A1E', 'p': [[20, 90], [20, 48], [50, 18], [80, 48], [80, 90]]}, {'n': 'Fish', 'e': '🐟', 'c': '#2C8CEB', 'p': [[8, 50], [28, 30], [58, 28], [76, 42], [94, 26], [94, 74], [76, 58], [58, 72], [28, 70]]}, {'n': 'Kite', 'e': '🪁', 'c': '#8E44D9', 'p': [[50, 6], [82, 44], [50, 94], [18, 44]]}, {'n': 'Sailboat', 'e': '⛵', 'c': '#30C2C8', 'p': [[50, 8], [80, 58], [94, 60], [78, 86], [22, 86], [6, 60], [48, 60]]}, {'n': 'Tree', 'e': '🌲', 'c': '#2FB463', 'p': [[50, 6], [76, 40], [62, 40], [86, 70], [56, 70], [56, 94], [44, 94], [44, 70], [14, 70], [38, 40], [24, 40]]}, {'n': 'Rocket', 'e': '🚀', 'c': '#E8445A', 'p': [[50, 4], [64, 24], [64, 68], [80, 88], [60, 80], [40, 80], [20, 88], [36, 68], [36, 24]]}, {'n': 'Moon', 'e': '🌙', 'c': '#FFD23D', 'p': [[63.7, 12.4], [84.6, 30.0], [89.4, 56.9], [75.7, 80.6], [50.0, 90.0], [24.3, 80.6], [10.6, 56.9], [15.4, 30.0], [36.3, 12.4], [37.8, 35.0], [37.8, 65.0], [62.0, 80.0], [86.2, 65.0], [86.2, 35.0]]}, {'n': 'Ball', 'e': '⚽', 'c': '#2C8CEB', 'p': [[50.0, 8.0], [71.0, 13.6], [86.4, 29.0], [92.0, 50.0], [86.4, 71.0], [71.0, 86.4], [50.0, 92.0], [29.0, 86.4], [13.6, 71.0], [8.0, 50.0], [13.6, 29.0], [29.0, 13.6]]}, {'n': 'Cat', 'e': '🐱', 'c': '#F79A1E', 'p': [[18, 92], [18, 28], [36, 44], [64, 44], [82, 28], [82, 92]]}, {'n': 'Cup', 'e': '☕', 'c': '#8A5733', 'p': [[22, 22], [78, 22], [72, 88], [28, 88]]}, {'n': 'Butterfly', 'e': '🦋', 'c': '#FF6FA5', 'p': [[50, 30], [70, 10], [92, 24], [80, 50], [92, 76], [70, 92], [50, 70], [30, 92], [8, 76], [20, 50], [8, 24], [30, 10]]}, {'n': 'Triangle', 'e': '🔺', 'c': '#2FB463', 'p': [[50, 10], [92, 86], [8, 86]]}, {'n': 'Square', 'e': '🟦', 'c': '#2C8CEB', 'p': [[14, 14], [86, 14], [86, 86], [14, 86]]}, {'n': 'Hexagon', 'e': '⬢', 'c': '#7BAE3F', 'p': [[50.0, 6.0], [88.1, 28.0], [88.1, 72.0], [50.0, 94.0], [11.9, 72.0], [11.9, 28.0]]}, {'n': 'Diamond', 'e': '💎', 'c': '#30C2C8', 'p': [[30, 16], [70, 16], [90, 38], [50, 92], [10, 38]]}, {'n': 'Umbrella', 'e': '☂️', 'c': '#8E44D9', 'p': [[8, 52], [20, 26], [50, 10], [80, 26], [92, 52], [54, 52], [54, 84], [44, 92], [38, 86], [48, 84], [48, 52]]}, {'n': 'Arrow', 'e': '➡️', 'c': '#F79A1E', 'p': [[8, 40], [56, 40], [56, 18], [94, 50], [56, 82], [56, 60], [8, 60]]}, {'n': 'Bell', 'e': '🔔', 'c': '#FFC93C', 'p': [[50, 8], [66, 22], [70, 60], [86, 78], [14, 78], [30, 60], [34, 22]]}]
+
+
 PLAYS = [  # path, game, title, page title, description, icon for the sheet
     ("/play/memory/", "memory", "Memory", "Memory game for kids – find the pairs", "Turn two cards and find the pairs: animals, fruits, flowers, planets and more. A new set every time. Free, no login."),
     ("/play/odd-one-out/", "odd", "Odd one out", "Odd one out – which one is different?", "Three of a kind and one that is not: find the different one. Hundreds of pictures, new every round. Free, no login."),
@@ -475,17 +690,26 @@ PLAYS = [  # path, game, title, page title, description, icon for the sheet
     ("/play/spot/", "spot", "Spot it", "Spot the difference for kids", "Two pictures, a few things changed: find what is different. New every time. Free, no login."),
     ("/play/letter-grid/", "lgrid", "Letter grid", "Letter grid – find every letter: ABC, abc, 123, అ ఆ", "A grid of letters: find every A, every b, every 7 or every అ. Look-alike letters later. Free, no login."),
     ("/english/word-search/", "wsearch", "Word search", "Word search for kids – with pictures", "Short words with their pictures hidden in a grid: slide your finger across the word. For ages 5 and up. Free, no login."),
+    ("/telugu/guninthalu/game/", "gun", "ఏది కి?", "తెలుగు గుణింతాలు ఆట – Telugu guninthalu game: which one is కి?", "క + ి = ? Pick the right గుణింతం from three or more. Telugu letters game for kids, new every round. Free, no login."),
+    ("/play/dots/", "dots", "Dots", "Dot to dot for kids – join 1 2 3 and see the picture", "Join the dots in order, 1, 2, 3 …, and a picture appears: a star, a fish, a house, a rocket and more. Learn to count while you play. Free, no login."),
+    ("/play/muggu/", "muggu", "Muggu", "Muggu for kids – draw a chukkala muggu (rangoli) with your finger", "A grid of dots and a muggu to follow: slide your finger from dot to dot and draw it. A new muggu every time, bigger as you go. Free, no login."),
     ("/play/maze/", "maze", "Maze", "Maze for kids – help the bunny find the carrot", "Slide your finger to take the little one to its food. A new maze every time, bigger as you go. Free, no login."),
 ]
 
 
 def play_page(path, kind, title, ptitle, desc):
     data = {"key": kind, "game": kind}
-    if kind not in ("lgrid", "maze"):
+    if kind == "gun":
+        data["cons"] = [c for c, _f in GUN]
+        data["signs"] = telugu.SIGNS
+    if kind == "dots":
+        data["pics"] = DOTS
+    if kind not in ("lgrid", "maze", "gun", "dots", "muggu"):
         data["groups"] = bank_sets()
     if kind == "lgrid":
         data["te"] = [x["n"] for x in telugu.ACHULU + telugu.HALLULU if len(x["n"]) == 1]
-        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"]]
+        data["hi"] = [x["n"] for x in hindi.SWAR + hindi.VYANJAN if len(x["n"]) == 1]
+        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"], ["hi", "अ"]]
     modes = "".join('<button type="button" class="ico" data-m="%s" aria-label="%s"><b class="n%d">%s</b></button>' % (k, i, len(i), i) for k, i in data.get("modes", []))
     sh = '<div class="sh" id="pick" hidden>%s<div class="tabs lvls">%s</div></div>' % ('<div class="tabs big">%s</div>' % modes if modes else "",
         "".join('<button type="button" class="ico" data-l="%d" aria-label="Level %d"><b>%s</b></button>' % (l, l, "⭐" * l) for l in (1, 2, 3)))
@@ -520,17 +744,18 @@ def picture_page(kind):
     sh = '<div class="sh" id="pick" hidden>%s<div class="thumbs"></div></div>' % tabs
     bar = ICB % ("prev", "Back", IC["prev"]) + CUR % IC["up"] + ICB % ("next", "Next", IC["next"]) + ICB % ("again", "Again", IC["again"])
     if paint:
-        return game("/play/colouring/", "Colouring", "Colouring for kids – animals, flowers, space", "Colouring pages for young children: pick a colour, tap a part of the animal. 20 pictures drawn by us, and each one comes alive when it is finished. Free, no login.", '<div id="art"></div><div id="pal"></div>', bar, data, "colouring", "/play/puzzle/", sh)
-    return game("/play/puzzle/", "Puzzle", "Animal puzzles for kids – 4, 6 and 9 pieces", "Simple jigsaw puzzles for young children: 20 pictures in 4, 6 or 9 big pieces. Free, no login.", '<div id="board"></div>', bar, data, "puzzle", "/play/colouring/", sh)
+        return game("/play/colouring/", "Colouring", "Colouring for kids – animals, flowers, space", "Colouring pages for young children: pick a colour, tap a part of the animal. 40 pictures drawn by us, and each one comes alive when it is finished. Free, no login.", '<div id="art"></div><div id="pal"></div>', bar, data, "colouring", "/play/puzzle/", sh)
+    return game("/play/puzzle/", "Puzzle", "Animal puzzles for kids – 4, 6 and 9 pieces", "Simple jigsaw puzzles for young children: 40 pictures in 4, 6 or 9 big pieces. Free, no login.", '<div id="board"></div>', bar, data, "puzzle", "/play/colouring/", sh)
 
 
 def parents():
     sets = [{"key": x[0], "items": [{a: it[a] for a in ("n", "s", "c", "svg", "lines") if a in it} for it in x[4]], "lines": [list(y) for y in x[5]]} for x, _b in SETS]
     b = """<div class="in txt"><h1>Parents</h1>
 <section class="card"><h2>Worksheets</h2><p>Pick a letter to print it. A4, twelve times.</p><div class="tabs" id="wtabs">{tabs}</div><div class="ltr" id="wl"></div><a class="dl" href="/telugu/worksheets/"><b>తెలుగు – all 52 letters</b><span>PDF, 9 pages</span></a></section>
+<section class="card"><h2>Guides</h2><ul><li><a href="/parents/teach-abc/">How to teach ABC at home</a></li><li><a href="/parents/telugu-letters/">తెలుగు అక్షరాలు ఎలా నేర్పించాలి</a></li><li><a href="/parents/hindi-letters/">हिंदी वर्णमाला कैसे सिखाएँ</a></li><li><a href="/parents/screen-time/">Learning games and screen time</a></li></ul><p><a href="/english/letters/">A–Z</a> · <a href="/telugu/letters/">తెలుగు అక్షరాలు</a> · <a href="/hindi/letters/">हिंदी वर्णमाला</a></p></section>
 <section class="card"><h2>Tell a friend</h2><p>Send this site to a family with small children.</p>{share}</section>
 <section class="card" id="myprog"><h2>Your child's stars</h2><div class="plist"></div><button type="button" class="pb" id="pclear">Clear the stars</button></section>
-<section class="card"><h2>Good to know</h2><ul><li>No login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>Settings open after a small sum for parents. There you can also lock the YouTube button.</li><li>Stars are kept on this device only.</li></ul></section>
+<section class="card"><h2>Good to know</h2><ul><li>No ads, no login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>Settings open after a small sum for parents. There you can also lock the YouTube button.</li><li>Stars are kept on this device only.</li></ul></section>
 <section class="card"><h2>How we teach writing</h2>{how}<details><summary>Where this comes from</summary><ul>{src}</ul></details></section>
 <section class="card"><h2>About us</h2><p>HERO Palaka began at home: a family making things for their own little one to learn with joy. Sravani is a curious little girl, and Hero is her talking slate.</p></section>
 <p class="ft"><a href="/privacy/">Privacy</a></p></div><div id="sheet" aria-hidden="true"></div>
@@ -549,7 +774,7 @@ def search():
 
 
 def privacy():
-    b = """<div class="in txt"><h1>Privacy</h1><section class="card"><p>There is no login, no sign-up and no account on this website; we do not ask your child for any personal information.</p>
+    b = """<div class="in txt"><h1>Privacy</h1><section class="card"><p>There are no ads, no login, no sign-up and no account on this website; we do not ask your child for any personal information.</p>
 <p>The games run in your browser on your device.</p><p>The YouTube button opens our channel on YouTube; YouTube's own policies apply there. Parents can lock the button in the settings.</p>
 <p>If anything here changes, this page will say so.</p></section></div>"""
     return page("/privacy/", "parents", "Privacy – HERO Palaka", "HERO Palaka privacy.", b)
@@ -562,9 +787,10 @@ def moved(to):
 def main():
     pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
+             **{"/telugu/guninthalu/%s/" % GUN_SLUG[i]: gun_page(i) for i in range(len(GUN))}, **letter_pages(), **guide_pages(), **cat_pages(),
              **{p: play_page(p, k, t, pt, d) for p, k, t, pt, d in PLAYS}, "/play/puzzle/": picture_page("puzzle")}
     pages.update({bs + x[0] + "/": trace_page(x[0]) for x, bs in SETS})
-    old = {"/english/": "/", "/numbers/": "/", "/stories/": "/", "/telugu/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place
+    old = {"/stories/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place
     for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:
         d = os.path.join(HERE, *[p for p in path.split("/") if p])
         os.makedirs(d, exist_ok=True)

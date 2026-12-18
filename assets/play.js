@@ -8,10 +8,10 @@
   const ALL = G.flatMap(g => g.w), EMO = ALL.filter(x => !/^</.test(x.p));
   const pic = x => /^</.test(x.p) ? x.p : `<span>${x.p}</span>`;
   const INKS = ['#E8445A', '#F08C1A', '#2FB463', '#2C8CEB', '#8E44D9', '#E0457B', '#13A39A'];
-  const LOOK = { b: 'dpq', d: 'bpq', p: 'qbd', q: 'pdb', m: 'nw', n: 'mhu', u: 'nv', w: 'mv', E: 'FB', F: 'EP', O: 'QCD', Q: 'OG', C: 'GO', M: 'NW', W: 'MV', '6': '9', '9': '6', '1': '7', '7': '1', '3': '8', '8': '3', 'ఇ': 'ఈ', 'ఉ': 'ఊ', 'ఎ': 'ఏఐ', 'ఒ': 'ఓఔ', 'ద': 'ధథ', 'ప': 'ఫవ', 'బ': 'భ', 'చ': 'ఛ', 'ట': 'ఠ', 'డ': 'ఢ' };
-  const SETS = { cap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), small: 'abcdefghijklmnopqrstuvwxyz'.split(''), num: '0123456789'.split(''), te: D.te || [] };
+  const LOOK = { b: 'dpq', d: 'bpq', p: 'qbd', q: 'pdb', m: 'nw', n: 'mhu', u: 'nv', w: 'mv', E: 'FB', F: 'EP', O: 'QCD', Q: 'OG', C: 'GO', M: 'NW', W: 'MV', '6': '9', '9': '6', '1': '7', '7': '1', '3': '8', '8': '3', 'ఇ': 'ఈ', 'ఉ': 'ఊ', 'ఎ': 'ఏఐ', 'ఒ': 'ఓఔ', 'ద': 'ధథ', 'ప': 'ఫవ', 'బ': 'భ', 'చ': 'ఛ', 'ట': 'ఠ', 'డ': 'ఢ', 'ब': 'वक', 'व': 'ब', 'घ': 'धछ', 'ध': 'घ', 'भ': 'मस', 'म': 'भ', 'प': 'षय', 'ष': 'प', 'ड': 'ङड़', 'ङ': 'ड', 'थ': 'य', 'य': 'थप', 'द': 'ढ', 'ढ': 'द' };
+  const SETS = { cap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), small: 'abcdefghijklmnopqrstuvwxyz'.split(''), num: '0123456789'.split(''), te: D.te || [], hi: D.hi || [] };
   const K = 'hp-' + D.key;
-  let lvl = +(localStorage.getItem(K + '-lv') || 1), wins = 0, turn = 0, total = +(localStorage.getItem(K + '-n') || 0), sub = localStorage.getItem(K + '-m') || (D.modes ? D.modes[0][0] : '');
+  let lvl = +(localStorage.getItem(K + '-lv') || 1), wins = 0, turn = 0, total = +(localStorage.getItem(K + '-n') || 0), sub = (D.modes || []).some(m => m[0] === location.hash.slice(1)) ? location.hash.slice(1) : localStorage.getItem(K + '-m') || (D.modes ? D.modes[0][0] : '');
   const save = () => { try { localStorage.setItem(K + '-lv', lvl); localStorage.setItem(K + '-n', total); localStorage.setItem(K + '-m', sub); } catch (_) {} };
   const say = t => { $('#hint').textContent = t; window.HPSAY(t); };
   const setAsk = (html, t) => { ask.hidden = false; ask.innerHTML = html; ask.onclick = () => window.HPSAY(t); say(t); };
@@ -134,7 +134,54 @@
     requestAnimationFrame(put); new ResizeObserver(put).observe(B);
   }
 
-  const GAMES = { memory, odd, next, shadow, spot, lgrid, wsearch, maze };
+  // ── గుణింతాలు: క + ి = ? ──
+  function gun() {
+    const S = D.signs, top = [5, 5, 10, 15][lvl], n = [3, 3, 4, 5][lvl], c = R(D.cons), i = 1 + Math.floor(Math.random() * (top - 1)), others = shuf([...Array(top).keys()].filter(j => j !== i)).slice(0, n - 1), all = shuf(others.concat([i]));
+    setAsk(`<b class="te">${c}</b><span class="pl">+</span><b class="te sg">◌${S[i]}</b>`, c + S[i]);
+    cards(all.map(j => `<b class="te big">${c + S[j]}</b>`), 170).forEach((b, k) => b.onclick = () => { if (all[k] === i) { b.classList.add('yes'); won(c + S[i]); } else no(b); });
+  }
+  // ── dot to dot: 1 → 2 → 3 …, then the picture comes ──
+  function dots() {
+    const P = R(D.pics), want = [6, 8, 12, 18][lvl];
+    let pts = P.p.map(p => p.slice());
+    while (pts.length < want) { let b = 0, bl = -1; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > bl) { bl = l; b = i; } }); const q = pts[(b + 1) % pts.length]; pts.splice(b + 1, 0, [(pts[b][0] + q[0]) / 2, (pts[b][1] + q[1]) / 2]); }
+    const st = Math.floor(Math.random() * pts.length); pts = pts.slice(st).concat(pts.slice(0, st));
+    setAsk('<span>1 → 2 → 3</span>', 'Join the dots: one, two, three');
+    B.className = 'dt'; const N = pts.length;
+    B.innerHTML = `<svg viewBox="-6 -6 112 112"><polygon class="fillp" points="${pts.map(p => p.join(',')).join(' ')}" fill="${P.c}" opacity="0"/><polyline class="ln" points="" fill="none" stroke="#3A2A26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p, i) => `<g class="d" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="2.2" class="dd"/><text x="${p[0] + (p[0] > 50 ? 3.5 : -3.5)}" y="${p[1] - 3}" text-anchor="${p[0] > 50 ? 'start' : 'end'}">${i + 1}</text></g>`).join('')}</svg><div class="dpic"></div>`;
+    let at = 0; const ln = B.querySelector('.ln'), G = [...B.querySelectorAll('.d')];
+    const mark = () => G.forEach((g, i) => { g.classList.toggle('done', i < at); g.classList.toggle('now', i === at); });
+    const hit = i => { if (i !== at || at > N) return; at++; ln.setAttribute('points', pts.slice(0, at).concat(at === N ? [pts[0]] : []).map(p => p.join(',')).join(' ')); window.HPTING(500 + at * 25); window.HPSAY(String(at)); mark();
+      if (at === N) { at = N + 1; B.querySelector('.fillp').style.opacity = .85; B.querySelector('.dpic').innerHTML = `<span>${P.e}</span><b>${P.n}</b>`; B.classList.add('end'); won(P.n); } };
+    G.forEach((g, i) => g.onpointerdown = e => { e.preventDefault(); hit(i); });
+    let down = false; B.onpointerdown = () => { down = true; }; B.onpointerup = B.onpointercancel = () => { down = false; };
+    B.onpointermove = e => { if (!down) return; const el = document.elementFromPoint(e.clientX, e.clientY), g = el && el.closest && el.closest('.d'); if (g) hit(+g.dataset.i); };
+    mark();
+  }
+  // ── muggu: a grid of dots and a muggu to draw over it, dot to dot; every muggu is new and the same all round (8 ways) ──
+  function muggu() {
+    const n = [5, 5, 5, 7][lvl], c = (n - 1) / 2, key = (a, b) => a < b ? a + '-' + b : b + '-' + a, id = (x, y) => y * n + x;
+    const sym = ([x, y]) => { const dx = x - c, dy = y - c; return [[dx, dy], [-dx, dy], [dx, -dy], [-dx, -dy], [dy, dx], [-dy, dx], [dy, -dx], [-dy, -dx]].map(([a, b]) => [a + c, b + c]); };
+    const T = new Set(); let guard = 0;
+    while (T.size < [12, 12, 24, 40][lvl] && guard++ < 400) {
+      const x = Math.floor(Math.random() * n), y = Math.floor(Math.random() * n), [dx, dy] = R([[1, 0], [0, 1], [1, 1], [1, -1], [1, 1], [1, -1]]), X = x + dx, Y = y + dy;
+      if (X < 0 || Y < 0 || X >= n || Y >= n) continue;
+      const A = sym([x, y]), Bq = sym([X, Y]); A.forEach((p, i) => T.add(key(id(p[0], p[1]), id(Bq[i][0], Bq[i][1])))); }
+    const pos = i => [10 + (i % n) * 80 / (n - 1), 10 + Math.floor(i / n) * 80 / (n - 1)], seg = k => k.split('-').map(Number);
+    const ink = ['#E8445A', '#F79A1E', '#2FB463', '#2C8CEB', '#8E44D9', '#FF6FA5'];
+    setAsk('<span>✳️</span>', 'Draw the muggu. Go from dot to dot.');
+    B.className = 'mg'; B.innerHTML = `<svg viewBox="0 0 100 100">${[...T].map(k => { const [a, b] = seg(k).map(pos); return `<line data-k="${k}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; }).join('')}${[...Array(n * n).keys()].map(i => `<circle data-i="${i}" cx="${pos(i)[0]}" cy="${pos(i)[1]}" r="2.6"/>`).join('')}</svg>`;
+    const sv = B.querySelector('svg'); let last = null, got = 0, down = false;
+    const at = e => { const r = sv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100; let best = null, bd = 1e9;
+      for (let i = 0; i < n * n; i++) { const p = pos(i), d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = i; } } return bd < 40 / (n - 1) * .9 ? best : null; };
+    const go = i => { if (i === null) return; if (last !== null && i !== last) { const k = key(last, i), l = B.querySelector(`line[data-k="${k}"]`);
+        if (l && !l.classList.contains('on')) { l.classList.add('on'); l.style.stroke = ink[got % ink.length]; got++; window.HPTING(520 + got * 12);
+          if (got === T.size) { B.classList.add('end'); won('What a lovely muggu'); } } }
+      last = i; B.querySelectorAll('circle').forEach(cn => cn.classList.toggle('cur', +cn.dataset.i === i)); };
+    sv.onpointerdown = e => { down = true; try { sv.setPointerCapture(e.pointerId); } catch (_) {} last = null; go(at(e)); };
+    sv.onpointermove = e => { if (down) go(at(e)); }; sv.onpointerup = sv.onpointercancel = () => { down = false; };
+  }
+  const GAMES = { memory, odd, next, shadow, spot, lgrid, wsearch, maze, gun, dots, muggu };
   function round() { turn++; B.removeAttribute('style'); B.onpointerdown = B.onpointermove = B.onpointerup = null; $('#now').innerHTML = D.modes ? (D.modes.find(m => m[0] === sub) || D.modes[0])[1] : '⭐'.repeat(lvl); GAMES[D.game](); }
   $('#again').onclick = round;
   $('#lvdone a').onclick = e => { e.preventDefault(); $('#lvdone').close(); round(); };

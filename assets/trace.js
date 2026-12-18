@@ -6,7 +6,7 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const INK = ['#4FA3D9', '#E86A7A', '#4CAF6A', '#F0A030', '#8E6CD9'];
   const SET = window.HPSET || { demo: true, arrows: true, sound: true, voice: true, music: false, cheer: true, level: 'normal', ink: 'rainbow' };
-  const TE = D.lang === 'te';
+  const TE = D.lang === 'te', HI = D.lang === 'hi';
   const keep = () => (window.HPKEEP ? window.HPKEEP() : 0);
   let sparks = [], loop = 0;
   const TH = () => SET.board === 'slate'
@@ -112,7 +112,7 @@
   function finish() {
     const g = got(); const fresh = !g.includes(idx); if (fresh) { g.push(idx); try { localStorage.setItem(PK, JSON.stringify(PROG)); } catch (_) {} } stars2();
     if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); window.HPOTHERS && window.HPOTHERS(); $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1600);
-    window.HPSRAVANI('yay'); hint('Well done!'); say((TE ? ['భలే!', 'శభాష్!', 'సూపర్!', 'చాలా బాగుంది!'] : ['Well done!', 'Super!', 'Great job!', 'You did it!'])[Math.floor(Math.random() * 4)], true);
+    window.HPSRAVANI('yay'); hint('Well done!'); say((TE ? ['భలే!', 'శభాష్!', 'సూపర్!', 'చాలా బాగుంది!'] : HI ? ['शाबाश!', 'बहुत अच्छे!', 'वाह!', 'बढ़िया!'] : ['Well done!', 'Super!', 'Great job!', 'You did it!'])[Math.floor(Math.random() * 4)], true);
     $('#next2').hidden = false; if (!calm) { stars(); confetti(); }
   }
   let hopT = 0; function hop() { if (calm || hopT) return; let k = 0; hopT = 1; (function f() { lift = Math.abs(Math.sin(k / 24 * Math.PI * 3)) * 5; draw(); if (++k <= 24) requestAnimationFrame(f); else { lift = hopT = 0; draw(); } })(); }      // Hero jumps: start here
@@ -134,8 +134,8 @@
       if (++t < 90) requestAnimationFrame(f); else c.remove(); })();
   }
   function ding() { if (!SET.sound) return; try { tone(880, 0, .2, .12); tone(1320, .08, .2, .08); } catch (_) {} }
-  function say(t, force) { if (!SET.voice || !('speechSynthesis' in window) || (!voiced && !force)) return; try { const te = TE && speechSynthesis.getVoices(); if (te && te.length && !te.some(v => /^te/i.test(v.lang))) return;      // no Telugu voice on this device: better silent than wrong
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = TE ? 'te-IN' : 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} }
+  function say(t, force) { if (!SET.voice || !('speechSynthesis' in window) || (!voiced && !force)) return; try { const te = (TE || HI) && speechSynthesis.getVoices(); if (te && te.length && !te.some(v => (TE ? /^te/i : /^hi/i).test(v.lang))) return;      // no Telugu voice on this device: better silent than wrong
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = TE ? 'te-IN' : HI ? 'hi-IN' : 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} }
   function hint(t) { $('#hint').textContent = t; }
   function stopDemo() { if (demo && demo.t) cancelAnimationFrame(demo.t); if (demo) { demo = null; draw(); } }
   function show(auto) {                     // the way to write it: a pen draws each line in order, along the arrows
