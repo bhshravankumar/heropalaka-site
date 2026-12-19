@@ -83,7 +83,16 @@
   }
 
   // a parent passes the site on: the phone's own share sheet, else WhatsApp
-  const lv = $('#love'), lb = $('#lovebox'); if (lv && lb) lv.onclick = () => { window.HPSHEET && window.HPSHEET(null); lb.showModal(); };
+  const lv = $('#love'), lb = $('#lovebox'); if (lv && lb) lv.onclick = () => { window.HPSHEET && window.HPSHEET(null); views(); lb.showModal(); };
+  // total page views since the start, from our own counter: shown only from 100 (owner, 19 Dec 2026)
+  function views() {
+    const U = window.HPSTATS; if (!U || !/heropalaka\.com$/.test(location.hostname)) return;
+    const show = n => { if (n >= 100) all('.gvn').forEach(p => { p.querySelector('b').textContent = n.toLocaleString('en-IN'); p.hidden = false; }); };
+    let c = null; try { c = JSON.parse(sessionStorage.hpv || 'null'); } catch (_) {}
+    if (c && Date.now() - c.t < 600000) return show(c.n);
+    fetch(U).then(r => r.json()).then(d => { const n = Number(d.views) || 0; try { sessionStorage.hpv = JSON.stringify({ n, t: Date.now() }); } catch (_) {} show(n); }).catch(() => {});
+  }
+  if ($('main .gvn')) views();
   all('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch (_) { prompt('UPI ID', b.dataset.copy); } });
   all('[data-share]').forEach(b => b.onclick = async () => { const url = b.dataset.share, text = b.dataset.text; if (navigator.share) { try { await navigator.share({ title: 'HERO Palaka', text, url }); } catch (_) {} } else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener'); });
 

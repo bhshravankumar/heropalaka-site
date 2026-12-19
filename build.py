@@ -26,7 +26,7 @@ GA_ID = "G-QTJC87BFDD"
 # Our own visit counter (owner, 19 Dec 2026): paste the Google Apps Script "Web app" URL here. While it is empty, Google Analytics (above id) is used.
 # It sends only: page, seconds on the page, where the visit came from, phone/tablet/computer. No name, IP, cookie or device id.
 STATS_URL = "https://script.google.com/macros/s/AKfycbwgAdSufDmEnPyGqOT8nuxT-QyggMbRZLGk2-sqp8cvmhsVsUQgKdwXBr50JJnfoDoeBw/exec"
-STATS = ('<script>(function(){var U="%s",h=location.hostname;if(!U||!/heropalaka\\.com$/.test(h))return;'
+STATS = ('<script>(function(){var U=window.HPSTATS="%s",h=location.hostname;if(!U||!/heropalaka\\.com$/.test(h))return;'
          'function S(m){m.p=location.pathname.toLowerCase();try{navigator.sendBeacon(U,JSON.stringify(m))}catch(e){}}'
          'var n=1;try{n=sessionStorage.hp?0:1;sessionStorage.hp=1}catch(e){}'
          'var r=document.referrer,f="direct";if(r&&r.indexOf(h)<0){f=/google\\./.test(r)?"google":/youtube\\.|youtu\\.be/.test(r)?"youtube":/whatsapp/.test(r)?"whatsapp":/facebook|instagram|t\\.co|twitter|x\\.com|telegram/.test(r)?"social":"other"}else if(r)f="in";'
@@ -182,7 +182,7 @@ def share_row(path="/", text="Free Telugu, Hindi, ABC and number games for kids 
 
 def give():
     """the ❤️ card: free for kids, share in one tap, and (for the grown-ups) a way to support us – a UPI button and its QR, the ID itself is not printed"""
-    return ('<p class="gv1">No ads, no sign-ups, no subscriptions.<br>Made with love by a small family team.</p>%s'
+    return ('<p class="gvn" hidden>👀 <b></b> views so far</p><p class="gv1">No ads, no sign-ups, no subscriptions.<br>Made with love by a small family team.</p>%s'
             '<div class="give"><h3>💛 Support HERO Palaka</h3><p>Does it help your child? Any amount helps us make more.</p>'
             '<a class="paynow" href="%s">💛 Support with UPI</a><p class="small onphone">Opens GPay, PhonePe, Paytm or any UPI app.</p>'
             '<div class="oncomp"><p class="small">Scan with your phone:</p><img src="/assets/img/upi-qr.svg" width="150" height="150" alt="UPI QR code to support HERO Palaka"></div></div>') % (share_row(), html.escape(UPI_URL))
