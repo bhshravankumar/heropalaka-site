@@ -25,7 +25,7 @@ LINKS = {"channel": "https://www.youtube.com/@heropalakatelugustories"}
 GA_ID = "G-QTJC87BFDD"
 # Our own visit counter (owner, 19 Dec 2026): paste the Google Apps Script "Web app" URL here. While it is empty, Google Analytics (above id) is used.
 # It sends only: page, seconds on the page, where the visit came from, phone/tablet/computer. No name, IP, cookie or device id.
-STATS_URL = "https://script.google.com/macros/s/AKfycbwgAdSufDmEnPyGqOT8nuxT-QyggMbRZLGk2-sqp8cvmhsVsUQgKdwXBr50JJnfoDoeBw/exec"
+STATS_URL = "https://script.google.com/macros/s/AKfycbyPKyG8TRm7-MBK-OXh67piQks2FpVgHLDP6gvsO9wCgjU8nrO9od4p4_76vlJgXfDDow/exec"
 STATS = ('<script>(function(){var U=window.HPSTATS="%s",h=location.hostname;if(!U||!/heropalaka\\.com$/.test(h))return;'
          'function S(m){m.p=location.pathname.toLowerCase();try{navigator.sendBeacon(U,JSON.stringify(m))}catch(e){}}'
          'var n=1;try{n=sessionStorage.hp?0:1;sessionStorage.hp=1}catch(e){}'
