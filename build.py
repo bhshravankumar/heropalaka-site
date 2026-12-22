@@ -990,6 +990,14 @@ def voice_list():
             add("en-IN", "%s and %s" % (RIDE_NUM[k], RIDE_NUM[y].lower()))
     for n in range(0, 21):
         add("en-IN", str(n))
+    try:      # lines for our videos (voice/extra.json), said with their "!"
+        with open(os.path.join(HERE, "voice", "extra.json"), encoding="utf-8") as fh:
+            for lang, lines in json.load(fh).items():
+                if not lang.startswith("_"):
+                    for t in lines:
+                        add(lang, t, True)
+    except (OSError, ValueError):
+        pass
     for g in hi_word_sets():
         add("hi-IN", g["n"])
         for w in g["w"]:
