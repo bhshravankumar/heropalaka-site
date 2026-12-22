@@ -16,7 +16,8 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "assets", "voice")
 API = os.environ.get("HP_TTS_API", "https://texttospeech.googleapis.com/v1/text:synthesize")
-VOICES = ["Leda", "Aoede", "Kore"]      # one young, friendly woman's voice for Sravani in every language; the next one if a language lacks it
+VOICES = ["Leda", "Aoede", "Kore"]
+SHORT = 2400      # bytes: a file smaller than this (about a quarter second) came back silent – Google's voices say nothing for some lone letters      # one young, friendly woman's voice for Sravani in every language; the next one if a language lacks it
 
 
 def key(lang, text):
@@ -57,7 +58,7 @@ def main():
         sys.exit("GOOGLE_TTS_API_KEY is not set")
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 5000
     with open(os.path.join(HERE, "voice", "list.json"), encoding="utf-8") as fh:
-        todo = [(l, t) for l, t in json.load(fh) if not os.path.exists(os.path.join(OUT, key(l, t) + ".mp3"))]
+        todo = [(l, t) for l, t in json.load(fh) if not os.path.exists(os.path.join(OUT, key(l, t) + ".mp3")) or os.path.getsize(os.path.join(OUT, key(l, t) + ".mp3")) < SHORT]
     os.makedirs(OUT, exist_ok=True)
     print("to make: %d (doing at most %d)" % (len(todo), limit))
     try:      # first a quick check, so a wrong setting shows one clear message instead of thousands
@@ -76,6 +77,16 @@ def main():
             continue
         try:
             audio = make(lang, text, voice_for)
+            for say in (text + ".", "“%s”" % text, text + " " + text + "."):      # a lone letter: the same letter, said a little differently
+                if len(audio) >= SHORT:
+                    break
+                audio = make(lang, say, voice_for)
+            if len(audio) < SHORT:      # still silent: better no file (the phone's voice says it) than a silent one
+                p = os.path.join(OUT, key(lang, text) + ".mp3")
+                if os.path.exists(p):
+                    os.remove(p)
+                print("… %s %r: still silent, left to the phone's voice" % (lang, text))
+                continue
         except Exception as e:      # noqa: BLE001
             failed[lang] = failed.get(lang, 0) + 1
             print("✗ %s %r: %s" % (lang, text, e))
