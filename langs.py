@@ -3,7 +3,8 @@ letter grid and small words to trace"). Letters are drawn with the phone's own f
 no stroke order is shown for these yet, so nothing wrong is taught. A native speaker should look at each list; mistakes get fixed as they are found.
 
 Each language: key, url slug, name in its own script, English name, colour, dark colour, lang tag, font stack, vowels, consonants, small words.
-Urdu (written right to left) has no vowel/consonant split here: all its letters are one set.
+Urdu, Kashmiri and Sindhi (written right to left) have no vowel/consonant split here: all their letters are one set.
+Kashmiri words especially need a native speaker's check.
 """
 
 LANGS = [
@@ -47,6 +48,30 @@ LANGS = [
      "",
      "ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ہ ھ ء ی ے",
      [("دودھ", "🥛"), ("مچھلی", "🐟"), ("پھول", "🌸"), ("درخت", "🌳"), ("کتا", "🐕"), ("بلی", "🐈"), ("ہاتھی", "🐘"), ("گھر", "🏠"), ("آم", "🥭"), ("سورج", "☀️")]),
+    ("ne", "nepali", "नेपाली", "Nepali", "#C0392B", "#86261C", "ne", '"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif',
+     "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः",
+     "क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह क्ष त्र ज्ञ",
+     [("दूध", "🥛"), ("माछा", "🐟"), ("फूल", "🌸"), ("रूख", "🌳"), ("कुकुर", "🐕"), ("बिरालो", "🐈"), ("हात्ती", "🐘"), ("घर", "🏠"), ("आँप", "🥭"), ("सूर्य", "☀️")]),
+    ("sa", "sanskrit", "संस्कृतम्", "Sanskrit", "#B7791F", "#7E5212", "sa", '"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif',
+     "अ आ इ ई उ ऊ ऋ ॠ ऌ ए ऐ ओ औ अं अः",
+     "क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह क्ष त्र ज्ञ",
+     [("दुग्धम्", "🥛"), ("मत्स्यः", "🐟"), ("पुष्पम्", "🌸"), ("वृक्षः", "🌳"), ("कुक्कुरः", "🐕"), ("मार्जारः", "🐈"), ("गजः", "🐘"), ("गृहम्", "🏠"), ("आम्रम्", "🥭"), ("सूर्यः", "☀️")]),
+    ("kok", "konkani", "कोंकणी", "Konkani", "#1E88A8", "#125E75", "kok", '"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif',
+     "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः",
+     "क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ क्ष ज्ञ",
+     [("दूद", "🥛"), ("नुस्तें", "🐟"), ("फूल", "🌸"), ("झाड", "🌳"), ("सुणें", "🐕"), ("माजर", "🐈"), ("हत्ती", "🐘"), ("घर", "🏠"), ("आंबो", "🥭"), ("सूर्य", "☀️")]),
+    ("si", "sinhala", "සිංහල", "Sinhala", "#8E3B8F", "#5F2560", "si", '"Noto Sans Sinhala","Sinhala Sangam MN","Iskoola Pota",sans-serif',
+     "අ ආ ඇ ඈ ඉ ඊ උ ඌ එ ඒ ඓ ඔ ඕ ඖ",
+     "ක ග ච ජ ට ඩ ණ ත ද න ප බ ම ය ර ල ව ස හ ළ ෆ",
+     [("කිරි", "🥛"), ("මාළුවා", "🐟"), ("මල", "🌸"), ("ගස", "🌳"), ("බල්ලා", "🐕"), ("පූසා", "🐈"), ("අලියා", "🐘"), ("ගෙදර", "🏠"), ("අඹ", "🥭"), ("ඉර", "☀️")]),
+    ("ks", "kashmiri", "کٲشُر", "Kashmiri", "#4E7D3A", "#335426", "ks", '"Noto Naskh Arabic","Noto Nastaliq Urdu","Geeza Pro",sans-serif',
+     "",
+     "ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ی ے",
+     [("دود", "🥛"), ("گاڈ", "🐟"), ("پوش", "🌸"), ("کُل", "🌳"), ("ہوٗن", "🐕"), ("برور", "🐈"), ("ہوست", "🐘"), ("گَرٕ", "🏠"), ("امب", "🥭"), ("سِرٕ", "☀️")]),
+    ("sd", "sindhi", "سنڌي", "Sindhi", "#A0522D", "#6E381E", "sd", '"Noto Naskh Arabic","Noto Nastaliq Urdu","Geeza Pro",sans-serif',
+     "",
+     "ا ب ٻ ڀ ت ٿ ٽ ٺ ث پ ج ڄ ڃ چ ڇ ح خ د ڌ ڏ ڊ ڍ ذ ر ڙ ز س ش ص ض ط ظ ع غ ف ڦ ق ڪ ک ڳ گ ڱ ل م ن ڻ و ه ء ي",
+     [("کير", "🥛"), ("مڇي", "🐟"), ("گل", "🌸"), ("وڻ", "🌳"), ("ڪتو", "🐕"), ("ٻلي", "🐈"), ("هاٿي", "🐘"), ("گهر", "🏠"), ("انب", "🥭"), ("سج", "☀️")]),
 ]
 
 # Hindi first words (owner: Hindi gets words with phonetics): English name in bank.py → Hindi, how to say it in English letters

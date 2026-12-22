@@ -703,7 +703,7 @@ CATS = [  # path, section index, page title, description, heading for parents, p
     ("/hindi/", 4, "हिंदी वर्णमाला – Hindi letters for kids: अ आ इ, क ख ग", "बच्चों के लिए हिंदी: स्वर और व्यंजन उंगली से लिखें, अक्षर खोजें। Free Hindi learning games – no ads, no sign-up.",
      "हिंदी सीखें", ["अ से अः तक 13 स्वर और क से ज्ञ तक 36 व्यंजन – पहले अक्षर, फिर खड़ी पाई, आख़िर में शिरोरेखा, जैसे स्कूल में सिखाते हैं।",
      "Trace the Hindi letters with a finger, find them in the letter grid and in Find it."], [("/hindi/letters/", "हर अक्षर कैसे लिखें"), ("/parents/hindi-letters/", "हिंदी कैसे सिखाएँ")]),
-    ("/languages/", 5, "Letters for kids in 12 languages – Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu", "Free letter tracing for young children in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese and Urdu: letters and small words, traced with a finger. No ads, no sign-up.",
+    ("/languages/", 5, "Letters for kids in 18 languages – Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Sanskrit, Konkani, Sinhala, Kashmiri, Sindhi", "Free letter tracing for young children in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Sanskrit, Konkani, Sinhala, Kashmiri and Sindhi: letters and small words, traced with a finger. No ads, no sign-up.",
      "Languages", ["Pick a language, then trace its letters and a few small words with a finger. Telugu and Hindi show the way to write each letter; for the others the letters come from your phone's own font, big and light, and your child paints over them.",
      "More languages are coming. If a letter or word looks wrong in your language, please tell us – we will fix it."], [("/play/letter-grid/", "Letter grid")]),
     ("/basics/", 6, "First steps to writing – lines, curves, colours and shapes for kids", "Before letters: standing, sleeping and slanting lines, curves and circles, colours and shapes – free first writing games for children aged 2 to 5. No ads, no sign-up.",
@@ -817,6 +817,9 @@ def hi_ws_page():
                      extra={"key": "hiws", "hw": hw, "fill": fill}, lang="hi")
 
 
+RTL = ("ur", "ks", "sd")      # written right to left
+
+
 def lang_parts(L):
     """a language's tracing sets: vowels, consonants and small words (Urdu: all its letters, and small words)"""
     vow, con, words = L[8].split(), L[9].split(), L[10]
@@ -832,7 +835,7 @@ def free_page(L, part):
     _p, label, items = parts[k]
     nxt = "/%s/tracing/%s/" % (slug, parts[k + 1][0]) if k + 1 < len(parts) else "/play/letter-grid/#" + code
     data = {"key": "%s-%s" % (code, part[0]), "lang": tag, "font": font, "items": items}
-    if tag == "ur":
+    if tag in RTL:
         data["dir"] = "rtl"
     sh = '<div class="sh" id="pick" hidden><div class="ltr"></div></div>'
     bar = ICB % ("prev", "Back", IC["prev"]) + CUR % IC["up"] + ICB % ("next", "Next", IC["next"]) + ICB % ("again", "Again", IC["again"])
@@ -851,7 +854,7 @@ def lang_pages():
         b = ('<div class="in" lang="%s"%s><h1 class="cat" style="--k:%s">%s</h1><section style="--k:%s;--kd:%s"><div class="g">%s</div></section>'
              '<section class="card about" lang="en" dir="ltr"><h2>%s for kids</h2><p>Trace the %s letters and a few small words with a finger, then find the letters in the letter grid. '
              'The letters come from your phone&#39;s own font: big and light, and your child paints over them.</p><p>If a letter or word looks wrong, please tell us – we will fix it.</p>'
-             '<ul><li><a href="/languages/">All languages</a></li></ul></section></div>') % (tag, ' dir="rtl"' if tag == "ur" else "", c, native, c, d, "".join(circle(x) for x in its), en, en)
+             '<ul><li><a href="/languages/">All languages</a></li></ul></section></div>') % (tag, ' dir="rtl"' if tag in RTL else "", c, native, c, d, "".join(circle(x) for x in its), en, en)
         out["/%s/" % slug] = page("/%s/" % slug, "kids", "%s letters for kids – %s letters and small words – HERO Palaka" % (en, native),
                                   "Free %s letter tracing for children: letters and small words, traced with a finger. No ads, no sign-up." % en, b, lang=tag)
         for part in [x[0] for x in lang_parts(L)]:
