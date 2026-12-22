@@ -852,8 +852,8 @@ def lang_pages():
              '<section class="card about" lang="en" dir="ltr"><h2>%s for kids</h2><p>Trace the %s letters and a few small words with a finger, then find the letters in the letter grid. '
              'The letters come from your phone&#39;s own font: big and light, and your child paints over them.</p><p>If a letter or word looks wrong, please tell us – we will fix it.</p>'
              '<ul><li><a href="/languages/">All languages</a></li></ul></section></div>') % (tag, ' dir="rtl"' if tag == "ur" else "", c, native, c, d, "".join(circle(x) for x in its), en, en)
-        out["/%s/" % slug] = page("/%s/" % slug, "kids", "%s letters for kids – %s vowels, consonants and words – HERO Palaka" % (en, native),
-                                  "Free %s letter tracing for children: vowels, consonants and small words, traced with a finger. No ads, no sign-up." % en, b, lang=tag)
+        out["/%s/" % slug] = page("/%s/" % slug, "kids", "%s letters for kids – %s letters and small words – HERO Palaka" % (en, native),
+                                  "Free %s letter tracing for children: letters and small words, traced with a finger. No ads, no sign-up." % en, b, lang=tag)
         for part in [x[0] for x in lang_parts(L)]:
             out["/%s/tracing/%s/" % (slug, part)] = free_page(L, part)
     return out
