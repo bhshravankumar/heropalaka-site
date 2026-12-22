@@ -9,7 +9,7 @@
   const pic = x => /^</.test(x.p) ? x.p : `<span>${x.p}</span>`;
   const INKS = ['#E8445A', '#F08C1A', '#2FB463', '#2C8CEB', '#8E44D9', '#E0457B', '#13A39A'];
   const LOOK = { b: 'dpq', d: 'bpq', p: 'qbd', q: 'pdb', m: 'nw', n: 'mhu', u: 'nv', w: 'mv', E: 'FB', F: 'EP', O: 'QCD', Q: 'OG', C: 'GO', M: 'NW', W: 'MV', '6': '9', '9': '6', '1': '7', '7': '1', '3': '8', '8': '3', 'ఇ': 'ఈ', 'ఉ': 'ఊ', 'ఎ': 'ఏఐ', 'ఒ': 'ఓఔ', 'ద': 'ధథ', 'ప': 'ఫవ', 'బ': 'భ', 'చ': 'ఛ', 'ట': 'ఠ', 'డ': 'ఢ', 'ब': 'वक', 'व': 'ब', 'घ': 'धछ', 'ध': 'घ', 'भ': 'मस', 'म': 'भ', 'प': 'षय', 'ष': 'प', 'ड': 'ङड़', 'ङ': 'ड', 'थ': 'य', 'य': 'थप', 'द': 'ढ', 'ढ': 'द' };
-  const SETS = { cap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), small: 'abcdefghijklmnopqrstuvwxyz'.split(''), num: '0123456789'.split(''), te: D.te || [], hi: D.hi || [] };
+  const SETS = { cap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), small: 'abcdefghijklmnopqrstuvwxyz'.split(''), num: '0123456789'.split(''), te: D.te || [], hi: D.hi || [], ...(D.more || {}) };
   const K = 'hp-' + D.key;
   let lvl = +(localStorage.getItem(K + '-lv') || 1), wins = 0, turn = 0, total = +(localStorage.getItem(K + '-n') || 0), sub = (D.modes || []).some(m => m[0] === location.hash.slice(1)) ? location.hash.slice(1) : localStorage.getItem(K + '-m') || (D.modes ? D.modes[0][0] : '');
   const save = () => { try { localStorage.setItem(K + '-lv', lvl); localStorage.setItem(K + '-n', total); localStorage.setItem(K + '-m', sub); } catch (_) {} };
@@ -87,19 +87,19 @@
     for (let i = 0; i < size * size; i++) cells.push(i < k ? c : lvl >= 2 && like.length && Math.random() < .4 ? R(like) : R(S.filter(x => x !== c)));
     const g = shuf(cells), te = sub === 'te';
     setAsk(`<b class="${te ? 'te' : ''}">${c}</b><span class="cnt">${'<i></i>'.repeat(k)}</span>`, te ? 'Find every ' + c : 'Find every ' + (sub === 'num' ? 'number ' : sub === 'small' ? 'small ' : 'letter ') + c);
-    B.className = 'box'; B.innerHTML = `<div class="lg${te ? ' te' : ''}" style="--n:${size}">${g.map(x => `<button type="button" style="color:${R(INKS)}">${x}</button>`).join('')}</div>`; fitBox(B.firstChild);
+    B.className = 'box'; B.innerHTML = `<div class="lg${te ? ' te' : ''}${D.more && D.more[sub] ? ' wd' : ''}" style="--n:${size}">${g.map(x => `<button type="button" style="color:${R(INKS)}">${x}</button>`).join('')}</div>`; fitBox(B.firstChild);
     let got = 0;
     B.querySelectorAll('button').forEach((b, i) => b.onclick = () => { if (b.classList.contains('yes')) return; if (g[i] === c) { b.classList.add('yes'); ask.querySelectorAll('.cnt i')[got].classList.add('on'); window.HPTING(600 + got * 80); if (++got === k) won(); } else { no(b); window.HPSAY(te ? g[i] : g[i]); } });
   }
   // ── word search: short words with their pictures, hidden across and down; touch the first letter and slide to the last ──
   function wsearch() {
-    const size = [5, 5, 6, 7][lvl], nw = [2, 2, 3, 4][lvl], pool = shuf(EMO.filter(x => /^[A-Za-z]{3,}$/.test(x.n) && x.n.length <= size)).filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
+    const size = [5, 5, 6, 7][lvl], nw = [2, 2, 3, 4][lvl], pool = D.hw ? shuf(D.hw.filter(x => x.c.length >= 2 && x.c.length <= size)) : shuf(EMO.filter(x => /^[A-Za-z]{3,}$/.test(x.n) && x.n.length <= size)).filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
     let grid, placed;
     for (let tries = 0; tries < 60; tries++) {
       grid = Array(size * size).fill(''); placed = [];
       for (const x of pool) {
         if (placed.length === nw) break;
-        const w = x.n.toUpperCase(), dirs = lvl >= 3 ? [[1, 0], [0, 1], [1, 1]] : [[1, 0], [0, 1]];
+        const w = D.hw ? x.c : x.n.toUpperCase(), dirs = lvl >= 3 ? [[1, 0], [0, 1], [1, 1]] : [[1, 0], [0, 1]];
         for (let t = 0; t < 40; t++) {
           const [dx, dy] = R(dirs), x0 = Math.floor(Math.random() * (size - dx * (w.length - 1))), y0 = Math.floor(Math.random() * (size - dy * (w.length - 1)));
           const at = [...w].map((_, i) => (y0 + dy * i) * size + x0 + dx * i);
@@ -109,11 +109,11 @@
       if (placed.length === nw) break;
     }
     const AZ = 'ABCDEFGHIJKLMNOPRSTUWY';
-    grid = grid.map(c => c || R(AZ));
+    grid = grid.map(c => c || R(D.fill || AZ));
     setAsk('<span>🔎</span>', 'Find the words. Slide your finger from the first letter to the last.');
-    B.className = 'ws'; B.innerHTML = `<div class="wl">${placed.map((p, i) => `<button type="button" data-i="${i}">${pic(p.x)}<em>${p.w}</em></button>`).join('')}</div><div class="lg ws-g" style="--n:${size}">${grid.map((c, i) => `<button type="button" data-p="${i}">${c}</button>`).join('')}</div>`;
+    B.className = 'ws'; B.innerHTML = `<div class="wl">${placed.map((p, i) => `<button type="button" data-i="${i}">${pic(p.x)}<em>${D.hw ? p.w.join('') : p.w}</em></button>`).join('')}</div><div class="lg ws-g" style="--n:${size}">${grid.map((c, i) => `<button type="button" data-p="${i}">${c}</button>`).join('')}</div>`;
     const cells = [...B.querySelectorAll('.ws-g button')], L = B.querySelector('.ws-g'); let a = null, got = 0, line = []; fitBox(L);
-    B.querySelectorAll('.wl button').forEach(b => b.onclick = () => window.HPSAY(placed[+b.dataset.i].x.n + '. ' + placed[+b.dataset.i].w.split('').join(', ')));
+    B.querySelectorAll('.wl button').forEach(b => b.onclick = () => window.HPSAY(D.hw ? placed[+b.dataset.i].x.n : placed[+b.dataset.i].x.n + '. ' + placed[+b.dataset.i].w.split('').join(', ')));
     const cellAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.dataset && el.dataset.p !== undefined && L.contains(el) ? +el.dataset.p : null; };
     const path = (p, q) => { const x0 = p % size, y0 = Math.floor(p / size), x1 = q % size, y1 = Math.floor(q / size), dx = Math.sign(x1 - x0), dy = Math.sign(y1 - y0), n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
       if (!(x0 === x1 || y0 === y1 || Math.abs(x1 - x0) === Math.abs(y1 - y0))) return [p]; return [...Array(n + 1).keys()].map(i => (y0 + dy * i) * size + x0 + dx * i); };

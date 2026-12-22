@@ -7,7 +7,7 @@
   const set = () => D.sets[si], base = i => D.sets.slice(0, i).reduce((a, x) => a + x.all, 0), first = () => document.createElement('button');
   const blob = c => `<svg viewBox="0 0 100 100"><path d="M50 8C70 4 78 20 88 34C100 52 90 66 84 78C74 94 58 88 46 92C28 96 14 86 10 68C6 52 14 44 18 32C24 14 34 12 50 8Z" fill="${c}" stroke="${c === '#FFFFFF' ? '#B9B19E' : 'rgba(0,0,0,.18)'}" stroke-width="2.5"/></svg>`;
   const face = w => w.c && w.c[0] === '#' ? blob(w.c) : w.p.length > 9 ? w.p : `<span>${w.p}</span>`;
-  function card(w, label) { const b = first(); b.type = 'button'; b.className = 'pic'; b.setAttribute('aria-label', w.n); b.innerHTML = face(w) + (label ? `<em>${w.n}</em>` : ''); return b; }
+  function card(w, label) { const b = first(); b.type = 'button'; b.className = 'pic'; b.setAttribute('aria-label', w.n); b.innerHTML = face(w) + (label ? `<em>${w.n}</em>` + (w.ph ? `<small class="ph">${w.ph}</small>` : '') : ''); return b; }
   function grid(a) { box.className = ''; box.innerHTML = ''; a.forEach((b, i) => { b.style.animationDelay = i * .04 + 's'; box.appendChild(b); }); n = a.length; window.HPFIT(box, n, 190); }
   function start(m) {
     mode = m; turn++; busy = false; $('#next2').hidden = true; ask.hidden = m === 'see'; ['see', 'find', 'sort'].forEach(k => { const b = $('#m-' + k); if (b) b.classList.toggle('on', k === m); });
@@ -23,7 +23,7 @@
     if (mode === 'find') { grid(o.map(i => { const b = card(W[i], false); b.onclick = () => pick(b, i); return b; })); q(W[cur].n); }
     else sort(o, W);
   }
-  function q(name) { const t = D.ask + (D.key === 'colours' ? name.toLowerCase() : name.toLowerCase() + '?'); ask.innerHTML = '🔊 ' + name; const say = /s$/.test(name) && D.key === 'words' ? t.replace('is', 'are') : t; ask.onclick = () => window.HPSAY(say); $('#hint').textContent = t; window.HPSAY(say); }
+  function q(name) { const t = D.ask2 ? name + D.ask2 : D.ask + (D.key === 'colours' ? name.toLowerCase() : name.toLowerCase() + '?'); ask.innerHTML = '🔊 ' + name; const say = /s$/.test(name) && D.key === 'words' ? t.replace('is', 'are') : t; ask.onclick = () => window.HPSAY(say); $('#hint').textContent = t; window.HPSAY(say); }
   function right(b) { busy = true; b.classList.add('yes'); window.HPSTAR(D.key, base(si) + set().w[cur].i); const w = window.HPWELL(), k = turn; window.HPSAY(set().w[cur].n + '! ' + w); setTimeout(() => { if (k === turn) next(); }, 2000); }
   function wrong(b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); window.HPSRAVANI('again'); setTimeout(() => !busy && ask.onclick && ask.onclick(), 700); }
   function pick(b, i) { if (busy) return; if (i === cur) right(b); else { window.HPSAY(set().w[i].n); wrong(b); } }

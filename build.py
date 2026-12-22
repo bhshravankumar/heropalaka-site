@@ -14,6 +14,7 @@ import re
 import art
 import bank
 import hindi
+import langs
 import pictures
 import telugu
 
@@ -97,7 +98,9 @@ SECTIONS = [
         ("lotus", "పద్యాలు", "", "", 0, "telugu padyalu slokalu"), ("lamp", "పండుగలు", "", "", 0, "telugu festivals sankranti ugadi diwali")]),
     ("हिंदी", "#E0457B", "#A82858", [
         ("अ", "अ आ इ", "/hindi/tracing/swar/", "swar", 13, "hindi letters swar vowels tracing akshar"), ("क", "क ख ग", "/hindi/tracing/vyanjan/", "vyanjan", 36, "hindi letters vyanjan consonants tracing"),
+        ("picture", "शब्द", "/hindi/words/", "hiwords", 117, "hindi words shabd pictures phonetics animals fruits"), ("🔎", "शब्द खोज", "/hindi/word-search/", "hiws", 50, "hindi word search shabd khoj"),
         ("🔠", "अ grid", "/play/letter-grid/#hi", "", 0, "hindi letter grid find")]),
+    ("Languages", "#13A39A", "#0C6E68", [(L[8].split()[0], L[2], "/%s/" % L[1], "", 0, "%s letters tracing %s alphabet" % (L[3].lower(), L[1])) for L in langs.LANGS]),
 ]
 
 
@@ -247,7 +250,7 @@ def hello():
 
 def home():
     b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
-        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, CATS[n][0], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, ((t, c, d, its), f) in enumerate(zip(SECTIONS, ("sun", "fish", "balloon", "kite", "balloon")))) + "</div>"
+        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, CATS[n][0], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, ((t, c, d, its), f) in enumerate(zip(SECTIONS, ("sun", "fish", "balloon", "kite", "balloon", "kite")))) + "</div>"
     b += '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "HERO Palaka", "url": BASE + "/", "inLanguage": ["en", "te", "hi"]},
         {"@type": "Organization", "name": "HERO Palaka", "url": BASE + "/", "logo": BASE + "/apple-touch-icon.png", "sameAs": [LINKS["channel"]]}]}, ensure_ascii=False)
@@ -478,12 +481,12 @@ COLOURS = [("Red", "#E53935", "🍎🍓🍅🌹"), ("Blue", "#1E7BE0", "💙🐳
            ("Purple", "#8646C9", "🍇💜🍆"), ("Brown", "#8A5733", "🐻🍫🐴"), ("Black", "#26262B", "🖤🎱"), ("White", "#FFFFFF", "🥛🐑🥚")]
 
 
-def game(path, title, page_title, desc, stage, bar, data, js, nxt, sheet=""):
+def game(path, title, page_title, desc, stage, bar, data, js, nxt, sheet="", lang="en"):
     """one screen: the game, then its row"""
     b = """<h1 class="sr">%s</h1><section class="play"><div class="stage %s">%s<div id="burst" aria-hidden="true"></div><button type="button" class="bignext" id="next2" aria-label="Next" hidden>%s</button>%s</div><div class="bar">%s</div></section>
 <p id="hint" class="sr" role="status"></p>%s<script>window.GAME=%s;</script><script src="%s" defer></script>""" % (
         title, js, stage, IC["next"], sheet, bar, DONE.format(i_again=IC["again"], i_next=IC["next"], nxt=nxt), json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver(js + ".js"))
-    return page(path, "kids", page_title + " – HERO Palaka", desc, b, True)
+    return page(path, "kids", page_title + " – HERO Palaka", desc, b, True, lang=lang)
 
 
 DONE = """<dialog id="lvdone" aria-label="All done"><div class="cup"><span class="svbig"></span>🏆</div><p class="stars" id="cstars"></p><div class="dr"><button type="button" class="ico" data-close aria-label="Stay here">{i_again}</button><a class="ico go" href="{nxt}" autofocus aria-label="Next">{i_next}</a></div></dialog>"""
@@ -695,6 +698,9 @@ CATS = [  # path, section index, page title, description, heading for parents, p
     ("/hindi/", 4, "हिंदी वर्णमाला – Hindi letters for kids: अ आ इ, क ख ग", "बच्चों के लिए हिंदी: स्वर और व्यंजन उंगली से लिखें, अक्षर खोजें। Free Hindi learning games – no ads, no sign-up.",
      "हिंदी सीखें", ["अ से अः तक 13 स्वर और क से ज्ञ तक 36 व्यंजन – पहले अक्षर, फिर खड़ी पाई, आख़िर में शिरोरेखा, जैसे स्कूल में सिखाते हैं।",
      "Trace the Hindi letters with a finger, find them in the letter grid and in Find it."], [("/hindi/letters/", "हर अक्षर कैसे लिखें"), ("/parents/hindi-letters/", "हिंदी कैसे सिखाएँ")]),
+    ("/languages/", 5, "Letters for kids in many languages – Tamil, Kannada, Malayalam, Marathi, Bengali", "Free letter tracing for young children in Tamil, Kannada, Malayalam, Marathi and Bengali: vowels, consonants and small words, traced with a finger. No ads, no sign-up.",
+     "More languages", ["Pick a language, then trace its vowels, its consonants and a few small words with a finger. The letters come from your phone's own font, big and light, and your child paints over them.",
+     "More languages are coming. If a letter or word looks wrong in your language, please tell us – we will fix it."], [("/play/letter-grid/", "Letter grid")]),
 ]
 
 
@@ -745,26 +751,98 @@ PLAYS = [  # path, game, title, page title, description, icon for the sheet
 ]
 
 
-def play_page(path, kind, title, ptitle, desc):
+def play_page(path, kind, title, ptitle, desc, extra=None, lang="en"):
     data = {"key": kind, "game": kind}
     if kind == "gun":
         data["cons"] = [c for c, _f in GUN]
         data["signs"] = telugu.SIGNS
     if kind == "dots":
         data["pics"] = DOTS
-    if kind not in ("lgrid", "maze", "gun", "dots", "muggu"):
+    if kind not in ("lgrid", "maze", "gun", "dots", "muggu") and not extra:
         data["groups"] = bank_sets()
+    data.update(extra or {})
     if kind == "lgrid":
         data["te"] = [x["n"] for x in telugu.ACHULU + telugu.HALLULU if len(x["n"]) == 1]
         data["hi"] = [x["n"] for x in hindi.SWAR + hindi.VYANJAN if len(x["n"]) == 1]
-        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"], ["hi", "अ"]]
+        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"], ["hi", "अ"]] + [[L[0], L[8].split()[0]] for L in langs.LANGS]
+        data["more"] = {L[0]: [c for c in (L[8] + " " + L[9]).split() if len(c) == 1] for L in langs.LANGS}
     modes = "".join('<button type="button" class="ico" data-m="%s" aria-label="%s"><b class="n%d">%s</b></button>' % (k, i, len(i), i) for k, i in data.get("modes", []))
     sh = '<div class="sh" id="pick" hidden>%s<div class="tabs lvls">%s</div></div>' % ('<div class="tabs big">%s</div>' % modes if modes else "",
         "".join('<button type="button" class="ico" data-l="%d" aria-label="Level %d"><b>%s</b></button>' % (l, l, "⭐" * l) for l in (1, 2, 3)))
     nxt = dict((k, p) for p, k, *_r in PLAYS)
     order = [k for _p, k, *_r in PLAYS]
     return game(path, title, ptitle, desc, '<button type="button" class="askq find" id="ask" hidden></button><div id="pb"></div>',
-                CUR % IC["up"] + ICB % ("again", "New", IC["again"]), data, "play", nxt[order[(order.index(kind) + 1) % len(order)]], sh)
+                CUR % IC["up"] + ICB % ("again", "New", IC["again"]), data, "play", nxt[order[(order.index(kind) + 1) % len(order)]], sh, lang=lang)
+
+
+HI_AK = re.compile("(?:[\u0915-\u0939\u0958-\u095F]\u093C?\u094D)*[\u0915-\u0939\u0958-\u095F]\u093C?[\u093E-\u094C]?[\u0900-\u0903]?|[\u0904-\u0914][\u0900-\u0903]?")
+
+
+def hi_word_sets():
+    """Hindi first words (langs.HI_GROUPS) with the bank's pictures, and how to say each in English letters"""
+    by = {}
+    for _n, _i, _k, its in bank.GROUPS:
+        for w, e, _c in its:
+            by.setdefault(w, e or PICS.get(w, ""))
+    return [{"n": hn, "i": ic, "k": k, "w": [{"n": h, "p": by[en], "ph": ph} for en, h, ph in ws if by.get(en)]} for hn, _en, ic, k, ws in langs.HI_GROUPS]
+
+
+def hi_words_page():
+    sets = hi_word_sets()
+    data = {"key": "hiwords", "ask": "", "ask2": " कहाँ है?", "sets": sets}
+    sh = '<div class="sh" id="pick" hidden><div class="tabs big wrap">%s</div></div>' % "".join('<button type="button" class="ico" data-i="%d" data-k="%s" aria-label="%s">%s</button>' % (i, x["k"], x["n"], x["i"]) for i, x in enumerate(sets))
+    return game("/hindi/words/", "शब्द", "हिंदी शब्द – Hindi words for kids with pictures and pronunciation", "पहले हिंदी शब्द: जानवर, फल, सब्ज़ियाँ, घर – चित्र छूकर नाम सुनें, फिर ढूँढें। Hindi first words with pictures and how to say them. Free, no login.",
+                '<button type="button" class="askq" id="ask" hidden></button><div id="pics"></div>',
+                CUR % IC["up"] + ICB % ("m-see", "Look", IC["eye"]) + ICB % ("m-find", "Find", IC["ask"]) + ICB % ("again", "Again", IC["again"]), data, "words", "/hindi/word-search/", sh, lang="hi")
+
+
+def hi_ws_page():
+    hw = []
+    for g in hi_word_sets():
+        for w in g["w"]:
+            c = HI_AK.findall(w["n"])
+            if " " not in w["n"] and "".join(c) == w["n"] and not w["p"].startswith("<") and w["n"] not in [x["n"] for x in hw]:
+                hw.append({"n": w["n"], "p": w["p"], "c": c})
+    fill = [x["n"] for x in hindi.SWAR + hindi.VYANJAN if len(x["n"]) == 1 and x["n"] not in "ङञ"]
+    return play_page("/hindi/word-search/", "wsearch", "शब्द खोज", "हिंदी शब्द खोज – Hindi word search for kids with pictures",
+                     "चित्र देखें और शब्द ढूँढें: पहले अक्षर से आख़िरी अक्षर तक उंगली सरकाएँ। Hindi word search with pictures for children. Free, no login.",
+                     extra={"key": "hiws", "hw": hw, "fill": fill}, lang="hi")
+
+
+def free_page(L, part):
+    """free tracing for the other languages (langs.py): the letter in the phone's font, the child paints over it"""
+    code, slug, native, en, _c, _d, tag, font, vow, con, words = L
+    parts = [("vowels", vow.split()[0] + " " + vow.split()[1], [{"t": c} for c in vow.split()]), ("consonants", con.split()[0] + " " + con.split()[1], [{"t": c} for c in con.split()]),
+             ("words", words[0][1] + " " + words[0][0], [{"t": w, "p": e} for w, e in words])]
+    k = [x[0] for x in parts].index(part)
+    _p, label, items = parts[k]
+    nxt = "/%s/tracing/%s/" % (slug, parts[k + 1][0]) if k + 1 < len(parts) else "/play/letter-grid/#" + code
+    data = {"key": "%s-%s" % (code, part[0]), "lang": tag, "font": font, "items": items}
+    sh = '<div class="sh" id="pick" hidden><div class="ltr"></div></div>'
+    bar = ICB % ("prev", "Back", IC["prev"]) + CUR % IC["up"] + ICB % ("next", "Next", IC["next"]) + ICB % ("again", "Again", IC["again"])
+    what = {"vowels": "vowels", "consonants": "consonants", "words": "small words"}[part]
+    return game("/%s/tracing/%s/" % (slug, part), "%s – %s" % (native, label), "%s %s tracing for kids – %s" % (en, what, label),
+                "Trace the %s %s with a finger: big, light letters to paint over, for children aged 3 to 6. Free, no ads, no login." % (en, what),
+                '<canvas id="free" aria-label="Trace with your finger"></canvas>', bar, data, "free", nxt, sh, lang=tag)
+
+
+def lang_pages():
+    out = {}
+    for L in langs.LANGS:
+        code, slug, native, en, c, d, tag, font, vow, con, words = L
+        its = [(vow.split()[0], " ".join(vow.split()[:2]), "/%s/tracing/vowels/" % slug, "%s-v" % code, len(vow.split()), ""),
+               (con.split()[0], " ".join(con.split()[:2]), "/%s/tracing/consonants/" % slug, "%s-c" % code, len(con.split()), ""),
+               (words[0][1], words[0][0], "/%s/tracing/words/" % slug, "%s-w" % code, len(words), ""),
+               ("🔠", vow.split()[0] + " grid", "/play/letter-grid/#" + code, "", 0, "")]
+        b = ('<div class="in" lang="%s"><h1 class="cat" style="--k:%s">%s</h1><section style="--k:%s;--kd:%s"><div class="g">%s</div></section>'
+             '<section class="card about" lang="en"><h2>%s for kids</h2><p>Trace the %s vowels, consonants and a few small words with a finger, then find the letters in the letter grid. '
+             'The letters come from your phone&#39;s own font: big and light, and your child paints over them.</p><p>If a letter or word looks wrong, please tell us – we will fix it.</p>'
+             '<ul><li><a href="/languages/">All languages</a></li></ul></section></div>') % (tag, c, native, c, d, "".join(circle(x) for x in its), en, en)
+        out["/%s/" % slug] = page("/%s/" % slug, "kids", "%s letters for kids – %s vowels, consonants and words – HERO Palaka" % (en, native),
+                                  "Free %s letter tracing for children: vowels, consonants and small words, traced with a finger. No ads, no sign-up." % en, b, lang=tag)
+        for part in ("vowels", "consonants", "words"):
+            out["/%s/tracing/%s/" % (slug, part)] = free_page(L, part)
+    return out
 
 
 def words_page():
@@ -844,7 +922,8 @@ def main():
     pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
              **{"/telugu/guninthalu/%s/" % GUN_SLUG[i]: gun_page(i) for i in range(len(GUN))}, **letter_pages(), **guide_pages(), **cat_pages(),
-             **{p: play_page(p, k, t, pt, d) for p, k, t, pt, d in PLAYS}, "/play/puzzle/": picture_page("puzzle")}
+             **{p: play_page(p, k, t, pt, d) for p, k, t, pt, d in PLAYS}, "/play/puzzle/": picture_page("puzzle"),
+             "/hindi/words/": hi_words_page(), "/hindi/word-search/": hi_ws_page(), **lang_pages()}
     pages.update({bs + x[0] + "/": trace_page(x[0]) for x, bs in SETS})
     old = {"/stories/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place
     for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:

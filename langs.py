@@ -1,0 +1,68 @@
+"""langs.py – more languages (owner, 22 Dec 2026: "25 languages; only English and Hindi get words and phonetics, the others: letter tracing,
+letter grid and small words to trace"). Letters are drawn with the phone's own font (nothing to download), and the child traces over them freely:
+no stroke order is shown for these yet, so nothing wrong is taught. A native speaker should look at each list; mistakes get fixed as they are found.
+
+Each language: key, url slug, name in its own script, English name, colour, dark colour, lang tag, font stack, vowels, consonants, small words.
+"""
+
+LANGS = [
+    ("ta", "tamil", "தமிழ்", "Tamil", "#D2504B", "#9A2F2B", "ta", '"Noto Sans Tamil","Tamil Sangam MN","Latha",sans-serif',
+     "அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ ஃ",
+     "க ங ச ஞ ட ண த ந ப ம ய ர ல வ ழ ள ற ன",
+     [("பால்", "🥛"), ("மீன்", "🐟"), ("பூ", "🌸"), ("மரம்", "🌳"), ("நாய்", "🐕"), ("பூனை", "🐈"), ("யானை", "🐘"), ("வீடு", "🏠"), ("மாம்பழம்", "🥭"), ("சூரியன்", "☀️")]),
+    ("kn", "kannada", "ಕನ್ನಡ", "Kannada", "#C98A00", "#8A5E00", "kn", '"Noto Sans Kannada","Kannada Sangam MN","Tunga",sans-serif',
+     "ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ ಅಂ ಅಃ",
+     "ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ ಳ",
+     [("ಹಾಲು", "🥛"), ("ಮೀನು", "🐟"), ("ಹೂವು", "🌸"), ("ಮರ", "🌳"), ("ನಾಯಿ", "🐕"), ("ಬೆಕ್ಕು", "🐈"), ("ಆನೆ", "🐘"), ("ಮನೆ", "🏠"), ("ಮಾವು", "🥭"), ("ಸೂರ್ಯ", "☀️")]),
+    ("ml", "malayalam", "മലയാളം", "Malayalam", "#2E9E6E", "#1D6B4A", "ml", '"Noto Sans Malayalam","Malayalam Sangam MN","Kartika",sans-serif',
+     "അ ആ ഇ ഈ ഉ ഊ ഋ എ ഏ ഐ ഒ ഓ ഔ അം അഃ",
+     "ക ഖ ഗ ഘ ങ ച ഛ ജ ഝ ഞ ട ഠ ഡ ഢ ണ ത ഥ ദ ധ ന പ ഫ ബ ഭ മ യ ര ല വ ശ ഷ സ ഹ ള ഴ റ",
+     [("പാൽ", "🥛"), ("മീൻ", "🐟"), ("പൂവ്", "🌸"), ("മരം", "🌳"), ("നായ", "🐕"), ("പൂച്ച", "🐈"), ("ആന", "🐘"), ("വീട്", "🏠"), ("മാങ്ങ", "🥭"), ("സൂര്യൻ", "☀️")]),
+    ("mr", "marathi", "मराठी", "Marathi", "#E5731C", "#A04C0C", "mr", '"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif',
+     "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः",
+     "क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ क्ष ज्ञ",
+     [("दूध", "🥛"), ("मासा", "🐟"), ("फूल", "🌸"), ("झाड", "🌳"), ("कुत्रा", "🐕"), ("मांजर", "🐈"), ("हत्ती", "🐘"), ("घर", "🏠"), ("आंबा", "🥭"), ("सूर्य", "☀️")]),
+    ("bn", "bengali", "বাংলা", "Bengali", "#3F7FD0", "#285A9A", "bn", '"Noto Sans Bengali","Bangla Sangam MN","Vrinda",sans-serif',
+     "অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ",
+     "ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য র ল শ ষ স হ ড় ঢ় য় ৎ ং ঃ ঁ",
+     [("দুধ", "🥛"), ("মাছ", "🐟"), ("ফুল", "🌸"), ("গাছ", "🌳"), ("কুকুর", "🐕"), ("বিড়াল", "🐈"), ("হাতি", "🐘"), ("বাড়ি", "🏠"), ("আম", "🥭"), ("সূর্য", "☀️")]),
+]
+
+# Hindi first words (owner: Hindi gets words with phonetics): English name in bank.py → Hindi, how to say it in English letters
+HI_GROUPS = [
+    ("जानवर", "Animals", "🐘", "animals", [
+        ("Cow", "गाय", "gaay"), ("Elephant", "हाथी", "haathi"), ("Monkey", "बंदर", "bandar"), ("Horse", "घोड़ा", "ghoda"), ("Lion", "शेर", "sher"), ("Tiger", "बाघ", "baagh"),
+        ("Bear", "भालू", "bhaalu"), ("Rabbit", "खरगोश", "khargosh"), ("Dog", "कुत्ता", "kutta"), ("Cat", "बिल्ली", "billi"), ("Goat", "बकरी", "bakri"), ("Sheep", "भेड़", "bhed"),
+        ("Camel", "ऊँट", "oont"), ("Deer", "हिरन", "hiran"), ("Mouse", "चूहा", "chooha"), ("Frog", "मेंढक", "mendhak"), ("Turtle", "कछुआ", "kachhua"), ("Fox", "लोमड़ी", "lomdi"),
+        ("Squirrel", "गिलहरी", "gilahri"), ("Fish", "मछली", "machhli"), ("Crab", "केकड़ा", "kekda")]),
+    ("पक्षी और कीड़े", "Birds and bugs", "🦜", "birds", [
+        ("Hen", "मुर्गी", "murgi"), ("Duck", "बत्तख", "battakh"), ("Parrot", "तोता", "tota"), ("Peacock", "मोर", "mor"), ("Owl", "उल्लू", "ullu"), ("Swan", "हंस", "hans"),
+        ("Dove", "कबूतर", "kabootar"), ("Bird", "चिड़िया", "chidiya"), ("Butterfly", "तितली", "titli"), ("Bee", "मधुमक्खी", "madhumakkhi"), ("Ant", "चींटी", "cheenti"),
+        ("Spider", "मकड़ी", "makdi"), ("Mosquito", "मच्छर", "machchhar")]),
+    ("फल", "Fruits", "🍎", "fruits", [
+        ("Apple", "सेब", "seb"), ("Banana", "केला", "kela"), ("Mango", "आम", "aam"), ("Grapes", "अंगूर", "angoor"), ("Watermelon", "तरबूज़", "tarbooz"), ("Orange", "संतरा", "santra"),
+        ("Pineapple", "अनानास", "ananaas"), ("Lemon", "नींबू", "neembu"), ("Pear", "नाशपाती", "naashpaati"), ("Coconut", "नारियल", "naariyal"), ("Peach", "आड़ू", "aadoo")]),
+    ("सब्ज़ियाँ", "Vegetables", "🥕", "veg", [
+        ("Carrot", "गाजर", "gaajar"), ("Tomato", "टमाटर", "tamaatar"), ("Potato", "आलू", "aaloo"), ("Onion", "प्याज़", "pyaaz"), ("Brinjal", "बैंगन", "baingan"), ("Corn", "मक्का", "makka"),
+        ("Cucumber", "खीरा", "kheera"), ("Chilli", "मिर्च", "mirch"), ("Garlic", "लहसुन", "lahsun"), ("Peanuts", "मूँगफली", "moongphali")]),
+    ("खाना", "Food", "🍚", "food", [
+        ("Rice", "चावल", "chaawal"), ("Milk", "दूध", "doodh"), ("Egg", "अंडा", "anda"), ("Honey", "शहद", "shahad"), ("Butter", "मक्खन", "makkhan"), ("Tea", "चाय", "chaay"),
+        ("Water", "पानी", "paani"), ("Salt", "नमक", "namak"), ("Cake", "केक", "kek"), ("Ice cream", "आइसक्रीम", "aaiskreem")]),
+    ("फूल और पेड़", "Flowers and trees", "🌸", "flowers", [
+        ("Rose", "गुलाब", "gulaab"), ("Sunflower", "सूरजमुखी", "soorajmukhi"), ("Lotus", "कमल", "kamal"), ("Jasmine", "चमेली", "chameli"), ("Marigold", "गेंदा", "genda"),
+        ("Tree", "पेड़", "ped"), ("Leaf", "पत्ता", "patta"), ("Mountain", "पहाड़", "pahaad")]),
+    ("घर", "At home", "🏠", "home", [
+        ("House", "घर", "ghar"), ("Chair", "कुर्सी", "kursi"), ("Door", "दरवाज़ा", "darwaaza"), ("Fan", "पंखा", "pankha"), ("Clock", "घड़ी", "ghadi"), ("Book", "किताब", "kitaab"),
+        ("Key", "चाबी", "chaabi"), ("Lamp", "दीया", "diya"), ("Umbrella", "छाता", "chhaata"), ("Bucket", "बाल्टी", "baalti"), ("Broom", "झाड़ू", "jhaadu"), ("Soap", "साबुन", "saabun"),
+        ("Bell", "घंटी", "ghanti"), ("Spoon", "चम्मच", "chammach"), ("Window", "खिड़की", "khidki"), ("Candle", "मोमबत्ती", "mombatti"), ("Basket", "टोकरी", "tokri"),
+        ("Scissors", "कैंची", "kainchi")]),
+    ("कपड़े और खिलौने", "Clothes and toys", "🧸", "toys", [
+        ("Shirt", "कमीज़", "kameez"), ("Saree", "साड़ी", "saadi"), ("Shoe", "जूता", "joota"), ("Cap", "टोपी", "topi"), ("Glasses", "चश्मा", "chashma"), ("Crown", "मुकुट", "mukut"),
+        ("Ring", "अंगूठी", "angoothi"), ("Ball", "गेंद", "gend"), ("Balloon", "गुब्बारा", "gubbaara"), ("Kite", "पतंग", "patang"), ("Doll", "गुड़िया", "gudiya")]),
+    ("सवारी", "Going places", "🚌", "travel", [
+        ("Car", "कार", "kaar"), ("Bus", "बस", "bas"), ("Train", "रेलगाड़ी", "relgaadi"), ("Cycle", "साइकिल", "saaikil"), ("Boat", "नाव", "naav"), ("Aeroplane", "हवाई जहाज़", "havaai jahaaz"),
+        ("Ship", "जहाज़", "jahaaz"), ("Tractor", "ट्रैक्टर", "traiktar")]),
+    ("आसमान", "Sky", "🌈", "sky", [
+        ("Sun", "सूरज", "sooraj"), ("Moon", "चाँद", "chaand"), ("Star", "तारा", "taara"), ("Cloud", "बादल", "baadal"), ("Rain", "बारिश", "baarish"), ("Rainbow", "इंद्रधनुष", "indradhanush"),
+        ("Fire", "आग", "aag")]),
+]
