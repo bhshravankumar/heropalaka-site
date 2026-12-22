@@ -3,6 +3,7 @@ letter grid and small words to trace"). Letters are drawn with the phone's own f
 no stroke order is shown for these yet, so nothing wrong is taught. A native speaker should look at each list; mistakes get fixed as they are found.
 
 Each language: key, url slug, name in its own script, English name, colour, dark colour, lang tag, font stack, vowels, consonants, small words.
+Urdu (written right to left) has no vowel/consonant split here: all its letters are one set.
 """
 
 LANGS = [
@@ -26,6 +27,26 @@ LANGS = [
      "অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ",
      "ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য র ল শ ষ স হ ড় ঢ় য় ৎ ং ঃ ঁ",
      [("দুধ", "🥛"), ("মাছ", "🐟"), ("ফুল", "🌸"), ("গাছ", "🌳"), ("কুকুর", "🐕"), ("বিড়াল", "🐈"), ("হাতি", "🐘"), ("বাড়ি", "🏠"), ("আম", "🥭"), ("সূর্য", "☀️")]),
+    ("gu", "gujarati", "ગુજરાતી", "Gujarati", "#7B5CC4", "#533A8F", "gu", '"Noto Sans Gujarati","Gujarati Sangam MN","Shruti",sans-serif',
+     "અ આ ઇ ઈ ઉ ઊ ઋ એ ઐ ઓ ઔ અં અઃ",
+     "ક ખ ગ ઘ ઙ ચ છ જ ઝ ઞ ટ ઠ ડ ઢ ણ ત થ દ ધ ન પ ફ બ ભ મ ય ર લ વ શ ષ સ હ ળ ક્ષ જ્ઞ",
+     [("દૂધ", "🥛"), ("માછલી", "🐟"), ("ફૂલ", "🌸"), ("ઝાડ", "🌳"), ("કૂતરો", "🐕"), ("બિલાડી", "🐈"), ("હાથી", "🐘"), ("ઘર", "🏠"), ("કેરી", "🥭"), ("સૂરજ", "☀️")]),
+    ("pa", "punjabi", "ਪੰਜਾਬੀ", "Punjabi", "#D9822B", "#97561A", "pa", '"Noto Sans Gurmukhi","Gurmukhi Sangam MN","Raavi",sans-serif',
+     "ਅ ਆ ਇ ਈ ਉ ਊ ਏ ਐ ਓ ਔ",
+     "ੳ ਅ ੲ ਸ ਹ ਕ ਖ ਗ ਘ ਙ ਚ ਛ ਜ ਝ ਞ ਟ ਠ ਡ ਢ ਣ ਤ ਥ ਦ ਧ ਨ ਪ ਫ ਬ ਭ ਮ ਯ ਰ ਲ ਵ ੜ",
+     [("ਦੁੱਧ", "🥛"), ("ਮੱਛੀ", "🐟"), ("ਫੁੱਲ", "🌸"), ("ਰੁੱਖ", "🌳"), ("ਕੁੱਤਾ", "🐕"), ("ਬਿੱਲੀ", "🐈"), ("ਹਾਥੀ", "🐘"), ("ਘਰ", "🏠"), ("ਅੰਬ", "🥭"), ("ਸੂਰਜ", "☀️")]),
+    ("or", "odia", "ଓଡ଼ିଆ", "Odia", "#C2457A", "#8A2A54", "or", '"Noto Sans Oriya","Noto Sans Odia","Oriya Sangam MN","Kalinga",sans-serif',
+     "ଅ ଆ ଇ ଈ ଉ ଊ ଋ ଏ ଐ ଓ ଔ",
+     "କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ର ଲ ଳ ଶ ଷ ସ ହ କ୍ଷ ୟ",
+     [("ଦୁଧ", "🥛"), ("ମାଛ", "🐟"), ("ଫୁଲ", "🌸"), ("ଗଛ", "🌳"), ("କୁକୁର", "🐕"), ("ବିରାଡ଼ି", "🐈"), ("ହାତୀ", "🐘"), ("ଘର", "🏠"), ("ଆମ୍ବ", "🥭"), ("ସୂର୍ଯ୍ୟ", "☀️")]),
+    ("as", "assamese", "অসমীয়া", "Assamese", "#3A9AA8", "#236873", "as", '"Noto Sans Bengali","Bangla Sangam MN","Vrinda",sans-serif',
+     "অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ",
+     "ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য ৰ ল ৱ শ ষ স হ ক্ষ ড় ঢ় য় ৎ ং ঃ ঁ",
+     [("গাখীৰ", "🥛"), ("মাছ", "🐟"), ("ফুল", "🌸"), ("গছ", "🌳"), ("কুকুৰ", "🐕"), ("মেকুৰী", "🐈"), ("হাতী", "🐘"), ("ঘৰ", "🏠"), ("আম", "🥭"), ("বেলি", "☀️")]),
+    ("ur", "urdu", "اردو", "Urdu", "#2F8F5B", "#1E623D", "ur", '"Noto Naskh Arabic","Noto Nastaliq Urdu","Geeza Pro",sans-serif',
+     "",
+     "ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ہ ھ ء ی ے",
+     [("دودھ", "🥛"), ("مچھلی", "🐟"), ("پھول", "🌸"), ("درخت", "🌳"), ("کتا", "🐕"), ("بلی", "🐈"), ("ہاتھی", "🐘"), ("گھر", "🏠"), ("آم", "🥭"), ("سورج", "☀️")]),
 ]
 
 # Hindi first words (owner: Hindi gets words with phonetics): English name in bank.py → Hindi, how to say it in English letters

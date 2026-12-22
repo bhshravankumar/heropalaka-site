@@ -16,14 +16,14 @@
   }
   function place() {                      // the biggest size that fits, centred (a small word gets its picture above)
     const t = it().t, top = word() ? Math.min(H * .22, 120) : 0, aw = W * .86, ah = (H - top) * .78;
-    mx.setTransform(1, 0, 0, 1, 0, 0); mx.font = font(100); const m = mx.measureText(t);
+    mx.setTransform(1, 0, 0, 1, 0, 0); mx.font = font(100); mx.direction = D.dir || 'ltr'; const m = mx.measureText(t);
     const w0 = m.width || 1, h0 = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || 100, sz = Math.min(100 * aw / w0, 100 * ah / h0, 420);
     const asc = (m.actualBoundingBoxAscent || 80) * sz / 100, h = h0 * sz / 100;
     box = { t, sz, x: W / 2, y: top + (H - top - h) / 2 + asc, top };
     brush = Math.max(14, sz * .1);
   }
   function measure() {
-    mx.setTransform(r, 0, 0, r, 0, 0); mx.clearRect(0, 0, W, H); mx.font = font(box.sz); mx.textAlign = 'center'; mx.textBaseline = 'alphabetic'; mx.fillStyle = '#000'; mx.fillText(box.t, box.x, box.y);
+    mx.setTransform(r, 0, 0, r, 0, 0); mx.clearRect(0, 0, W, H); mx.font = font(box.sz); mx.textAlign = 'center'; mx.textBaseline = 'alphabetic'; mx.direction = D.dir || 'ltr'; mx.fillStyle = '#000'; mx.fillText(box.t, box.x, box.y);
     const d = mx.getImageData(0, 0, mk.width, mk.height).data; mask = []; const st = Math.max(2, Math.round(3 * r));
     for (let y = 0; y < mk.height; y += st) for (let x = 0; x < mk.width; x += st) if (d[(y * mk.width + x) * 4 + 3] > 128) mask.push(y * mk.width + x);
     total = mask.length || 1;
@@ -33,7 +33,7 @@
   function draw() {
     cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, W, H);
     if (word()) { cx.font = `${Math.min(box.top * .8, 96)}px sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(it().p, W / 2, box.top * .55); }
-    cx.font = font(box.sz); cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
+    cx.font = font(box.sz); cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; cx.direction = D.dir || 'ltr';
     cx.fillStyle = '#E3EEF8'; cx.fillText(box.t, box.x, box.y);
     cx.lineWidth = Math.max(1.5, box.sz / 120); cx.strokeStyle = '#9CC3E2'; cx.setLineDash([6, 6]); cx.strokeText(box.t, box.x, box.y); cx.setLineDash([]);
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(pt, 0, 0);

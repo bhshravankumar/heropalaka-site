@@ -80,15 +80,14 @@ IC = {
 # the kids' page: sections, then (icon or letters, short name, link – none = coming soon, key of its stars, how many, words for the search)
 SECTIONS = [
     ("English", "#4FA3D9", "#2A78AB", [
-        ("lines", "Lines", "/english/tracing/lines/", "lines", 8, "tracing standing sleeping slanting line pattern"), ("curves", "Curves", "/english/tracing/curves/", "curves", 8, "tracing circles zigzag wave pattern"),
         ("A", "ABC", "/english/tracing/capital/", "capital", 26, "capital letters alphabet tracing abcd big"), ("a", "abc", "/english/tracing/small/", "small", 26, "small letters alphabet tracing abcd"),
         ("Aa", "Aa", "/english/tracing/pairs/", "pairs", 52, "capital and small letters together"),
-        ("picture", "Words", "/english/words/", "words", 368, "first words animals birds fruits vegetables flowers vehicles body home clothes toys music sports space planets"), ("colours", "Colours", "/english/colours/", "colours", 10, "colors names sort"), ("🌸", "Flowers", "/english/words/#flowers", "", 0, "flowers rose lotus jasmine marigold sunflower"), ("🪐", "Space", "/english/words/#space", "", 0, "planets grahalu sun moon earth mars jupiter saturn space"),
+        ("picture", "Words", "/english/words/", "words", 368, "first words animals birds fruits vegetables flowers vehicles body home clothes toys music sports space planets"), ("🌸", "Flowers", "/english/words/#flowers", "", 0, "flowers rose lotus jasmine marigold sunflower"), ("🪐", "Space", "/english/words/#space", "", 0, "planets grahalu sun moon earth mars jupiter saturn space"),
         ("🦁", "Animals", "/english/words/#animals", "", 0, "animals wild farm birds sea"), ("🔎", "Word search", "/english/word-search/", "wsearch", 50, "word search find words grid spelling"),
         ("🔠", "Letter grid", "/play/letter-grid/", "lgrid", 50, "letter grid find letters abc 123 telugu"), ("✍️", "My name", "/english/my-name/", "", 0, "write my name tracing peru"), ("sound", "Phonics", "", "", 0, "letter sounds")]),
     ("Numbers", "#4CAF6A", "#2E7F48", [
         ("123", "123", "/numbers/tracing/digits/", "digits", 10, "numbers tracing 0 9"), ("count", "Count", "/numbers/count/", "count", 20, "counting numbers 1 to 20"),
-        ("shapes", "Shapes", "/english/words/#shapes", "", 0, "circle square triangle"), ("shadow", "Shadows", "/play/shadows/", "shadow", 50, "shadow match")]),
+        ("shadow", "Shadows", "/play/shadows/", "shadow", 50, "shadow match")]),
     ("Play", "#E86A7A", "#B8404F", [
         ("find", "Find it", "/play/find/", "find", 60, "find seek hidden pictures letters numbers flowers animals look"), ("paint", "Colouring", "/play/colouring/", "paint", 40, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 40, "jigsaw animals pieces"),
         ("cards", "Memory", "/play/memory/", "memory", 50, "memory game pairs cards"), ("🤔", "Odd one out", "/play/odd-one-out/", "odd", 50, "odd one out different"),
@@ -100,8 +99,14 @@ SECTIONS = [
         ("अ", "अ आ इ", "/hindi/tracing/swar/", "swar", 13, "hindi letters swar vowels tracing akshar"), ("क", "क ख ग", "/hindi/tracing/vyanjan/", "vyanjan", 36, "hindi letters vyanjan consonants tracing"),
         ("picture", "शब्द", "/hindi/words/", "hiwords", 117, "hindi words shabd pictures phonetics animals fruits"), ("🔎", "शब्द खोज", "/hindi/word-search/", "hiws", 50, "hindi word search shabd khoj"),
         ("🔠", "अ grid", "/play/letter-grid/#hi", "", 0, "hindi letter grid find")]),
-    ("Languages", "#13A39A", "#0C6E68", [(L[8].split()[0], L[2], "/%s/" % L[1], "", 0, "%s letters tracing %s alphabet" % (L[3].lower(), L[1])) for L in langs.LANGS]),
+    ("Languages", "#13A39A", "#0C6E68", [("అ", "తెలుగు", "/telugu/", "", 0, "telugu letters"), ("अ", "हिंदी", "/hindi/", "", 0, "hindi letters")] +
+     [((L[8] or L[9]).split()[0], L[2], "/%s/" % L[1], "", 0, "%s letters tracing %s alphabet" % (L[3].lower(), L[1])) for L in langs.LANGS]),
+    ("Basics", "#8E6CD9", "#5E43A6", [
+        ("lines", "Lines", "/english/tracing/lines/", "lines", 8, "tracing standing sleeping slanting line pattern"), ("curves", "Curves", "/english/tracing/curves/", "curves", 8, "tracing circles zigzag wave pattern"),
+        ("colours", "Colours", "/english/colours/", "colours", 10, "colors names sort"), ("shapes", "Shapes", "/english/words/#shapes", "", 0, "circle square triangle")]),
 ]
+# the kids' page, top to bottom (owner, 22 Dec 2026): basics, English, all the other languages in one row, numbers, play
+HOME = [(6, "sun"), (0, "balloon"), (5, "kite"), (1, "fish"), (2, "balloon")]
 
 
 def icon(k):
@@ -250,7 +255,7 @@ def hello():
 
 def home():
     b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
-        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, CATS[n][0], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, ((t, c, d, its), f) in enumerate(zip(SECTIONS, ("sun", "fish", "balloon", "kite", "balloon", "kite")))) + "</div>"
+        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, {x[1]: x[0] for x in CATS}[n], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, f in HOME for t, c, d, its in [SECTIONS[n]]) + "</div>"
     b += '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "HERO Palaka", "url": BASE + "/", "inLanguage": ["en", "te", "hi"]},
         {"@type": "Organization", "name": "HERO Palaka", "url": BASE + "/", "logo": BASE + "/apple-touch-icon.png", "sameAs": [LINKS["channel"]]}]}, ensure_ascii=False)
@@ -698,9 +703,12 @@ CATS = [  # path, section index, page title, description, heading for parents, p
     ("/hindi/", 4, "हिंदी वर्णमाला – Hindi letters for kids: अ आ इ, क ख ग", "बच्चों के लिए हिंदी: स्वर और व्यंजन उंगली से लिखें, अक्षर खोजें। Free Hindi learning games – no ads, no sign-up.",
      "हिंदी सीखें", ["अ से अः तक 13 स्वर और क से ज्ञ तक 36 व्यंजन – पहले अक्षर, फिर खड़ी पाई, आख़िर में शिरोरेखा, जैसे स्कूल में सिखाते हैं।",
      "Trace the Hindi letters with a finger, find them in the letter grid and in Find it."], [("/hindi/letters/", "हर अक्षर कैसे लिखें"), ("/parents/hindi-letters/", "हिंदी कैसे सिखाएँ")]),
-    ("/languages/", 5, "Letters for kids in many languages – Tamil, Kannada, Malayalam, Marathi, Bengali", "Free letter tracing for young children in Tamil, Kannada, Malayalam, Marathi and Bengali: vowels, consonants and small words, traced with a finger. No ads, no sign-up.",
-     "More languages", ["Pick a language, then trace its vowels, its consonants and a few small words with a finger. The letters come from your phone's own font, big and light, and your child paints over them.",
+    ("/languages/", 5, "Letters for kids in 12 languages – Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu", "Free letter tracing for young children in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese and Urdu: letters and small words, traced with a finger. No ads, no sign-up.",
+     "Languages", ["Pick a language, then trace its letters and a few small words with a finger. Telugu and Hindi show the way to write each letter; for the others the letters come from your phone's own font, big and light, and your child paints over them.",
      "More languages are coming. If a letter or word looks wrong in your language, please tell us – we will fix it."], [("/play/letter-grid/", "Letter grid")]),
+    ("/basics/", 6, "First steps to writing – lines, curves, colours and shapes for kids", "Before letters: standing, sleeping and slanting lines, curves and circles, colours and shapes – free first writing games for children aged 2 to 5. No ads, no sign-up.",
+     "Before letters", ["Every letter in every language is made of lines and curves. Children who first trace lines, curves and circles find letters easier.",
+     "Colours and shapes train the eyes: naming, finding and sorting."], [("/english/tracing/lines/", "Lines"), ("/english/tracing/curves/", "Curves")]),
 ]
 
 
@@ -764,7 +772,7 @@ def play_page(path, kind, title, ptitle, desc, extra=None, lang="en"):
     if kind == "lgrid":
         data["te"] = [x["n"] for x in telugu.ACHULU + telugu.HALLULU if len(x["n"]) == 1]
         data["hi"] = [x["n"] for x in hindi.SWAR + hindi.VYANJAN if len(x["n"]) == 1]
-        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"], ["hi", "अ"]] + [[L[0], L[8].split()[0]] for L in langs.LANGS]
+        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"], ["hi", "अ"]] + [[L[0], (L[8] or L[9]).split()[0]] for L in langs.LANGS]
         data["more"] = {L[0]: [c for c in (L[8] + " " + L[9]).split() if len(c) == 1] for L in langs.LANGS}
     modes = "".join('<button type="button" class="ico" data-m="%s" aria-label="%s"><b class="n%d">%s</b></button>' % (k, i, len(i), i) for k, i in data.get("modes", []))
     sh = '<div class="sh" id="pick" hidden>%s<div class="tabs lvls">%s</div></div>' % ('<div class="tabs big">%s</div>' % modes if modes else "",
@@ -809,18 +817,26 @@ def hi_ws_page():
                      extra={"key": "hiws", "hw": hw, "fill": fill}, lang="hi")
 
 
+def lang_parts(L):
+    """a language's tracing sets: vowels, consonants and small words (Urdu: all its letters, and small words)"""
+    vow, con, words = L[8].split(), L[9].split(), L[10]
+    sets = [("vowels", vow), ("consonants", con)] if vow else [("letters", con)]
+    return [(k, " ".join(x[:2]), [{"t": c} for c in x]) for k, x in sets] + [("words", words[0][1] + " " + words[0][0], [{"t": w, "p": e} for w, e in words])]
+
+
 def free_page(L, part):
     """free tracing for the other languages (langs.py): the letter in the phone's font, the child paints over it"""
     code, slug, native, en, _c, _d, tag, font, vow, con, words = L
-    parts = [("vowels", vow.split()[0] + " " + vow.split()[1], [{"t": c} for c in vow.split()]), ("consonants", con.split()[0] + " " + con.split()[1], [{"t": c} for c in con.split()]),
-             ("words", words[0][1] + " " + words[0][0], [{"t": w, "p": e} for w, e in words])]
+    parts = lang_parts(L)
     k = [x[0] for x in parts].index(part)
     _p, label, items = parts[k]
     nxt = "/%s/tracing/%s/" % (slug, parts[k + 1][0]) if k + 1 < len(parts) else "/play/letter-grid/#" + code
     data = {"key": "%s-%s" % (code, part[0]), "lang": tag, "font": font, "items": items}
+    if tag == "ur":
+        data["dir"] = "rtl"
     sh = '<div class="sh" id="pick" hidden><div class="ltr"></div></div>'
     bar = ICB % ("prev", "Back", IC["prev"]) + CUR % IC["up"] + ICB % ("next", "Next", IC["next"]) + ICB % ("again", "Again", IC["again"])
-    what = {"vowels": "vowels", "consonants": "consonants", "words": "small words"}[part]
+    what = {"vowels": "vowels", "consonants": "consonants", "letters": "letters", "words": "small words"}[part]
     return game("/%s/tracing/%s/" % (slug, part), "%s – %s" % (native, label), "%s %s tracing for kids – %s" % (en, what, label),
                 "Trace the %s %s with a finger: big, light letters to paint over, for children aged 3 to 6. Free, no ads, no login." % (en, what),
                 '<canvas id="free" aria-label="Trace with your finger"></canvas>', bar, data, "free", nxt, sh, lang=tag)
@@ -830,17 +846,15 @@ def lang_pages():
     out = {}
     for L in langs.LANGS:
         code, slug, native, en, c, d, tag, font, vow, con, words = L
-        its = [(vow.split()[0], " ".join(vow.split()[:2]), "/%s/tracing/vowels/" % slug, "%s-v" % code, len(vow.split()), ""),
-               (con.split()[0], " ".join(con.split()[:2]), "/%s/tracing/consonants/" % slug, "%s-c" % code, len(con.split()), ""),
-               (words[0][1], words[0][0], "/%s/tracing/words/" % slug, "%s-w" % code, len(words), ""),
-               ("🔠", vow.split()[0] + " grid", "/play/letter-grid/#" + code, "", 0, "")]
-        b = ('<div class="in" lang="%s"><h1 class="cat" style="--k:%s">%s</h1><section style="--k:%s;--kd:%s"><div class="g">%s</div></section>'
-             '<section class="card about" lang="en"><h2>%s for kids</h2><p>Trace the %s vowels, consonants and a few small words with a finger, then find the letters in the letter grid. '
+        its = [(x[2][0].get("p") or x[2][0]["t"], x[1] if k != "words" else words[0][0], "/%s/tracing/%s/" % (slug, k), "%s-%s" % (code, k[0]), len(x[2]), "") for x in lang_parts(L) for k in [x[0]]]
+        its.append(("🔠", (vow or con).split()[0] + " grid", "/play/letter-grid/#" + code, "", 0, ""))
+        b = ('<div class="in" lang="%s"%s><h1 class="cat" style="--k:%s">%s</h1><section style="--k:%s;--kd:%s"><div class="g">%s</div></section>'
+             '<section class="card about" lang="en" dir="ltr"><h2>%s for kids</h2><p>Trace the %s letters and a few small words with a finger, then find the letters in the letter grid. '
              'The letters come from your phone&#39;s own font: big and light, and your child paints over them.</p><p>If a letter or word looks wrong, please tell us – we will fix it.</p>'
-             '<ul><li><a href="/languages/">All languages</a></li></ul></section></div>') % (tag, c, native, c, d, "".join(circle(x) for x in its), en, en)
+             '<ul><li><a href="/languages/">All languages</a></li></ul></section></div>') % (tag, ' dir="rtl"' if tag == "ur" else "", c, native, c, d, "".join(circle(x) for x in its), en, en)
         out["/%s/" % slug] = page("/%s/" % slug, "kids", "%s letters for kids – %s vowels, consonants and words – HERO Palaka" % (en, native),
                                   "Free %s letter tracing for children: vowels, consonants and small words, traced with a finger. No ads, no sign-up." % en, b, lang=tag)
-        for part in ("vowels", "consonants", "words"):
+        for part in [x[0] for x in lang_parts(L)]:
             out["/%s/tracing/%s/" % (slug, part)] = free_page(L, part)
     return out
 
