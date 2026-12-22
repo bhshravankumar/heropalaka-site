@@ -48,7 +48,26 @@
   const fitH = () => { if (!(window.CSS && CSS.supports('height', '100dvh'))) document.body.style.height = window.innerHeight + 'px'; }; fitH(); addEventListener('resize', fitH);
   // the voice speaks the language of the words (owner, 22 Dec 2026: more languages); English otherwise
   const LANGOF = t => /[\u0D80-\u0DFF]/.test(t) ? 'si-LK' : /[\u0B80-\u0BFF]/.test(t) ? 'ta-IN' : /[\u0C80-\u0CFF]/.test(t) ? 'kn-IN' : /[\u0D00-\u0D7F]/.test(t) ? 'ml-IN' : /[\u0980-\u09FF]/.test(t) ? (document.documentElement.lang === 'as' ? 'as-IN' : 'bn-IN') : /[\u0A80-\u0AFF]/.test(t) ? 'gu-IN' : /[\u0A00-\u0A7F]/.test(t) ? 'pa-IN' : /[\u0B00-\u0B7F]/.test(t) ? 'or-IN' : /[\u0600-\u06FF]/.test(t) ? ({ sd: 'sd-IN', ks: 'ks-IN' }[document.documentElement.lang] || 'ur-IN') : /[\u0900-\u097F]/.test(t) ? ({ mr: 'mr-IN', ne: 'ne-NP' }[document.documentElement.lang] || 'hi-IN') : 'en-IN';
-  window.HPSAY = t => { if (!SET.voice || !spoke || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = LANGOF(t); u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} };
+  // our own recorded voice (owner, 22 Dec 2026: "the phone's voice is bad"): Google's voice, made once into small files by voice.yml – nothing is asked of Google
+  // while a child plays. A sentence is said part by part; if a part has no file, the phone's own voice says the rest (silent if it has no voice for that language).
+  const GOOD = ['en-IN', 'hi-IN', 'te-IN', 'ta-IN', 'kn-IN', 'ml-IN', 'mr-IN', 'bn-IN', 'gu-IN', 'pa-IN', 'ur-IN'];
+  const PARTS = t => (String(t).match(/[^!?.\u0964]+[!?.\u0964]*\s*/g) || []).map(s => s.trim().replace(/[!.\u0964]+$/, '').trim()).filter(Boolean);
+  const vkey = async (l, t) => { const b = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(l + '|' + t)); return [...new Uint8Array(b)].slice(0, 6).map(x => x.toString(16).padStart(2, '0')).join(''); };
+  const synth = (t, l) => { if (!('speechSynthesis' in window)) return; try { const vs = speechSynthesis.getVoices(); if (vs.length && !l.startsWith('en') && !vs.some(v => v.lang.toLowerCase().startsWith(l.slice(0, 2)))) return;
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = l; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} };
+  let vtok = 0, va = null;
+  window.HPSPEAK = async (t, lang) => {
+    const k = ++vtok; try { speechSynthesis.cancel(); } catch (_) {} if (va) { va.pause(); va = null; }
+    const ps = PARTS(t).map(p => [lang || LANGOF(p), p]);
+    if (!ps.length || !(window.crypto && crypto.subtle) || !ps.every(([l]) => GOOD.includes(l))) return synth(t, lang || LANGOF(t));
+    for (let i = 0; i < ps.length; i++) {
+      if (k !== vtok) return;
+      const src = '/assets/voice/' + await vkey(ps[i][0], ps[i][1]) + '.mp3';
+      const ok = await new Promise(res => { if (k !== vtok) return res(true); const a = va = new Audio(src); a.onended = () => res(true); a.onerror = () => res(false); a.play().catch(() => res(false)); });
+      if (!ok) { if (k === vtok) synth(ps.slice(i).map(x => x[1]).join('. '), lang || ps[i][0]); return; }
+    }
+  };
+  window.HPSAY = t => { if (!SET.voice || !spoke) return; window.HPSPEAK(t); };
   window.HPTING = (f = 880) => { if (!SET.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .36); } catch (_) {} };
   window.HPGOT = k => PROG[k] || []; window.HPSTAR = (k, i) => { const g = PROG[k] = PROG[k] || []; if (g.includes(i)) return; g.push(i); try { localStorage.setItem('hp-prog', JSON.stringify(PROG)); } catch (_) {} };
   window.HPWELL = () => { const t = ['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)]; window.HPTING(880); setTimeout(() => window.HPTING(1175), 120); window.HPSRAVANI('yay'); const b = $('#burst'); if (!b) return t; b.innerHTML = '';

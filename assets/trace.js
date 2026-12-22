@@ -134,7 +134,7 @@
       if (++t < 90) requestAnimationFrame(f); else c.remove(); })();
   }
   function ding() { if (!SET.sound) return; try { tone(880, 0, .2, .12); tone(1320, .08, .2, .08); } catch (_) {} }
-  function say(t, force) { if (!SET.voice || !('speechSynthesis' in window) || (!voiced && !force)) return; try { const te = (TE || HI) && speechSynthesis.getVoices(); if (te && te.length && !te.some(v => (TE ? /^te/i : /^hi/i).test(v.lang))) return;      // no Telugu voice on this device: better silent than wrong
+  function say(t, force) { if (!SET.voice || (!voiced && !force)) return; if (window.HPSPEAK) { window.HPSPEAK(t, TE ? 'te-IN' : HI ? 'hi-IN' : 'en-IN'); return; } if (!('speechSynthesis' in window)) return; try { const te = (TE || HI) && speechSynthesis.getVoices(); if (te && te.length && !te.some(v => (TE ? /^te/i : /^hi/i).test(v.lang))) return;      // no Telugu voice on this device: better silent than wrong
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = TE ? 'te-IN' : HI ? 'hi-IN' : 'en-IN'; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} }
   function hint(t) { $('#hint').textContent = t; }
   function stopDemo() { if (demo && demo.t) cancelAnimationFrame(demo.t); if (demo) { demo = null; draw(); } }

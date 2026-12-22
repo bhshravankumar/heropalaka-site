@@ -935,6 +935,54 @@ def moved(to):
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>HERO Palaka</title><link rel="canonical" href="%s%s"><meta http-equiv="refresh" content="0;url=%s"></head><body><a href="%s">HERO Palaka</a></body></html>\n' % (BASE, to, to, to)
 
 
+# ───────── our own voice (owner, 22 Dec 2026): every sentence the site says, as (language, text) – voice.yml makes one small sound file for each ─────────
+VOICE_OK = {"ta": "ta-IN", "kn": "kn-IN", "ml": "ml-IN", "mr": "mr-IN", "bn": "bn-IN", "gu": "gu-IN", "pa": "pa-IN", "ur": "ur-IN"}      # Google has a good voice for these
+
+
+def voice_parts(t):
+    """the same cut into parts as site.js PARTS: sentence by sentence, without the full stop or ! at the end"""
+    return [x for x in (re.sub("[!.\u0964]+$", "", p.strip()).strip() for p in re.findall("[^!?.\u0964]+[!?.\u0964]*\\s*", t)) if x]
+
+
+def voice_list():
+    say = set()
+
+    def add(lang, t):
+        for p in voice_parts(t):
+            say.add((lang, p))
+    for x, _b in SETS:
+        lang = {"achulu": "te-IN", "hallulu": "te-IN", "swar": "hi-IN", "vyanjan": "hi-IN"}.get(x[0], "en-IN")
+        for it in x[4]:
+            add(lang, it.get("say", ""))
+    for t in ("Well done!", "Super!", "Great job!", "You did it!", "Find the words. Slide your finger from the first letter to the last."):
+        add("en-IN", t)
+    for _g, _i, _k, its in bank.GROUPS:
+        for w, _e, _c in its:
+            add("en-IN", w)
+            add("en-IN", ("Where are the %s?" if w.endswith("s") else "Where is the %s?") % w.lower())
+            add("en-IN", "Find every " + w.lower())
+    for n, _c, _t in COLOURS:
+        add("en-IN", n)
+        add("en-IN", "Find " + n.lower())
+        add("en-IN", "Put it in the %s bucket" % n.lower())
+    for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+        add("en-IN", "Find every letter " + c)
+        add("en-IN", "Find every small " + c.lower())
+    for d in "0123456789":
+        add("en-IN", "Find every number " + d)
+    for g in hi_word_sets():
+        add("hi-IN", g["n"])
+        for w in g["w"]:
+            add("hi-IN", w["n"])
+            add("hi-IN", w["n"] + " कहाँ है?")
+    for L in langs.LANGS:
+        if L[0] in VOICE_OK:
+            for _k, _l, items in lang_parts(L):
+                for it in items:
+                    add(VOICE_OK[L[0]], it["t"])
+    return sorted(say)
+
+
 def main():
     pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
@@ -953,6 +1001,9 @@ def main():
     with open(os.path.join(HERE, "robots.txt"), "w") as fh:
         fh.write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
     open(os.path.join(HERE, ".nojekyll"), "w").close()
+    os.makedirs(os.path.join(HERE, "voice"), exist_ok=True)
+    with open(os.path.join(HERE, "voice", "list.json"), "w", encoding="utf-8") as fh:
+        json.dump(voice_list(), fh, ensure_ascii=False, indent=0)
     print("✅ %d pages" % len(pages))
 
 
