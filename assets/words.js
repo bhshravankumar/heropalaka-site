@@ -25,7 +25,7 @@
   }
   function q(name) { const t = D.ask2 ? name + D.ask2 : D.ask + (D.key === 'colours' ? name.toLowerCase() : name.toLowerCase() + '?'); ask.innerHTML = '🔊 ' + name; const say = /s$/.test(name) && D.key === 'words' ? t.replace('is', 'are') : t; ask.onclick = () => window.HPSAY(say); $('#hint').textContent = t; window.HPSAY(say); }
   function right(b) { busy = true; b.classList.add('yes'); window.HPSTAR(D.key, base(si) + set().w[cur].i); const w = window.HPWELL(), k = turn; window.HPSAY(set().w[cur].n + '! ' + w); setTimeout(() => { if (k === turn) next(); }, 2000); }
-  function wrong(b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); window.HPSRAVANI('again'); setTimeout(() => !busy && ask.onclick && ask.onclick(), 700); }
+  function wrong(b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); window.HPSRAVANI('again'); setTimeout(() => !busy && ask.onclick && ask.onclick(), 1600); }
   function pick(b, i) { if (busy) return; if (i === cur) right(b); else { window.HPSAY(set().w[i].n); wrong(b); } }
 
   // sorting: drag the thing to its bucket, or just tap the bucket

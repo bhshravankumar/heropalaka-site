@@ -277,3 +277,8 @@ dialog{max-width:calc(100% - 16px)}#lovebox{width:min(360px,calc(100% - 16px));m
 .stage.free{position:relative}#free{position:absolute;inset:0;touch-action:none;cursor:crosshair}
 .pic small.ph{display:block;font-size:13px;font-weight:600;color:#6B7A72;margin-top:1px}
 .lg button{min-width:0;overflow:hidden}.lg.wd button{font-size:min(calc(36vw / var(--n)),32px);font-weight:600}
+/* Sravani's moves (owner, 22 Dec 2026): think (a little tilt) for "try again", a jump when tapped, a dance when a whole set is done */
+.srv.out.th .sv{animation:svth .45s ease-in-out 3}.srv.out.jp .sv{animation:hop .45s ease-out 2}.svbig.dn .sv{animation:svdn .7s ease-in-out 4}
+@keyframes svth{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes svdn{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-10deg) translateY(-6%)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(10deg) translateY(-6%)}}
+@media (prefers-reduced-motion:reduce){.srv.out .sv,.svbig .sv{animation:none!important}}

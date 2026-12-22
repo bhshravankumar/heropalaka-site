@@ -61,7 +61,7 @@
   cv.onpointerup = cv.onpointercancel = () => {
     if (down === null) return; down = null; k++;
     if (!done && covered() >= (D.need || .75)) {
-      done = true; window.HPSTAR(D.key, i); window.HPWELL(); window.HPSAY(it().say || it().t); $('#next2').hidden = false;
+      done = true; window.HPSTAR(D.key, i); const w = window.HPWELL(); window.HPSAY((it().say || it().t) + '! ' + w); $('#next2').hidden = false;
       if (window.HPGOT(D.key).length >= items.length && i === items.length - 1) window.HPDONE(items.length);
     }
   };

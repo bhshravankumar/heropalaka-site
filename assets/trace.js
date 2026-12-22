@@ -112,7 +112,7 @@
   function finish() {
     const g = got(); const fresh = !g.includes(idx); if (fresh) { g.push(idx); try { localStorage.setItem(PK, JSON.stringify(PROG)); } catch (_) {} } stars2();
     if (fresh && g.length === D.items.length) setTimeout(() => { $('#cstars').textContent = '⭐'.repeat(Math.min(D.items.length, 26)); window.HPOTHERS && window.HPOTHERS(); $('#lvdone').showModal(); window.HPSRAVANI('big'); }, 1600);
-    window.HPSRAVANI('yay'); hint('Well done!'); say((TE ? ['భలే!', 'శభాష్!', 'సూపర్!', 'చాలా బాగుంది!'] : HI ? ['शाबाश!', 'बहुत अच्छे!', 'वाह!', 'बढ़िया!'] : ['Well done!', 'Super!', 'Great job!', 'You did it!'])[Math.floor(Math.random() * 4)], true);
+    const line = window.HPLINE ? window.HPLINE('traced') : 'Well done!'; window.HPSRAVANI('yay', line); hint(line); if (window.HPSPEAK) { if (SET.voice) window.HPSPEAK(line, 'en-IN'); } else say(line, true);      // Sravani praises in English, in every language (owner, 22 Dec 2026)
     $('#next2').hidden = false; if (!calm) { stars(); confetti(); }
   }
   let hopT = 0; function hop() { if (calm || hopT) return; let k = 0; hopT = 1; (function f() { lift = Math.abs(Math.sin(k / 24 * Math.PI * 3)) * 5; draw(); if (++k <= 24) requestAnimationFrame(f); else { lift = hopT = 0; draw(); } })(); }      // Hero jumps: start here

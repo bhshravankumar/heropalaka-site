@@ -954,8 +954,11 @@ def voice_list():
         lang = {"achulu": "te-IN", "hallulu": "te-IN", "swar": "hi-IN", "vyanjan": "hi-IN"}.get(x[0], "en-IN")
         for it in x[4]:
             add(lang, it.get("say", ""))
-    for t in ("Well done!", "Super!", "Great job!", "You did it!", "Find the words. Slide your finger from the first letter to the last."):
+    for t in ("Find the words. Slide your finger from the first letter to the last.", "Let's count again"):
         add("en-IN", t)
+    sv = open(os.path.join(HERE, "assets", "site.js"), encoding="utf-8").read()      # Sravani's words, as site.js has them (SV)
+    for line in re.findall(r"'((?:[^'\\]|\\')+)'", sv[sv.index("const SV = "):sv.index("const lastPick")]):
+        add("en-IN", line.replace("\\'", "'"))
     for _g, _i, _k, its in bank.GROUPS:
         for w, _e, _c in its:
             add("en-IN", w)

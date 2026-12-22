@@ -31,14 +31,22 @@
   const calm = () => SET.cheer === false;
   function act(c, ms) { if (calm() || document.hidden) return; srv.classList.add(c); setTimeout(() => srv.classList.remove(c), ms); }
   (function blink() { setTimeout(() => { act('bl', 170); blink(); }, 3500 + Math.random() * 3500); })();
-  setInterval(() => { if (Date.now() - touch > 7000 && !$('.svpop') && !$('dialog[open]')) act('wv', 1700); }, 16000);
-  window.HPSRAVANI = kind => {               // yay: well done · again: try once more · hi: someone tapped her · big: a whole set is done
-    if (calm()) return; const old = $('.svpop'); if (old) old.remove(); clearTimeout(popT); srv.classList.remove('out', 'cp', 'wv');
-    if (kind === 'big') { const b = $('.svbig'); if (b) { b.innerHTML = ''; b.className = 'svbig cp'; b.appendChild(srv.querySelector('svg').cloneNode(true)); } return; }
-    const r = srv.getBoundingClientRect(), w = srv.offsetWidth, left = r.right < innerWidth / 2, t = document.createElement('b'), z = 2.15; t.className = 'svpop' + (left ? ' lf' : ''); t.textContent = { yay: 'Yay!', again: 'Try again!', hi: 'Hi!' }[kind];
+  setInterval(() => { if (Date.now() - touch > 7000 && !$('.svpop') && !$('dialog[open]')) act('wv', 1700);
+    if (!idleSaid && spoke && $('#slate,#free') && Date.now() - touch > 20000 && !$('dialog[open]')) { idleSaid = true; window.HPSRAVANI('idle'); } }, 8000);      // a tracing page, nothing touched for 20 s: once
+  // Sravani's own words (owner, 22 Dec 2026): short, kind, English in every language, never "no", never about YouTube; one at random, not the same twice in a row
+  const SV = window.HPSV = { yay: ['Yay!', 'You did it!', 'Super!', 'Wow, so good!', 'Great job!', 'Well done!'], again: ['Hmm, try again!', 'Almost! One more time!', 'Try again!'],
+    hi: ['Hee hee! That tickles!', 'Hi! Let\'s play!', 'Hello, friend!'], big: ['You finished them all! High five!', 'Hooray! All done!'],
+    traced: ['Beautiful writing!', 'So neat!', 'Lovely writing!', 'What a lovely letter!'], idle: ['Your turn! Trace with your finger.', 'Your turn!'] };
+  const lastPick = {}; window.HPLINE = k => { const a = SV[k], o = a.filter(x => x !== lastPick[k]); return (lastPick[k] = (o.length ? o : a)[Math.floor(Math.random() * (o.length || a.length))]); };
+  let lastSay = 0, idleSaid = false;
+  const svSay = line => { const t0 = Date.now(); setTimeout(() => { if (lastSay <= t0 && SET.voice && spoke) window.HPSPEAK(line); }, 80); };      // only when the game itself says nothing
+  window.HPSRAVANI = (kind, line) => {               // yay: well done · again: try once more · hi: someone tapped her · big: a whole set is done · idle: nothing touched for a while
+    if (calm()) return; line = line || (SV[kind] ? window.HPLINE(kind) : ''); if (line) svSay(line); const old = $('.svpop'); if (old) old.remove(); clearTimeout(popT); srv.classList.remove('out', 'cp', 'wv');
+    if (kind === 'big') { const b = $('.svbig'); if (b) { b.innerHTML = ''; b.className = 'svbig cp dn'; b.appendChild(srv.querySelector('svg').cloneNode(true)); } return; }
+    const r = srv.getBoundingClientRect(), w = srv.offsetWidth, left = r.right < innerWidth / 2, t = document.createElement('b'), z = 2.15; t.className = 'svpop' + (left ? ' lf' : ''); t.textContent = line;
     t.style.top = r.top + 6 + 'px'; t.style[left ? 'left' : 'right'] = (left ? r.left + w * z + 6 : innerWidth - r.right + w * z + 6) + 'px'; document.body.appendChild(t);
-    srv.classList.remove('wv', 'cp'); srv.classList.add('out', kind === 'yay' ? 'cp' : 'wv'); srv.classList.toggle('lf', left);
-    popT = setTimeout(() => { t.remove(); srv.classList.remove('out', 'cp', 'wv'); }, kind === 'yay' ? 2300 : 1500);
+    srv.classList.remove('wv', 'cp', 'th', 'jp'); srv.classList.add('out', ...({ yay: ['cp'], again: ['th'], hi: ['wv', 'jp'], idle: ['wv'] }[kind] || ['wv'])); srv.classList.toggle('lf', left);
+    popT = setTimeout(() => { t.remove(); srv.classList.remove('out', 'cp', 'wv', 'th', 'jp'); }, kind === 'yay' ? 2300 : 1800);
   };
   srv.onclick = () => window.HPSRAVANI('hi');
 
@@ -57,7 +65,7 @@
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = l; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} };
   let vtok = 0, va = null;
   window.HPSPEAK = async (t, lang) => {
-    const k = ++vtok; try { speechSynthesis.cancel(); } catch (_) {} if (va) { va.pause(); va = null; }
+    const k = ++vtok; lastSay = Date.now(); try { speechSynthesis.cancel(); } catch (_) {} if (va) { va.pause(); va = null; }
     const ps = PARTS(t).map(p => [lang || LANGOF(p), p]);
     if (!ps.length || !(window.crypto && crypto.subtle) || !ps.every(([l]) => GOOD.includes(l))) return synth(t, lang || LANGOF(t));
     for (let i = 0; i < ps.length; i++) {
@@ -70,7 +78,7 @@
   window.HPSAY = t => { if (!SET.voice || !spoke) return; window.HPSPEAK(t); };
   window.HPTING = (f = 880) => { if (!SET.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .36); } catch (_) {} };
   window.HPGOT = k => PROG[k] || []; window.HPSTAR = (k, i) => { const g = PROG[k] = PROG[k] || []; if (g.includes(i)) return; g.push(i); try { localStorage.setItem('hp-prog', JSON.stringify(PROG)); } catch (_) {} };
-  window.HPWELL = () => { const t = ['Well done!', 'Super!', 'Great job!', 'You did it!'][Math.floor(Math.random() * 4)]; window.HPTING(880); setTimeout(() => window.HPTING(1175), 120); window.HPSRAVANI('yay'); const b = $('#burst'); if (!b) return t; b.innerHTML = '';
+  window.HPWELL = () => { const t = window.HPLINE('yay'); window.HPTING(880); setTimeout(() => window.HPTING(1175), 120); window.HPSRAVANI('yay', t); const b = $('#burst'); if (!b) return t; b.innerHTML = '';
     for (let i = 0; i < 14; i++) { const s = document.createElement('span'); s.textContent = ['⭐', '🌟', '✨', '🎉'][i % 4]; s.style.setProperty('--x', (Math.random() * 240 - 120) + 'px'); s.style.setProperty('--y', (-Math.random() * 200 - 40) + 'px'); b.appendChild(s); } return t; };
   window.HPFIT = (b, n, max = 170, gap = 10) => { const w = b.clientWidth, h = b.clientHeight; let best = 0, cols = 1; if (!w || !h) return; for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min((w - gap * (c - 1)) / c, (h - gap * (r - 1)) / r, max); if (s > best + .5) { best = s; cols = c; } }
     best = Math.floor(best); b.style.setProperty('--s', best + 'px'); b.style.paddingInline = Math.max(0, Math.floor((w - cols * best - gap * (cols - 1)) / 2) - 1) + 'px'; };
