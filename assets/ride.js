@@ -19,6 +19,8 @@
   function tone(f, t0, d, type = 'square', v = .08) { const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); }
   const horn = () => { if (SET.sound === false) return; try { [0, .22].forEach(t => { tone(392, t, .16, 'square', .06); tone(494, t, .16, 'square', .05); }); } catch (_) {} };
   const pop = () => { if (SET.sound === false) return; try { tone(660, 0, .08, 'triangle', .12); tone(990, .05, .1, 'triangle', .08); } catch (_) {} };
+  const chirp = () => { if (SET.sound === false) return; try { const a = ac(), o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(2400, t0); o.frequency.exponentialRampToValueAtTime(3600, t0 + .08); o.frequency.exponentialRampToValueAtTime(2600, t0 + .16); g.gain.setValueAtTime(.05, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .18); o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + .2); } catch (_) {} };
+  const splash = () => { if (SET.sound === false) return; try { const a = ac(), n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .6, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 2) * .4; const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1200; n.buffer = b; n.connect(f).connect(a.destination); n.start(); } catch (_) {} };
   const whoosh = () => { if (SET.sound === false) return; try { const a = ac(), n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .5, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / x.length) * .25; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; n.buffer = b; n.connect(f).connect(a.destination); n.start(); } catch (_) {} };
 
   // ── the car: Palaka on wheels, Sravani at the wheel ──
@@ -80,7 +82,7 @@
   }
 
   // ── the ride ──
-  let car, world, busy = false, misses = 0, turn = 0;
+  let car, world, busy = false, misses = 0, turn = 0, active = 0;      // active: the ride the questions belong to; an older ride that is still waiting stops quietly
   const go = on => { st.classList.toggle('go', on); };
   const face = c => { car.classList.remove('happy', 'oops', 'look'); if (c) car.classList.add(c); };
   async function ride(n) {
@@ -107,10 +109,12 @@
     window.HPSRAVANI && window.HPSRAVANI('big'); window.HPCHEER && window.HPCHEER(); say([R(['We made it!', 'You got a sticker!', 'Yay! We made it!']), 'en-IN']);
     $('#again').onclick = () => ride(n); $('#next').onclick = () => (n + 1 < LEVELS ? ride(n + 1) : map());
   }
-  function ask(html, ...voice) { const a = $('#rask'); a.hidden = false; a.innerHTML = html; a.onclick = () => say(...voice); say(...voice); }
+  const dead = () => active !== turn, never = () => new Promise(() => {});
+  function ask(html, ...voice) { if (dead()) return; const a = $('#rask'); a.hidden = false; a.innerHTML = html; a.onclick = () => say(...voice); say(...voice); }
   function right(t) { pop(); face('happy'); if (window.HPWELL) { const w = window.HPWELL(); if (w) say([w, 'en-IN']); } return wait(t || 900); }
   function wrong(b) { misses++; face('oops'); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } window.HPSRAVANI && window.HPSRAVANI('again'); setTimeout(() => face('look'), 900); }
   function answers(opts, render, ok) {     // big buttons in a row; resolves when the right one is tapped
+    if (dead()) return never();
     return new Promise(res => { const A = $('#ans'); A.innerHTML = opts.map((o, i) => `<button type="button" data-i="${i}">${render(o)}</button>`).join('');
       A.querySelectorAll('button').forEach(b => b.onclick = () => { if (busy) return; const o = opts[+b.dataset.i]; if (ok(o)) { busy = true; b.classList.add('yes'); right().then(() => { A.innerHTML = ''; busy = false; res(); }); } else wrong(b); }); });
   }
@@ -119,16 +123,41 @@
   const lfont = () => (S.lang === 'te' ? ' te' : '');
 
   async function stop(kind, b, my) {
+    active = my;
     const O = $('#obs'); O.className = 'obs k-' + kind; O.innerHTML = ''; go(true); face('');
     await wait(700); if (my !== turn) return;
     O.innerHTML = OBS[kind] ? OBS[kind](b) : ''; O.classList.add('in'); await wait(1300); go(false); face('look'); if (my !== turn) return;
+    O.classList.add('show'); if (INTRO[kind]) await INTRO[kind](O); else await wait(700); if (my !== turn) return;
+    st.classList.add('focus'); helpOn(kind);
     await TASK[kind](b, O);
-    $('#rask').hidden = true; face('happy'); if (OUT[kind]) await OUT[kind](O); O.classList.add('away'); whoosh(); go(true); await wait(900); O.className = 'obs'; O.innerHTML = '';
+    helpOff(); st.classList.remove('focus'); $('#rask').hidden = true; face('happy'); if (OUT[kind]) await OUT[kind](O); O.classList.add('away'); whoosh(); go(true); await wait(900); O.className = 'obs'; O.innerHTML = '';
   }
+  // ── a short show before each question, so the child sees what is on the road ──
+  const INTRO = {
+    count: () => wait(100), minus: () => wait(100),      // the birds land in the task itself
+    trace: async O => { const g = O.querySelector('.gap'); g.classList.add('break'); await wait(500); splash(); await wait(700); },
+    find: () => wait(1100), colour: () => wait(900), shape: () => wait(900), plus: () => wait(900), order: () => wait(700), abc: () => wait(700), first: () => wait(800), pattern: () => wait(700)
+  };
+  async function landBirds(O) {            // the birds fly in, one by one, and sit on the wire
+    const box = O.querySelector('.birds'); box.dataset.wait = '1';
+    for (let i = 0; i < 40 && !box.children.length; i++) await wait(50);
+    const bs = [...box.children]; bs.forEach(x => x.classList.add('air'));
+    for (const x of bs) { await wait(calm ? 30 : 260); if (dead()) return never(); x.classList.remove('air'); x.classList.add('land'); chirp(); }
+    await wait(500);
+  }
+  // the helping hand: after 6 s with nothing touched, it shows where to play (never the answer itself) and the question is said again
+  let helpT = 0, lastTouch = 0; addEventListener('pointerdown', () => { lastTouch = Date.now(); hand(null); }, true);
+  function hand(at, path) { let h = $('#hand'); if (!at) { if (h) h.remove(); return; } if (!h) { st.insertAdjacentHTML('beforeend', '<i class="hand" id="hand">👆</i>'); h = $('#hand'); }
+    const s = st.getBoundingClientRect(); if (path) { h.className = 'hand trace'; let i = 0; const go2 = () => { if (!$('#hand') || i >= path.length) return; const p = path[i++]; h.style.left = (p[0] - s.left) + 'px'; h.style.top = (p[1] - s.top) + 'px'; requestAnimationFrame(() => setTimeout(go2, 70)); }; go2(); return; }
+    const r = at.getBoundingClientRect(); h.className = 'hand tap'; h.style.left = (r.left + r.width / 2 - s.left) + 'px'; h.style.top = (r.top + r.height * .55 - s.top) + 'px'; }
+  function helpOn(kind) { lastTouch = Date.now(); clearInterval(helpT); helpT = setInterval(() => { if (busy || Date.now() - lastTouch < 6000) return; lastTouch = Date.now();
+      const a = $('#rask'); if (a && !a.hidden) a.onclick && a.onclick();
+      if (kind === 'trace' && window.rideTracePts) hand(1, window.rideTracePts()); else hand($('#ans button:not([disabled])') ? $('#ans') : $('#obs .bal, #obs .tl') || $('#obs')); }, 1000); }
+  function helpOff() { clearInterval(helpT); hand(null); }
   // what stands on the road before the question
   const OBS = {
-    find: () => '<div class="bal"></div>', count: () => '<div class="birds"></div>', minus: () => '<div class="birds"></div>', colour: () => '<div class="tl"></div>',
-    trace: () => '<div class="gap"><i class="water"></i></div>', shape: () => '<div class="tun"></div>', plus: () => '<div class="stall"></div>', order: () => '<div class="hang"></div>',
+    find: () => '<div class="bal"></div>', count: () => '<div class="wire"></div><div class="birds"></div>', minus: () => '<div class="wire"></div><div class="birds"></div>', colour: () => '<div class="tl"></div>',
+    trace: () => '<div class="gap"><i class="water"></i><i class="brk b1"></i><i class="brk b2"></i><i class="drop"></i></div>', shape: () => '<div class="tun"></div>', plus: () => '<div class="stall"></div>', order: () => '<div class="hang"></div>',
     pattern: () => '<div class="rail"><i class="gate"></i></div>', abc: () => '<div class="river"></div>', first: () => '<div class="board"></div>'
   };
   const OUT = {
@@ -144,12 +173,12 @@
       ask(`<b class="big${lfont()}">${c}</b>`, ['Find', 'en-IN'], [c, L().voice]);
       return new Promise(res => box.querySelectorAll('button').forEach(bt => bt.onclick = () => { if (busy) return; if (opts[+bt.dataset.x] === c) { busy = true; bt.classList.add('popd'); right().then(() => { busy = false; res(); }); } else { wrong(bt); say([opts[+bt.dataset.x], L().voice]); } })); },
     // 🐦 birds on the road: how many?
-    count(b, O) { const n = 1 + Math.floor(Math.random() * Math.min(3 + 2 * b, 10)); O.querySelector('.birds').innerHTML = [...Array(n)].map((_, i) => `<i class="bird" style="--d:${i * .08}s">🐦</i>`).join('');
+    async count(b, O) { const n = 1 + Math.floor(Math.random() * Math.min(3 + 2 * b, 10)); const box = O.querySelector('.birds'); box.innerHTML = [...Array(n)].map((_, i) => `<i class="bird" style="--d:${i * .17}s">🐦</i>`).join(''); await landBirds(O);
       ask('<span>🐦 ?</span>', ['How many birds?', 'en-IN']); return answers(nums(n, 2, 1), x => `<b>${x}</b>`, x => x === n); },
     // ➖ some birds fly away: how many are left?
     async minus(b, O) { const top = Math.min(5 + 5 * b, 20), n = 2 + Math.floor(Math.random() * (Math.min(top, 10) - 1)), k = 1 + Math.floor(Math.random() * (n - 1)), box = O.querySelector('.birds');
-      box.innerHTML = [...Array(n)].map((_, i) => `<i class="bird${i < k ? ' off' : ''}">🐦</i>`).join(''); say([NUM(n) + ' birds!', 'en-IN']); await wait(1600);
-      box.querySelectorAll('.off').forEach(x => x.classList.add('fly')); say([NUM(k) + (k === 1 ? ' bird flies away!' : ' birds fly away!'), 'en-IN']); await wait(1800);
+      box.innerHTML = [...Array(n)].map((_, i) => `<i class="bird${i < k ? ' off' : ''}" style="--d:${i * .17}s">🐦</i>`).join(''); await landBirds(O); say([NUM(n) + ' birds!', 'en-IN']); await wait(1600);
+      if (dead()) return never(); box.querySelectorAll('.off').forEach(x => x.classList.add('fly')); say([NUM(k) + (k === 1 ? ' bird flies away!' : ' birds fly away!'), 'en-IN']); await wait(1800);
       ask(`<span>${n} − ${k} = ?</span>`, ['How many are left?', 'en-IN']); return answers(nums(n - k, 2, 0), x => `<b>${x}</b>`, x => x === n - k); },
     // 🍎 fruit stall: a + b
     plus(b, O) { const top = Math.min(5 + 5 * b, 20), x = 1 + Math.floor(Math.random() * Math.min(top - 1, 9)), y = 1 + Math.floor(Math.random() * Math.min(top - x, 9)), f = R(['🍎', '🥭', '🍌', '🍊', '🍓']);
@@ -181,15 +210,20 @@
       O.querySelector('.board').innerHTML = `<span>${w[1]}</span>`; ask(`<span>${w[1]}</span>`, [w[0], L().voice], ['Which letter does it start with?', 'en-IN']);
       return answers(shuf([c, ...others]), x => `<b class="${lfont()}">${x}</b>`, x => x === c); },
     // 🌉 a broken bridge: trace the line to build it
-    trace(b, O) { const P = D.paths[Math.min(b + Math.floor(Math.random() * 2), D.paths.length - 1)];
-      const g = O.querySelector('.gap'); g.insertAdjacentHTML('beforeend', `<svg class="tr" viewBox="0 0 200 100"><path class="guide" d="${P}"/><path class="done" d="${P}" pathLength="1"/><circle class="go" r="9"/></svg>`);
-      ask('<span>✍️</span>', ['Trace the line to build the bridge!', 'en-IN']);
-      const svg = g.querySelector('svg'), pth = svg.querySelector('.guide'), dn = svg.querySelector('.done'), dot = svg.querySelector('.go'), Ln = pth.getTotalLength(), N = 40, pts = [...Array(N + 1).keys()].map(i => pth.getPointAtLength(Ln * i / N));
-      let at = 0, down = false; const show = () => { dn.style.strokeDasharray = `${at / N} 1`; const p = pts[at]; dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); }; show();
-      const loc = e => { const m = svg.getScreenCTM().inverse(), q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(m); };
-      return new Promise(res => { svg.onpointerdown = e => { down = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {} svg.onpointermove(e); };
-        svg.onpointermove = e => { if (!down || busy) return; const q = loc(e); for (let j = at + 1; j <= Math.min(N, at + 4); j++) { if (Math.hypot(pts[j].x - q.x, pts[j].y - q.y) < 22) at = j; } show();
-          if (at >= N) { busy = true; down = false; g.classList.add('built'); right(1100).then(() => { busy = false; res(); }); } };
+    async trace(b, O) { const P = D.paths[Math.min(b + Math.floor(Math.random() * 2), D.paths.length - 1)], N = 30;
+      const g = O.querySelector('.gap'); g.insertAdjacentHTML('beforeend', `<svg class="tr" viewBox="0 0 200 100"><path class="guide" d="${P}"/><g class="planks"></g><circle class="go" r="9"/><text class="end" font-size="18">➡️</text></svg>`);
+      const svg = g.querySelector('svg'), pth = svg.querySelector('.guide'), dot = svg.querySelector('.go'), Ln = pth.getTotalLength(), pts = [...Array(N + 1).keys()].map(i => pth.getPointAtLength(Ln * i / N));
+      const pk = svg.querySelector('.planks'); pk.innerHTML = pts.slice(1).map((p, i) => { const q = pts[i], a = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI; return `<rect x="${(p.x + q.x) / 2 - 3.6}" y="${(p.y + q.y) / 2 - 9}" width="7.2" height="18" rx="2" transform="rotate(${a} ${(p.x + q.x) / 2} ${(p.y + q.y) / 2})"/>`; }).join('');
+      const e = pts[N]; svg.querySelector('.end').setAttribute('x', e.x + 4); svg.querySelector('.end').setAttribute('y', e.y + 6);
+      const scr = () => { const m = svg.getScreenCTM(); return pts.map(p => { const r = svg.createSVGPoint(); r.x = p.x; r.y = p.y; const q = r.matrixTransform(m); return [q.x, q.y]; }); };
+      window.rideTracePts = scr;
+      let at = 0, down = false; const show = () => { pk.querySelectorAll('rect').forEach((r, i) => r.classList.toggle('on', i < at)); const p = pts[at]; dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); }; show();
+      // first, the hand shows the way once, slowly
+      ask('<span>✍️</span>', ['Trace the line to build the bridge!', 'en-IN']); await wait(400); if (dead()) return never(); hand(1, scr()); await wait(N * 75 + 700); if (dead()) return never(); hand(null); say(['Your turn!', 'en-IN']); lastTouch = Date.now();
+      const loc = ev => { const m = svg.getScreenCTM().inverse(), q = svg.createSVGPoint(); q.x = ev.clientX; q.y = ev.clientY; return q.matrixTransform(m); };
+      return new Promise(res => { svg.onpointerdown = ev => { down = true; try { svg.setPointerCapture(ev.pointerId); } catch (_) {} svg.onpointermove(ev); };
+        svg.onpointermove = ev => { if (!down || busy) return; const q = loc(ev), was = at; for (let j = at + 1; j <= Math.min(N, at + 4); j++) { if (Math.hypot(pts[j].x - q.x, pts[j].y - q.y) < 24) at = j; } if (at > was && at % 5 === 0) pop(); show();
+          if (at >= N) { busy = true; down = false; g.classList.add('built'); window.rideTracePts = null; right(1100).then(() => { busy = false; res(); }); } };
         svg.onpointerup = svg.onpointercancel = () => { down = false; }; }); }
   };
 
