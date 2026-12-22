@@ -297,11 +297,38 @@
 ],
 [
 "en-IN",
-"All done"
+"Again",
+"Again!"
 ],
 [
 "en-IN",
-"Almost"
+"Again and again",
+"Again and again!"
+],
+[
+"en-IN",
+"Again, again",
+"Again, again!"
+],
+[
+"en-IN",
+"All done",
+"All done!"
+],
+[
+"en-IN",
+"Almost",
+"Almost!"
+],
+[
+"en-IN",
+"Amazing",
+"Amazing!"
+],
+[
+"en-IN",
+"Amazing again",
+"Amazing again!"
 ],
 [
 "en-IN",
@@ -309,7 +336,17 @@
 ],
 [
 "en-IN",
+"And again",
+"And again!"
+],
+[
+"en-IN",
 "Angry"
+],
+[
+"en-IN",
+"Another one",
+"Another one!"
 ],
 [
 "en-IN",
@@ -338,6 +375,11 @@
 [
 "en-IN",
 "Avocado"
+],
+[
+"en-IN",
+"Awesome",
+"Awesome!"
 ],
 [
 "en-IN",
@@ -421,10 +463,6 @@
 ],
 [
 "en-IN",
-"Beautiful writing"
-],
-[
-"en-IN",
 "Beaver"
 ],
 [
@@ -442,6 +480,16 @@
 [
 "en-IN",
 "Bell"
+],
+[
+"en-IN",
+"Big clap for you",
+"Big clap for you!"
+],
+[
+"en-IN",
+"Big wow",
+"Big wow!"
 ],
 [
 "en-IN",
@@ -485,6 +533,11 @@
 ],
 [
 "en-IN",
+"Boo",
+"Boo!"
+],
+[
+"en-IN",
 "Book"
 ],
 [
@@ -513,6 +566,11 @@
 ],
 [
 "en-IN",
+"Bravo",
+"Bravo!"
+],
+[
+"en-IN",
 "Bread"
 ],
 [
@@ -522,6 +580,11 @@
 [
 "en-IN",
 "Bridge"
+],
+[
+"en-IN",
+"Brilliant",
+"Brilliant!"
 ],
 [
 "en-IN",
@@ -598,6 +661,11 @@
 [
 "en-IN",
 "Camel"
+],
+[
+"en-IN",
+"Can't stop you",
+"Can't stop you!"
 ],
 [
 "en-IN",
@@ -749,7 +817,17 @@
 ],
 [
 "en-IN",
+"Celebrate",
+"Celebrate!"
+],
+[
+"en-IN",
 "Chair"
+],
+[
+"en-IN",
+"Champion",
+"Champion!"
 ],
 [
 "en-IN",
@@ -797,7 +875,17 @@
 ],
 [
 "en-IN",
+"Clever you",
+"Clever you!"
+],
+[
+"en-IN",
 "Clock"
+],
+[
+"en-IN",
+"Close",
+"Close!"
 ],
 [
 "en-IN",
@@ -821,6 +909,11 @@
 ],
 [
 "en-IN",
+"Come on",
+"Come on!"
+],
+[
+"en-IN",
 "Comet"
 ],
 [
@@ -837,11 +930,17 @@
 ],
 [
 "en-IN",
-"Cool"
+"Cool",
+"Cool!"
 ],
 [
 "en-IN",
 "Corn"
+],
+[
+"en-IN",
+"Correct",
+"Correct!"
 ],
 [
 "en-IN",
@@ -1037,6 +1136,16 @@
 ],
 [
 "en-IN",
+"Exactly",
+"Exactly!"
+],
+[
+"en-IN",
+"Excellent",
+"Excellent!"
+],
+[
+"en-IN",
 "Eyes"
 ],
 [
@@ -1049,11 +1158,26 @@
 ],
 [
 "en-IN",
+"Fabulous",
+"Fabulous!"
+],
+[
+"en-IN",
 "Factory"
 ],
 [
 "en-IN",
 "Fan"
+],
+[
+"en-IN",
+"Fantastic",
+"Fantastic!"
+],
+[
+"en-IN",
+"Fantastic job",
+"Fantastic job!"
 ],
 [
 "en-IN",
@@ -3345,6 +3469,11 @@
 ],
 [
 "en-IN",
+"Finished",
+"Finished!"
+],
+[
+"en-IN",
 "Fire"
 ],
 [
@@ -3358,6 +3487,11 @@
 [
 "en-IN",
 "Fireworks"
+],
+[
+"en-IN",
+"First try",
+"First try!"
 ],
 [
 "en-IN",
@@ -3401,6 +3535,11 @@
 ],
 [
 "en-IN",
+"Found it",
+"Found it!"
+],
+[
+"en-IN",
 "Fountain"
 ],
 [
@@ -3429,6 +3568,11 @@
 ],
 [
 "en-IN",
+"Full marks",
+"Full marks!"
+],
+[
+"en-IN",
 "Full moon"
 ],
 [
@@ -3450,6 +3594,16 @@
 [
 "en-IN",
 "Gear"
+],
+[
+"en-IN",
+"Genius",
+"Genius!"
+],
+[
+"en-IN",
+"Getting better",
+"Getting better!"
 ],
 [
 "en-IN",
@@ -3477,7 +3631,17 @@
 ],
 [
 "en-IN",
+"Go on",
+"Go on!"
+],
+[
+"en-IN",
 "Goat"
+],
+[
+"en-IN",
+"Gold star",
+"Gold star!"
 ],
 [
 "en-IN",
@@ -3485,7 +3649,67 @@
 ],
 [
 "en-IN",
+"Good",
+"Good!"
+],
+[
+"en-IN",
+"Good effort",
+"Good effort!"
+],
+[
+"en-IN",
+"Good eyes",
+"Good eyes!"
+],
+[
+"en-IN",
+"Good going",
+"Good going!"
+],
+[
+"en-IN",
+"Good job",
+"Good job!"
+],
+[
+"en-IN",
+"Good one",
+"Good one!"
+],
+[
+"en-IN",
+"Good thinking",
+"Good thinking!"
+],
+[
+"en-IN",
+"Good to see you",
+"Good to see you!"
+],
+[
+"en-IN",
+"Good work",
+"Good work!"
+],
+[
+"en-IN",
+"Good, good",
+"Good, good!"
+],
+[
+"en-IN",
 "Gorilla"
+],
+[
+"en-IN",
+"Got it",
+"Got it!"
+],
+[
+"en-IN",
+"Grand finish",
+"Grand finish!"
 ],
 [
 "en-IN",
@@ -3493,7 +3717,23 @@
 ],
 [
 "en-IN",
-"Great job"
+"Great",
+"Great!"
+],
+[
+"en-IN",
+"Great going",
+"Great going!"
+],
+[
+"en-IN",
+"Great job",
+"Great job!"
+],
+[
+"en-IN",
+"Great work",
+"Great work!"
 ],
 [
 "en-IN",
@@ -3545,6 +3785,11 @@
 ],
 [
 "en-IN",
+"Have another go",
+"Have another go!"
+],
+[
+"en-IN",
 "Headphones"
 ],
 [
@@ -3557,15 +3802,22 @@
 ],
 [
 "en-IN",
-"Hee hee"
-],
-[
-"en-IN",
 "Helicopter"
 ],
 [
 "en-IN",
-"Hello, friend"
+"Hello",
+"Hello!"
+],
+[
+"en-IN",
+"Hello hello",
+"Hello hello!"
+],
+[
+"en-IN",
+"Hello, buddy",
+"Hello, buddy!"
 ],
 [
 "en-IN",
@@ -3581,11 +3833,37 @@
 ],
 [
 "en-IN",
+"Hero",
+"Hero!"
+],
+[
+"en-IN",
 "Hexagon"
 ],
 [
 "en-IN",
-"Hi"
+"Hey",
+"Hey!"
+],
+[
+"en-IN",
+"Hey there",
+"Hey there!"
+],
+[
+"en-IN",
+"Hi",
+"Hi!"
+],
+[
+"en-IN",
+"Hi friend",
+"Hi friend!"
+],
+[
+"en-IN",
+"Hi hi",
+"Hi hi!"
 ],
 [
 "en-IN",
@@ -3593,7 +3871,8 @@
 ],
 [
 "en-IN",
-"High five"
+"High five",
+"High five!"
 ],
 [
 "en-IN",
@@ -3605,7 +3884,12 @@
 ],
 [
 "en-IN",
-"Hmm, try again"
+"Hmm",
+"Hmm!"
+],
+[
+"en-IN",
+"Hmm, which one?"
 ],
 [
 "en-IN",
@@ -3613,7 +3897,8 @@
 ],
 [
 "en-IN",
-"Hooray"
+"Hooray",
+"Hooray!"
 ],
 [
 "en-IN",
@@ -3641,6 +3926,11 @@
 ],
 [
 "en-IN",
+"Hurray",
+"Hurray!"
+],
+[
+"en-IN",
 "Hut"
 ],
 [
@@ -3653,11 +3943,31 @@
 ],
 [
 "en-IN",
+"I'm here",
+"I'm here!"
+],
+[
+"en-IN",
+"I'm waiting",
+"I'm waiting!"
+],
+[
+"en-IN",
 "Ice cream"
 ],
 [
 "en-IN",
 "Idli"
+],
+[
+"en-IN",
+"In one go",
+"In one go!"
+],
+[
+"en-IN",
+"Incredible",
+"Incredible!"
 ],
 [
 "en-IN",
@@ -3706,6 +4016,16 @@
 [
 "en-IN",
 "Kangaroo"
+],
+[
+"en-IN",
+"Keep going",
+"Keep going!"
+],
+[
+"en-IN",
+"Keep it up",
+"Keep it up!"
 ],
 [
 "en-IN",
@@ -3797,7 +4117,28 @@
 ],
 [
 "en-IN",
-"Let's play"
+"Let's go",
+"Let's go!"
+],
+[
+"en-IN",
+"Let's have fun",
+"Let's have fun!"
+],
+[
+"en-IN",
+"Let's play",
+"Let's play!"
+],
+[
+"en-IN",
+"Let's see",
+"Let's see!"
+],
+[
+"en-IN",
+"Let's try again",
+"Let's try again!"
 ],
 [
 "en-IN",
@@ -3806,6 +4147,16 @@
 [
 "en-IN",
 "Light bulb"
+],
+[
+"en-IN",
+"Lightning fast",
+"Lightning fast!"
+],
+[
+"en-IN",
+"Like a pro",
+"Like a pro!"
 ],
 [
 "en-IN",
@@ -3841,6 +4192,21 @@
 ],
 [
 "en-IN",
+"Look again",
+"Look again!"
+],
+[
+"en-IN",
+"Look at you go",
+"Look at you go!"
+],
+[
+"en-IN",
+"Look carefully",
+"Look carefully!"
+],
+[
+"en-IN",
 "Lorry"
 ],
 [
@@ -3853,7 +4219,8 @@
 ],
 [
 "en-IN",
-"Lovely writing"
+"Lovely",
+"Lovely!"
 ],
 [
 "en-IN",
@@ -3865,11 +4232,21 @@
 ],
 [
 "en-IN",
+"Magic",
+"Magic!"
+],
+[
+"en-IN",
 "Magic hat"
 ],
 [
 "en-IN",
 "Magnet"
+],
+[
+"en-IN",
+"Magnificent",
+"Magnificent!"
 ],
 [
 "en-IN",
@@ -3893,11 +4270,21 @@
 ],
 [
 "en-IN",
+"Marvellous",
+"Marvellous!"
+],
+[
+"en-IN",
 "Mechanic"
 ],
 [
 "en-IN",
 "Medal"
+],
+[
+"en-IN",
+"Mega",
+"Mega!"
 ],
 [
 "en-IN",
@@ -3941,6 +4328,11 @@
 ],
 [
 "en-IN",
+"More, more",
+"More, more!"
+],
+[
+"en-IN",
 "Mosquito"
 ],
 [
@@ -3961,6 +4353,11 @@
 ],
 [
 "en-IN",
+"Much better",
+"Much better!"
+],
+[
+"en-IN",
 "Mushroom"
 ],
 [
@@ -3977,6 +4374,26 @@
 ],
 [
 "en-IN",
+"Nailed it",
+"Nailed it!"
+],
+[
+"en-IN",
+"Namaste",
+"Namaste!"
+],
+[
+"en-IN",
+"Nearly",
+"Nearly!"
+],
+[
+"en-IN",
+"Neat",
+"Neat!"
+],
+[
+"en-IN",
 "Neptune"
 ],
 [
@@ -3985,7 +4402,37 @@
 ],
 [
 "en-IN",
+"Nice",
+"Nice!"
+],
+[
+"en-IN",
+"Nice one",
+"Nice one!"
+],
+[
+"en-IN",
+"Nice work",
+"Nice work!"
+],
+[
+"en-IN",
+"Nicely done",
+"Nicely done!"
+],
+[
+"en-IN",
+"Non-stop",
+"Non-stop!"
+],
+[
+"en-IN",
 "Nose"
+],
+[
+"en-IN",
+"Not quite",
+"Not quite!"
 ],
 [
 "en-IN",
@@ -4005,11 +4452,42 @@
 ],
 [
 "en-IN",
-"One more time"
+"Oh wow",
+"Oh wow!"
+],
+[
+"en-IN",
+"Oh, almost",
+"Oh, almost!"
+],
+[
+"en-IN",
+"Okay",
+"Okay!"
+],
+[
+"en-IN",
+"On a roll",
+"On a roll!"
+],
+[
+"en-IN",
+"One more time",
+"One more time!"
+],
+[
+"en-IN",
+"One more try",
+"One more try!"
 ],
 [
 "en-IN",
 "Onion"
+],
+[
+"en-IN",
+"Oops",
+"Oops!"
 ],
 [
 "en-IN",
@@ -4018,6 +4496,11 @@
 [
 "en-IN",
 "Otter"
+],
+[
+"en-IN",
+"Outstanding",
+"Outstanding!"
 ],
 [
 "en-IN",
@@ -4097,6 +4580,11 @@
 ],
 [
 "en-IN",
+"Party time",
+"Party time!"
+],
+[
+"en-IN",
 "Peach"
 ],
 [
@@ -4113,6 +4601,11 @@
 ],
 [
 "en-IN",
+"Peekaboo",
+"Peekaboo!"
+],
+[
+"en-IN",
 "Pen"
 ],
 [
@@ -4122,6 +4615,16 @@
 [
 "en-IN",
 "Penguin"
+],
+[
+"en-IN",
+"Perfect",
+"Perfect!"
+],
+[
+"en-IN",
+"Perfect match",
+"Perfect match!"
 ],
 [
 "en-IN",
@@ -4178,6 +4681,11 @@
 [
 "en-IN",
 "Plate of rice"
+],
+[
+"en-IN",
+"Play with me",
+"Play with me!"
 ],
 [
 "en-IN",
@@ -4329,6 +4837,10 @@
 ],
 [
 "en-IN",
+"Ready?"
+],
+[
+"en-IN",
 "Rectangle"
 ],
 [
@@ -4349,6 +4861,11 @@
 ],
 [
 "en-IN",
+"Right",
+"Right!"
+],
+[
+"en-IN",
 "Right curve"
 ],
 [
@@ -4362,6 +4879,11 @@
 [
 "en-IN",
 "Rock"
+],
+[
+"en-IN",
+"Rock star",
+"Rock star!"
 ],
 [
 "en-IN",
@@ -4473,7 +4995,16 @@
 ],
 [
 "en-IN",
+"Sensational",
+"Sensational!"
+],
+[
+"en-IN",
 "Set square"
+],
+[
+"en-IN",
+"Shall we?"
 ],
 [
 "en-IN",
@@ -4486,6 +5017,11 @@
 [
 "en-IN",
 "Shell"
+],
+[
+"en-IN",
+"Shining star",
+"Shining star!"
 ],
 [
 "en-IN",
@@ -4677,6 +5213,11 @@
 ],
 [
 "en-IN",
+"Smart",
+"Smart!"
+],
+[
+"en-IN",
 "Snail"
 ],
 [
@@ -4693,7 +5234,28 @@
 ],
 [
 "en-IN",
-"So neat"
+"So close",
+"So close!"
+],
+[
+"en-IN",
+"So good",
+"So good!"
+],
+[
+"en-IN",
+"So many",
+"So many!"
+],
+[
+"en-IN",
+"So quick",
+"So quick!"
+],
+[
+"en-IN",
+"So smart",
+"So smart!"
 ],
 [
 "en-IN",
@@ -4721,6 +5283,11 @@
 ],
 [
 "en-IN",
+"Spectacular",
+"Spectacular!"
+],
+[
+"en-IN",
 "Speedboat"
 ],
 [
@@ -4733,7 +5300,17 @@
 ],
 [
 "en-IN",
+"Splendid",
+"Splendid!"
+],
+[
+"en-IN",
 "Spoon"
+],
+[
+"en-IN",
+"Spot on",
+"Spot on!"
 ],
 [
 "en-IN",
@@ -4757,7 +5334,8 @@
 ],
 [
 "en-IN",
-"Star"
+"Star",
+"Star!"
 ],
 [
 "en-IN",
@@ -4793,7 +5371,38 @@
 ],
 [
 "en-IN",
-"Super"
+"Super",
+"Super!"
+],
+[
+"en-IN",
+"Super champion",
+"Super champion!"
+],
+[
+"en-IN",
+"Super duper",
+"Super duper!"
+],
+[
+"en-IN",
+"Super fast",
+"Super fast!"
+],
+[
+"en-IN",
+"Super streak",
+"Super streak!"
+],
+[
+"en-IN",
+"Superb",
+"Superb!"
+],
+[
+"en-IN",
+"Superstar",
+"Superstar!"
 ],
 [
 "en-IN",
@@ -4805,7 +5414,8 @@
 ],
 [
 "en-IN",
-"Sweet"
+"Sweet",
+"Sweet!"
 ],
 [
 "en-IN",
@@ -4841,7 +5451,17 @@
 ],
 [
 "en-IN",
+"Ta-da",
+"Ta-da!"
+],
+[
+"en-IN",
 "Table tennis"
+],
+[
+"en-IN",
+"Take your time",
+"Take your time!"
 ],
 [
 "en-IN",
@@ -4873,6 +5493,11 @@
 ],
 [
 "en-IN",
+"Ten out of ten",
+"Ten out of ten!"
+],
+[
+"en-IN",
 "Tennis"
 ],
 [
@@ -4881,7 +5506,48 @@
 ],
 [
 "en-IN",
-"That tickles"
+"Terrific",
+"Terrific!"
+],
+[
+"en-IN",
+"That was good",
+"That was good!"
+],
+[
+"en-IN",
+"That's fast",
+"That's fast!"
+],
+[
+"en-IN",
+"That's it",
+"That's it!"
+],
+[
+"en-IN",
+"That's right",
+"That's right!"
+],
+[
+"en-IN",
+"The whole set",
+"The whole set!"
+],
+[
+"en-IN",
+"There it is",
+"There it is!"
+],
+[
+"en-IN",
+"There you go",
+"There you go!"
+],
+[
+"en-IN",
+"Think, think",
+"Think, think!"
 ],
 [
 "en-IN",
@@ -4893,7 +5559,17 @@
 ],
 [
 "en-IN",
+"Three in a row",
+"Three in a row!"
+],
+[
+"en-IN",
 "Thumb"
+],
+[
+"en-IN",
+"Thumbs up",
+"Thumbs up!"
 ],
 [
 "en-IN",
@@ -4925,6 +5601,11 @@
 ],
 [
 "en-IN",
+"Top class",
+"Top class!"
+],
+[
+"en-IN",
 "Torch"
 ],
 [
@@ -4933,11 +5614,12 @@
 ],
 [
 "en-IN",
-"Tower"
+"Touch here",
+"Touch here!"
 ],
 [
 "en-IN",
-"Trace with your finger"
+"Tower"
 ],
 [
 "en-IN",
@@ -4969,6 +5651,11 @@
 ],
 [
 "en-IN",
+"Trophy time",
+"Trophy time!"
+],
+[
+"en-IN",
 "Tropical fish"
 ],
 [
@@ -4981,7 +5668,18 @@
 ],
 [
 "en-IN",
-"Try again"
+"Try again",
+"Try again!"
+],
+[
+"en-IN",
+"Try it",
+"Try it!"
+],
+[
+"en-IN",
+"Try once more",
+"Try once more!"
 ],
 [
 "en-IN",
@@ -5017,6 +5715,11 @@
 ],
 [
 "en-IN",
+"Unstoppable",
+"Unstoppable!"
+],
+[
+"en-IN",
 "Uranus"
 ],
 [
@@ -5034,6 +5737,21 @@
 [
 "en-IN",
 "Venus"
+],
+[
+"en-IN",
+"Very good",
+"Very good!"
+],
+[
+"en-IN",
+"Very nice",
+"Very nice!"
+],
+[
+"en-IN",
+"Victory",
+"Victory!"
 ],
 [
 "en-IN",
@@ -5077,7 +5795,18 @@
 ],
 [
 "en-IN",
-"Well done"
+"Way to go",
+"Way to go!"
+],
+[
+"en-IN",
+"Well done",
+"Well done!"
+],
+[
+"en-IN",
+"Well tried",
+"Well tried!"
 ],
 [
 "en-IN",
@@ -5085,7 +5814,8 @@
 ],
 [
 "en-IN",
-"What a lovely letter"
+"What a star",
+"What a star!"
 ],
 [
 "en-IN",
@@ -7081,6 +7811,16 @@
 ],
 [
 "en-IN",
+"Whoa",
+"Whoa!"
+],
+[
+"en-IN",
+"Whoops",
+"Whoops!"
+],
+[
+"en-IN",
 "Wind"
 ],
 [
@@ -7097,7 +7837,22 @@
 ],
 [
 "en-IN",
+"Wonderful",
+"Wonderful!"
+],
+[
+"en-IN",
 "Wood"
+],
+[
+"en-IN",
+"Woohoo",
+"Woohoo!"
+],
+[
+"en-IN",
+"Woohoo, all done",
+"Woohoo, all done!"
 ],
 [
 "en-IN",
@@ -7109,7 +7864,23 @@
 ],
 [
 "en-IN",
-"Wow, so good"
+"Wow",
+"Wow!"
+],
+[
+"en-IN",
+"Wow, again",
+"Wow, again!"
+],
+[
+"en-IN",
+"Wow, wow",
+"Wow, wow!"
+],
+[
+"en-IN",
+"Wowee",
+"Wowee!"
 ],
 [
 "en-IN",
@@ -7129,7 +7900,18 @@
 ],
 [
 "en-IN",
-"Yay"
+"Yay",
+"Yay!"
+],
+[
+"en-IN",
+"Yay, all finished",
+"Yay, all finished!"
+],
+[
+"en-IN",
+"Yay, you did it",
+"Yay, you did it!"
 ],
 [
 "en-IN",
@@ -7137,19 +7919,81 @@
 ],
 [
 "en-IN",
+"Yes",
+"Yes!"
+],
+[
+"en-IN",
+"Yes, that's it",
+"Yes, that's it!"
+],
+[
+"en-IN",
+"Yes, yes, yes",
+"Yes, yes, yes!"
+],
+[
+"en-IN",
+"Yes?"
+],
+[
+"en-IN",
+"Yippee",
+"Yippee!"
+],
+[
+"en-IN",
 "Yo-yo"
 ],
 [
 "en-IN",
-"You did it"
+"Yoo-hoo",
+"Yoo-hoo!"
 ],
 [
 "en-IN",
-"You finished them all"
+"You can do it",
+"You can do it!"
 ],
 [
 "en-IN",
-"Your turn"
+"You did it",
+"You did it!"
+],
+[
+"en-IN",
+"You did it all",
+"You did it all!"
+],
+[
+"en-IN",
+"You found it",
+"You found it!"
+],
+[
+"en-IN",
+"You got it",
+"You got it!"
+],
+[
+"en-IN",
+"You're on fire",
+"You're on fire!"
+],
+[
+"en-IN",
+"You're the best",
+"You're the best!"
+],
+[
+"en-IN",
+"Your go",
+"Your go!"
+],
+[
+"en-IN",
+"Your turn",
+"Your turn!"
 ],
 [
 "en-IN",
@@ -7170,6 +8014,11 @@
 [
 "en-IN",
 "Zigzag"
+],
+[
+"en-IN",
+"Zoom",
+"Zoom!"
 ],
 [
 "en-IN",

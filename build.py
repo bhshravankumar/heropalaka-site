@@ -940,25 +940,26 @@ VOICE_OK = {"ta": "ta-IN", "kn": "kn-IN", "ml": "ml-IN", "mr": "mr-IN", "bn": "b
 
 
 def voice_parts(t):
-    """the same cut into parts as site.js PARTS: sentence by sentence, without the full stop or ! at the end"""
-    return [x for x in (re.sub("[!.\u0964]+$", "", p.strip()).strip() for p in re.findall("[^!?.\u0964]+[!?.\u0964]*\\s*", t)) if x]
+    """the same cut into parts as site.js PARTS: sentence by sentence; the key has no full stop or ! at the end, the spoken text keeps it (so "Wow!" sounds like wow)"""
+    return [(re.sub("[!.\u0964]+$", "", p.strip()).strip(), p.strip()) for p in re.findall("[^!?.\u0964]+[!?.\u0964]*\\s*", t) if re.sub("[!.\u0964]+$", "", p.strip()).strip()]
 
 
 def voice_list():
-    say = set()
+    say = {}
 
-    def add(lang, t):
-        for p in voice_parts(t):
-            say.add((lang, p))
+    def add(lang, t, lively=False):
+        for k, said in voice_parts(t):
+            if lively or (lang, k) not in say:
+                say[(lang, k)] = said if lively else k
     for x, _b in SETS:
         lang = {"achulu": "te-IN", "hallulu": "te-IN", "swar": "hi-IN", "vyanjan": "hi-IN"}.get(x[0], "en-IN")
         for it in x[4]:
             add(lang, it.get("say", ""))
     for t in ("Find the words. Slide your finger from the first letter to the last.", "Let's count again"):
         add("en-IN", t)
-    sv = open(os.path.join(HERE, "assets", "site.js"), encoding="utf-8").read()      # Sravani's words, as site.js has them (SV)
-    for line in re.findall(r"'((?:[^'\\]|\\')+)'", sv[sv.index("const SV = "):sv.index("const lastPick")]):
-        add("en-IN", line.replace("\\'", "'"))
+    sv = open(os.path.join(HERE, "assets", "site.js"), encoding="utf-8").read()      # Sravani's words, as site.js has them (SV), said with their "!"
+    for line in re.findall(r"'((?:[^'\\]|\\')+)'", sv[sv.index("const SV = "):sv.index("const bag = ")]):
+        add("en-IN", line.replace("\\'", "'"), True)
     for _g, _i, _k, its in bank.GROUPS:
         for w, _e, _c in its:
             add("en-IN", w)
@@ -983,7 +984,7 @@ def voice_list():
             for _k, _l, items in lang_parts(L):
                 for it in items:
                     add(VOICE_OK[L[0]], it["t"])
-    return sorted(say)
+    return sorted([l, k, said] if said != k else [l, k] for (l, k), said in say.items())
 
 
 def main():
