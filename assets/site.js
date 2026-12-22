@@ -76,7 +76,8 @@
   let vtok = 0, va = null;
   window.HPSPEAK = async (t, lang) => {
     const k = ++vtok; lastSay = Date.now(); try { speechSynthesis.cancel(); } catch (_) {} if (va) { va.pause(); va = null; }
-    const ps = PARTS(t).map(p => [lang || LANGOF(p), p]);
+    const ps = Array.isArray(t) ? t.flatMap(([x, l]) => PARTS(x).map(p => [l || LANGOF(p), p])) : PARTS(t).map(p => [lang || LANGOF(p), p]);      // a list of [text, language]: each part in its own voice
+    if (Array.isArray(t)) t = t.map(x => x[0]).join('. ');
     if (!ps.length || !(window.crypto && crypto.subtle) || !ps.every(([l]) => GOOD.includes(l))) return synth(t, lang || LANGOF(t));
     for (let i = 0; i < ps.length; i++) {
       if (k !== vtok) return;

@@ -89,6 +89,7 @@ SECTIONS = [
         ("123", "123", "/numbers/tracing/digits/", "digits", 10, "numbers tracing 0 9"), ("count", "Count", "/numbers/count/", "count", 20, "counting numbers 1 to 20"),
         ("shadow", "Shadows", "/play/shadows/", "shadow", 50, "shadow match")]),
     ("Play", "#E86A7A", "#B8404F", [
+        ("🚗", "Palaka Ride", "/play/ride/", "ride", 60, "car ride game levels counting plus minus letters road trip palaka"),
         ("find", "Find it", "/play/find/", "find", 60, "find seek hidden pictures letters numbers flowers animals look"), ("paint", "Colouring", "/play/colouring/", "paint", 40, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 40, "jigsaw animals pieces"),
         ("cards", "Memory", "/play/memory/", "memory", 50, "memory game pairs cards"), ("🤔", "Odd one out", "/play/odd-one-out/", "odd", 50, "odd one out different"),
         ("❓", "What next", "/play/what-next/", "next", 50, "pattern what comes next"), ("👀", "Spot it", "/play/spot/", "spot", 50, "spot the difference"), ("🐰", "Maze", "/play/maze/", "maze", 50, "maze way path"), ("🔢", "Dots", "/play/dots/", "dots", 50, "dot to dot connect numbers join"), ("✳️", "Muggu", "/play/muggu/", "muggu", 50, "muggu rangoli kolam dots draw sankranti"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
@@ -254,7 +255,9 @@ def hello():
 
 
 def home():
-    b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
+    ride = ('<a class="ridecard" href="/play/ride/" aria-label="Palaka Ride"><img src="/assets/img/palaka-car.webp" alt="" width="180" height="128"><span><b>Palaka Ride</b>'
+            '<i>🐦 ➕ ➖ 🎈 🌉</i></span><em>▶</em></a>')
+    b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + ride + "".join(
         '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, {x[1]: x[0] for x in CATS}[n], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, f in HOME for t, c, d, its in [SECTIONS[n]]) + "</div>"
     b += '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "HERO Palaka", "url": BASE + "/", "inLanguage": ["en", "te", "hi"]},
@@ -898,6 +901,9 @@ def parents():
 <section class="card"><h2>Guides</h2><ul><li><a href="/parents/teach-abc/">How to teach ABC at home</a></li><li><a href="/parents/telugu-letters/">తెలుగు అక్షరాలు ఎలా నేర్పించాలి</a></li><li><a href="/parents/hindi-letters/">हिंदी वर्णमाला कैसे सिखाएँ</a></li><li><a href="/parents/screen-time/">Learning games and screen time</a></li></ul><p><a href="/english/letters/">A–Z</a> · <a href="/telugu/letters/">తెలుగు అక్షరాలు</a> · <a href="/hindi/letters/">हिंदी वर्णमाला</a></p></section>
 <section class="card"><h2>Free for kids, forever</h2>{give}</section>
 <section class="card"><h2>Tell a friend</h2><p>Send this site to a family with small children.</p>{share}</section>
+<section class="card" id="ridel" hidden><h2>🚗 Learned in Palaka Ride</h2><div class="rl"></div><p class="small">Kept on this device only.</p></section>
+<script>(function(){{var S={{}};try{{S=JSON.parse(localStorage.getItem('hp-ride')||'{{}}')}}catch(e){{}}var L=S.learned||{{}},k=Object.keys(L).filter(function(x){{return L[x].length}});if(!k.length)return;
+var N=RIDENAMES;var c=document.getElementById('ridel');c.hidden=false;c.querySelector('.rl').innerHTML=k.map(function(x){{return '<p><b>'+(N[x]||x)+'</b> · '+L[x].join(' ✅ · ')+' ✅</p>'}}).join('')}})();</script>
 <section class="card" id="myprog"><h2>Your child's stars</h2><div class="plist"></div><button type="button" class="pb" id="pclear">Clear the stars</button></section>
 <section class="card"><h2>Good to know</h2><ul><li>No ads, no login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>Settings open after a small sum for parents. There you can also lock the YouTube button.</li><li>Stars are kept on this device only.</li></ul></section>
 <section class="card"><h2>How we teach writing</h2>{how}<details><summary>Where this comes from</summary><ul>{src}</ul></details></section>
@@ -906,7 +912,7 @@ def parents():
 <script>window.SETS={data};</script><script src="{js}" defer></script>""".format(
         give=give(), share=share_row(), tabs="".join('<button type="button" class="ico" data-i="%d" aria-label="%s">%s</button>' % (i, x[2], icon(SETIC[x[0]])) for i, (x, _b) in enumerate(SETS)),
         how="".join("<details><summary>%s</summary><p>%s</p></details>" % (x[2], GROWN[x[0]]) for x, _b in SETS),
-        src="".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, t) for t, u in SOURCES), data=json.dumps(sets, ensure_ascii=False, separators=(",", ":")), js=ver("print.js"))
+        src="".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, t) for t, u in SOURCES), data=json.dumps(sets, ensure_ascii=False, separators=(",", ":")), js=ver("print.js")).replace("RIDENAMES", json.dumps({x["code"]: x["en"] for x in ride_langs()}))
     return page("/parents/", "parents", "For parents – HERO Palaka", "Printable tracing worksheets, your child's stars, and how HERO Palaka teaches writing.", b)
 
 
@@ -974,6 +980,16 @@ def voice_list():
         add("en-IN", "Find every small " + c.lower())
     for d in "0123456789":
         add("en-IN", "Find every number " + d)
+    for t in RIDE_PROMPTS + [L["en"] for L in ride_langs()]:
+        add("en-IN", t, True)
+    for n in range(2, 11):
+        add("en-IN", RIDE_NUM[n] + " birds!", True)
+    for k in range(1, 10):
+        add("en-IN", RIDE_NUM[k] + (" bird flies away!" if k == 1 else " birds fly away!"), True)
+        for y in range(1, 10):
+            add("en-IN", "%s and %s" % (RIDE_NUM[k], RIDE_NUM[y].lower()))
+    for n in range(0, 21):
+        add("en-IN", str(n))
     for g in hi_word_sets():
         add("hi-IN", g["n"])
         for w in g["w"]:
@@ -987,12 +1003,53 @@ def voice_list():
     return sorted([l, k, said] if said != k else [l, k] for (l, k), said in say.items())
 
 
+# ───────── Palaka Ride (owner, 22 Dec 2026): Palaka is the car, Sravani drives; a level map, one idea per level, every language ─────────
+RIDE_SHAPES = [("Circle", "M50 12A38 38 0 1 0 50 88A38 38 0 1 0 50 12Z", "#E8445A"), ("Square", "M16 16H84V84H16Z", "#2C8CEB"), ("Triangle", "M50 10L90 86H10Z", "#2FB463"),
+               ("Star", "M50 8L61 38H93L67 57L77 89L50 70L23 89L33 57L7 38H39Z", "#FFC107"), ("Heart", "M50 86C14 62 6 40 18 24C30 10 46 16 50 30C54 16 70 10 82 24C94 40 86 62 50 86Z", "#E0457B"),
+               ("Diamond", "M50 8L88 50L50 92L12 50Z", "#8E44D9")]
+RIDE_PATHS = ["M20 60H180", "M20 70Q100 20 180 70", "M20 60Q60 20 100 60T180 60", "M20 70L60 30L100 70L140 30L180 70", "M20 60Q45 25 70 60T120 60T170 60", "M20 75C60 0 140 0 180 75"]
+RIDE_STICKERS = "🦁🐘🐒🦒🦓🐼🐨🐯🦊🐰🐸🐢🦋🐞🐝🦜🦚🦉🐬🐳🐙🦀🌻🌸🌈⭐🌙☀️🚀🛸🍎🥭🍌🍓🍉🎈🎁🏆👑🧸🪁🎨🚂🚲⛵🍦🎂🍭🐣🦄"
+RIDE_PROMPTS = ["Pick your language!", "Let's ride!", "Find", "How many birds?", "How many are left?", "How many?", "Tap", "Which shape fits?", "What comes next?", "Tap the numbers in order!",
+                "Tap the letters in order!", "Which letter does it start with?", "Trace the line to build the bridge!", "We made it!", "You got a sticker!", "Yay! We made it!"]
+RIDE_NUM = "Zero One Two Three Four Five Six Seven Eight Nine Ten".split()
+
+
+def ride_langs():
+    def firsts(words, letters):
+        return [[w, e, w[0]] for w, e in words if e and not e.startswith("<") and w[0] in letters]
+    caps = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    out = [{"code": "en", "tag": "en", "name": "English", "en": "English", "first": "A", "c": "#4FA3D9", "letters": caps, "voice": "en-IN",
+            "words": [[w.title(), EMOJI[w], w[0].upper()] for w in WORDS.values() if w in EMOJI]},
+           {"code": "te", "tag": "te", "name": "తెలుగు", "en": "Telugu", "first": "అ", "c": "#F0A030", "letters": [x["n"] for x in telugu.ACHULU + telugu.HALLULU], "voice": "te-IN", "words": []}]
+    hl = [x["n"] for x in hindi.SWAR + hindi.VYANJAN]
+    out.append({"code": "hi", "tag": "hi", "name": "हिंदी", "en": "Hindi", "first": "अ", "c": "#E0457B", "letters": hl, "voice": "hi-IN",
+                "words": firsts([(w["n"], w["p"]) for g in hi_word_sets() for w in g["w"] if " " not in w["n"]], hl)})
+    for L in langs.LANGS:
+        letters = (L[8] + " " + L[9]).split()
+        out.append({"code": L[0], "tag": L[6], "name": L[2], "en": L[3], "first": letters[0], "c": L[4], "letters": letters, "voice": VOICE_OK.get(L[0]), "words": firsts(L[10], letters)})
+    return out
+
+
+def ride_page():
+    data = {"langs": ride_langs(), "colours": [[n, c] for n, c, _t in COLOURS if n not in ("White", "Black")], "shapes": RIDE_SHAPES, "paths": RIDE_PATHS, "stickers": re.findall(".\ufe0f?", RIDE_STICKERS)}
+    ic = lambda d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % d
+    b = ('<link rel="stylesheet" href="%s"><h1 class="sr">Palaka Ride</h1><section class="play"><div class="stage ride" id="ride"></div>'
+         '<div class="bar"><button type="button" class="ico" id="rmap" aria-label="Map">%s</button><button type="button" class="ico" id="rlang" aria-label="Language"></button>'
+         '<button type="button" class="ico" id="rhorn" aria-label="Horn">%s</button></div></section><p id="hint" class="sr" role="status"></p>'
+         '<script>window.RIDE=%s;</script><script src="%s" defer></script>') % (
+        ver("ride.css"), ic('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>'), ic('<path d="M4 10h4l8-5v14l-8-5H4zM19 9q2 3 0 6"/>'),
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver("ride.js"))
+    return page("/play/ride/", "kids", "Palaka Ride – a learning car game for kids: counting, plus, minus and letters in 19 languages – HERO Palaka",
+                "Drive the Palaka car with Sravani: clear the road by counting birds, adding apples, tracing bridges and finding letters. Levels from easy to harder, in English, Telugu, Hindi and 16 more languages. Free, no ads, no login.",
+                b, True)
+
+
 def main():
     pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
              **{"/telugu/guninthalu/%s/" % GUN_SLUG[i]: gun_page(i) for i in range(len(GUN))}, **letter_pages(), **guide_pages(), **cat_pages(),
              **{p: play_page(p, k, t, pt, d) for p, k, t, pt, d in PLAYS}, "/play/puzzle/": picture_page("puzzle"),
-             "/hindi/words/": hi_words_page(), "/hindi/word-search/": hi_ws_page(), **lang_pages()}
+             "/hindi/words/": hi_words_page(), "/hindi/word-search/": hi_ws_page(), "/play/ride/": ride_page(), **lang_pages()}
     pages.update({bs + x[0] + "/": trace_page(x[0]) for x, bs in SETS})
     old = {"/stories/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place
     for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:
