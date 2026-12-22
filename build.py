@@ -56,6 +56,8 @@ def svg(p, more=""):
 IC = {
     "kids": svg('<circle cx="12" cy="12.5" r="8.5"/><path d="M8.5 15q3.5 3.2 7 0M9 11h.01M15 11h.01M10 4.5q2-2.5 4.5-1.5"/>'),
     "parents": svg('<circle cx="8.5" cy="7.5" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M2.5 20v-1.5a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5V20M16 14.600h1.600a4 4 0 0 1 4 4V20"/>'),
+    # the official YouTube icon (owner, 22 Dec 2026: top bar = logo + Sravani on the left, YouTube icon + "Cartoons" on the right; icon only links to our channel, unaltered, with clear space)
+    "ytc": '<svg viewBox="0 0 28 20" aria-hidden="true"><path d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.8 0 14 0 14 0S5.2 0 3 .6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9A3.5 3.5 0 0 0 3 19.4C5.2 20 14 20 14 20s8.8 0 11-.6a3.5 3.5 0 0 0 2.4-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#FF0000"/><path d="M11.2 14.3 18.5 10l-7.3-4.3z" fill="#fff"/></svg>',
     "yt": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14.5" rx="4.5" fill="#E62117"/><path d="M10 9v6.500l5.5-3.25z" fill="#fff"/></svg>',
     "love": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.8 2.5 12.3 3.1 8.6 3.7 5 7.8 3.6 12 7.2 16.2 3.6 20.3 5 20.9 8.6c.6 3.7-1.9 7.2-8.9 11.9z" fill="#F0546A"/></svg>',
     "set": svg('<circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2.800v2.600M12 18.600v2.600M2.8 12h2.600M18.6 12h2.600M5.5 5.500l1.8 1.800M16.7 16.700l1.8 1.800M5.5 18.500l1.8-1.800M16.7 7.300l1.8-1.8"/>'),
@@ -144,8 +146,8 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="HERO Palaka"><meta property="og:url" content="{base}{path}"><meta property="og:image" content="{base}/assets/share/{pic}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFF6DC"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="{css}">{ga}</head>
-<body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-en-96.webp" alt="" width="46" height="46"><span class="word" aria-hidden="true"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span></a>
-<a class="ytb" href="{yt}" data-gate rel="noopener" aria-label="YouTube – HERO Palaka channel">{i_yt}</a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
+<body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-mark-96.webp" alt="" width="48" height="48"></a>
+<a class="ytb" href="{yt}" data-gate rel="noopener" aria-label="Cartoons – HERO Palaka on YouTube">{i_ytc}<span>Cartoons</span></a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
 <main id="main">{body}</main>
 <nav class="dock" aria-label="Menu"><a class="dk" href="/" aria-label="Kids"{c_kids}>{i_kids}<span>Kids</span></a><a class="dk" href="/parents/" aria-label="Parents"{c_parents}>{i_parents}<span>Parents</span></a><a class="ico" href="/search/"{c_find} aria-label="Search">{i_find}</a><button class="ico" type="button" id="cog" aria-label="Settings">{i_set}</button><button class="ico" type="button" id="love" aria-label="Free for kids, forever">{i_love}</button></nav>
 <dialog id="lovebox" aria-label="Free for kids, forever"><div class="dh"><h2>❤️ Free for kids, forever</h2><button type="button" class="ico" data-close aria-label="Close">{i_close}</button></div>{give}</dialog>
@@ -156,7 +158,7 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
 <script src="{js}"></script>
 </body></html>
 """.format(ga=GA, lang=lang, pic=pic, title=html.escape(title), desc=html.escape(desc), base=BASE, path=path, body=body, srv=sravani(), yt=yt(), css=ver("site.css"), js=ver("site.js"), cls=' class="app"' if app else "",
-           c_kids=on("kids"), i_love=IC["love"], give=give(), c_parents=on("parents"), c_find=on("find"), i_close=IC["close"], i_next=IC["next"], i_yt=IC["yt"], i_find=IC["find"], i_kids=IC["kids"], i_parents=IC["parents"], i_set=IC["set"],
+           c_kids=on("kids"), i_love=IC["love"], give=give(), c_parents=on("parents"), c_find=on("find"), i_close=IC["close"], i_next=IC["next"], i_yt=IC["yt"], i_ytc=IC["ytc"], i_find=IC["find"], i_kids=IC["kids"], i_parents=IC["parents"], i_set=IC["set"],
            opts="".join('<label class="opt"><span><b>%s</b><small>%s</small></span><input type="checkbox" role="switch" data-k="%s"></label>' % (t, d, k) for k, t, d in (
                ("voice", "Voice", "Says the letters, numbers and words aloud."), ("sound", "Sounds", "The small ting when something is right."),
                ("demo", "Show how to write", "A finger writes the letter once, then your child tries."), ("arrows", "Arrows", "Little arrows on the letter show which way to go."),
