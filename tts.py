@@ -24,7 +24,7 @@ def key(lang, text):
 
 
 def ask(lang, text, voice, rate=True):
-    body = {"input": {"text": text}, "voice": {"languageCode": lang, "name": "%s-Chirp3-HD-%s" % (lang, voice)}, "audioConfig": {"audioEncoding": "MP3", "sampleRateHertz": 24000}}
+    body = {"input": {"text": text}, "voice": dict({"languageCode": lang}, **({"name": "%s-Chirp3-HD-%s" % (lang, voice)} if voice else {})), "audioConfig": {"audioEncoding": "MP3", "sampleRateHertz": 24000}}
     if rate:
         body["audioConfig"]["speakingRate"] = 0.9
     req = urllib.request.Request(API + "?key=" + os.environ["GOOGLE_TTS_API_KEY"], data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
@@ -43,7 +43,7 @@ def make(lang, text, voice_for):
                     voice_for[lang] = v
                     return audio
                 except urllib.error.HTTPError as e:
-                    msg = e.read().decode("utf-8", "replace")[:300]
+                    msg = e.read().decode("utf-8", "replace")[:1500]
                     last = "%s %s" % (e.code, msg)
                     if e.code in (429, 500, 503):
                         time.sleep(2 ** attempt * 2)
@@ -60,6 +60,16 @@ def main():
         todo = [(l, t) for l, t in json.load(fh) if not os.path.exists(os.path.join(OUT, key(l, t) + ".mp3"))]
     os.makedirs(OUT, exist_ok=True)
     print("to make: %d (doing at most %d)" % (len(todo), limit))
+    try:      # first a quick check, so a wrong setting shows one clear message instead of thousands
+        ask("en-IN", "Hello", VOICES[0])
+    except urllib.error.HTTPError as e:
+        print("Google said no to the first test:", e.code, e.read().decode("utf-8", "replace")[:3000])
+        try:
+            ask("en-IN", "Hello", None)
+            print("…but a plain voice works, so only the Chirp 3 HD voices are refused")
+        except urllib.error.HTTPError as e2:
+            print("a plain voice is refused too:", e2.code, e2.read().decode("utf-8", "replace")[:600])
+        sys.exit(1)
     voice_for, made, failed, chars = {}, 0, {}, 0
     for lang, text in todo[:limit]:
         if failed.get(lang, 0) >= 5:      # this language does not work with these voices: skip the rest of it, the phone's voice stays
