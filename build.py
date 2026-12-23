@@ -89,6 +89,7 @@ SECTIONS = [
         ("123", "123", "/numbers/tracing/digits/", "digits", 10, "numbers tracing 0 9"), ("count", "Count", "/numbers/count/", "count", 20, "counting numbers 1 to 20"),
         ("➕", "Add", "/maths/add/", "add", 50, "addition plus add sums maths"), ("➖", "Take away", "/maths/take-away/", "minus", 50, "subtraction minus take away maths"),
         ("⚖️", "More or less", "/maths/more-less/", "compare", 50, "more less compare bigger smaller greater maths"), ("➗", "Share", "/maths/share/", "share", 50, "share division divide equal fair maths"),
+        ("📏", "Measure", "/maths/measure/", "measure", 50, "measure long short tall heavy light compare maths"), ("✖️", "Groups", "/maths/groups/", "groups", 50, "groups multiplication times tables equal groups maths"),
         ("shadow", "Shadows", "/play/shadows/", "shadow", 50, "shadow match")]),
     ("Play", "#E86A7A", "#B8404F", [
         ("🚗", "Palaka Ride", "/play/ride/", "ride", 60, "car ride game levels counting plus minus letters road trip palaka"),
@@ -107,7 +108,9 @@ SECTIONS = [
         ("colours", "Colours", "/english/colours/", "colours", 10, "colors names sort"), ("shapes", "Shapes", "/english/words/#shapes", "", 0, "circle square triangle")]),
     ("Science", "#13A39A", "#0C6E68", [
         ("🌱", "Grow", "/science/grow/", "grow", 50, "plant grow seed water sun life cycle butterfly egg science"), ("🐶", "Living or not", "/science/living/", "living", 50, "living non living things science"),
-        ("💧", "Float or sink", "/science/float-sink/", "float", 50, "float sink water science experiment"), ("🌦️", "Weather", "/science/weather/", "weather", 50, "weather sunny rainy cold clothes seasons science")]),
+        ("💧", "Float or sink", "/science/float-sink/", "float", 50, "float sink water science experiment"), ("🌦️", "Weather", "/science/weather/", "weather", 50, "weather sunny rainy cold clothes seasons science"),
+        ("🐒", "Animal homes", "/science/animals/", "homes", 50, "animal homes where live food eat science"), ("👂", "Five senses", "/science/senses/", "senses", 50, "five senses eyes ears nose tongue touch body science"),
+        ("🥦", "Healthy food", "/science/healthy-food/", "food", 50, "healthy food junk fruit vegetables science"), ("🧲", "Magnet", "/science/magnet/", "magnet", 50, "magnet iron pull science experiment")]),
 ]
 # the kids' page, top to bottom (owner, 23 Dec 2026): basics, English, numbers, Telugu, Hindi, play – and the Palaka Ride card under play.
 # Only three languages from now on: English, Telugu, Hindi (the owner can look after these himself); the other 16 pages now lead home.
@@ -766,6 +769,12 @@ PLAYS = [  # path, game, title, page title, description, icon for the sheet
     ("/play/dots/", "dots", "Dots", "Dot to dot for kids – join 1 2 3 and see the picture", "Join the dots in order, 1, 2, 3 …, and a picture appears: a star, a fish, a house, a rocket and more. Learn to count while you play. Free, no login."),
     ("/play/rangoli/", "muggu", "Rangoli", "Rangoli for kids – draw a dot rangoli (muggu, kolam) with your finger", "A grid of dots and a rangoli to follow: slide your finger from dot to dot and draw it. A new rangoli every time, bigger as you go. Free, no login."),
     ("/play/maze/", "maze", "Maze", "Maze for kids – help the bunny find the carrot", "Slide your finger to take the little one to its food. A new maze every time, bigger as you go. Free, no login."),
+    ("/maths/measure/", "measure", "Measure", "Longer, taller, heavier – measuring for kids", "Which is longer? Which is taller? Which is heavier? Compare pencils, trees and animals – then pick the longest of three. Six levels. Free, no login."),
+    ("/maths/groups/", "groups", "Groups", "Groups for kids – a first step to multiplication", "Plates with the same number on each: how many altogether? Pictures first, then 3 × 2 = 6. Six levels. Free, no login."),
+    ("/science/animals/", "homes", "Animal homes", "Animal homes and food for kids – where does it live, what does it eat?", "Where does the bird live? What does the monkey eat? Match animals to their homes and their food. Six levels. Free, no login."),
+    ("/science/senses/", "senses", "Five senses", "Five senses for kids – eyes, ears, nose, tongue and hands", "Music, a flower, ice cream, a rainbow, a soft teddy: which part of the body do we use? Six levels. Free, no login."),
+    ("/science/healthy-food/", "food", "Healthy food", "Healthy food for kids – good every day or only sometimes?", "Sort fruit, vegetables, milk and sweets: what is good for us every day? Six levels. Free, no login."),
+    ("/science/magnet/", "magnet", "Magnet", "Magnets for kids – what does a magnet pull?", "A key, a pin, a teddy, a leaf: will the magnet pull it? Six levels. Free, no login."),
     ("/science/grow/", "grow", "Grow", "Grow a plant and life cycles for kids", "Put a seed in the soil, give it water and sun, and watch it grow – then put life cycles in order: seed to flower, egg to hen, caterpillar to butterfly. Six levels. Free, no login."),
     ("/science/living/", "living", "Living or not", "Living and non-living things for kids", "Is it living or not living? Sort animals, birds, flowers, toys and things into two groups. Six levels. Free, no login."),
     ("/science/float-sink/", "float", "Float or sink", "Float or sink for kids – a first science game", "Will it float or sink? Guess, then watch it in the water: a duck, a leaf, a key, a stone and more. Six levels. Free, no login."),
@@ -775,6 +784,9 @@ PLAYS = [  # path, game, title, page title, description, icon for the sheet
     ("/maths/more-less/", "compare", "More or less", "More or less for kids – compare groups and numbers", "Which side has more? Which has less? Groups of pictures first, then numbers up to 20. Six levels. Free, no login."),
     ("/maths/share/", "share", "Share", "Sharing for kids – a first step to division", "Share the fruit so every child gets the same – then say how many each one gets. Two, three and four friends. Six levels. Free, no login."),
 ]
+
+
+TEACH = ("living", "add")      # games that teach first (owner, 23 Dec 2026) – the others follow
 
 
 def play_page(path, kind, title, ptitle, desc, extra=None, lang="en"):
@@ -797,8 +809,9 @@ def play_page(path, kind, title, ptitle, desc, extra=None, lang="en"):
         "".join('<button type="button" class="ico" data-l="%d" aria-label="Level %d"><b>%s</b></button>' % (l, l, "⭐" * l if l <= 3 else "🌟" * (l - 3)) for l in (1, 2, 3, 4, 5, 6)))
     nxt = dict((k, p) for p, k, *_r in PLAYS)
     order = [k for _p, k, *_r in PLAYS]
+    learn = ICB % ("learn", "Learn again", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>') if kind in TEACH else ""
     return game(path, title, ptitle, desc, '<button type="button" class="askq find" id="ask" hidden></button><div id="pb"></div>',
-                CUR % IC["up"] + ICB % ("again", "New", IC["again"]), data, "play", nxt[order[(order.index(kind) + 1) % len(order)]], sh, lang=lang)
+                learn + CUR % IC["up"] + ICB % ("again", "New", IC["again"]), data, "play", nxt[order[(order.index(kind) + 1) % len(order)]], sh, lang=lang)
 
 
 HI_AK = re.compile("(?:[\u0915-\u0939\u0958-\u095F]\u093C?\u094D)*[\u0915-\u0939\u0958-\u095F]\u093C?[\u093E-\u094C]?[\u0900-\u0903]?|[\u0904-\u0914][\u0900-\u0903]?")
@@ -976,6 +989,24 @@ def voice_list():
         lang = {"achulu": "te-IN", "hallulu": "te-IN", "swar": "hi-IN", "vyanjan": "hi-IN"}.get(x[0], "en-IN")
         for it in x[4]:
             add(lang, it.get("say", ""))
+    NW = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+    for t in ("Living things eat.", "Living things drink water and grow. A plant is living. A dog is living. We are living too!", "A teddy cannot eat. It cannot grow. A teddy is not living.",
+              "A car and a stone are not living.", "Living things go here. Not living things go here. Let us play!", "Two mangoes. One, two.", "One more comes!",
+              "Now we count them all. One, two, three!", "Two and one make three. That is adding! Let us play!",
+              "It eats, breathes and grows.", "It drinks water and grows.", "It eats and grows.", "It is living!", "It cannot eat or grow.", "It is not living."):
+        add("en-IN", t, True)
+    for n in range(1, 21):
+        add("en-IN", NW[n].capitalize() + "!", True)
+    for a_ in range(1, 10):
+        for b_ in range(1, 10 - a_ + 1):
+            add("en-IN", "%s and %s make %s!" % (NW[a_].capitalize(), NW[b_], NW[a_ + b_]), True)
+    for _g, _i, k_, its in bank.GROUPS:
+        if k_ in ("animals", "birds", "sea", "bugs", "flowers", "wild", "toys", "travel", "school", "tools", "kitchen", "clothes"):
+            for w, _e, _c in its:
+                add("en-IN", w.lower().capitalize())
+    for t in ("Where does it live?", "What does it eat?", "Which part of the body do we use?", "Is it good for us every day?", "Will the magnet pull it?", "Which one is heavier?", "Which one is lighter?",
+              "Which one is taller?", "Which one is shorter?", "Which one is longer?", "Which one is the longest?", "Which one is the shortest?"):
+        add("en-IN", t, True)
     for t in ("Is it living or not living?", "Will it float or sink?", "Put the seed in the soil", "Give it water", "Now the sun", "Put them in order. What comes first?",
               "It is sunny. What does Sravani need?", "It is raining. What does Sravani need?", "It is cold. What does Sravani need?"):
         add("en-IN", t, True)

@@ -89,7 +89,32 @@
 ],
 [
 "en-IN",
+"A car and a stone are not living",
+"A car and a stone are not living."
+],
+[
+"en-IN",
+"A dog is living",
+"A dog is living."
+],
+[
+"en-IN",
 "A for apple"
+],
+[
+"en-IN",
+"A plant is living",
+"A plant is living."
+],
+[
+"en-IN",
+"A teddy cannot eat",
+"A teddy cannot eat."
+],
+[
+"en-IN",
+"A teddy is not living",
+"A teddy is not living."
 ],
 [
 "en-IN",
@@ -986,6 +1011,11 @@
 ],
 [
 "en-IN",
+"Eight and one make nine",
+"Eight and one make nine!"
+],
+[
+"en-IN",
 "Eight and seven"
 ],
 [
@@ -1002,6 +1032,11 @@
 ],
 [
 "en-IN",
+"Eight and two make ten",
+"Eight and two make ten!"
+],
+[
+"en-IN",
 "Eight birds",
 "Eight birds!"
 ],
@@ -1012,7 +1047,17 @@
 ],
 [
 "en-IN",
+"Eighteen",
+"Eighteen!"
+],
+[
+"en-IN",
 "Elephant"
+],
+[
+"en-IN",
+"Eleven",
+"Eleven!"
 ],
 [
 "en-IN",
@@ -1079,6 +1124,11 @@
 [
 "en-IN",
 "Ferris wheel"
+],
+[
+"en-IN",
+"Fifteen",
+"Fifteen!"
 ],
 [
 "en-IN",
@@ -3405,7 +3455,17 @@
 ],
 [
 "en-IN",
+"Five and five make ten",
+"Five and five make ten!"
+],
+[
+"en-IN",
 "Five and four"
+],
+[
+"en-IN",
+"Five and four make nine",
+"Five and four make nine!"
 ],
 [
 "en-IN",
@@ -3414,6 +3474,11 @@
 [
 "en-IN",
 "Five and one"
+],
+[
+"en-IN",
+"Five and one make six",
+"Five and one make six!"
 ],
 [
 "en-IN",
@@ -3429,7 +3494,17 @@
 ],
 [
 "en-IN",
+"Five and three make eight",
+"Five and three make eight!"
+],
+[
+"en-IN",
 "Five and two"
+],
+[
+"en-IN",
+"Five and two make seven",
+"Five and two make seven!"
 ],
 [
 "en-IN",
@@ -3501,7 +3576,17 @@
 ],
 [
 "en-IN",
+"Four and five make nine",
+"Four and five make nine!"
+],
+[
+"en-IN",
 "Four and four"
+],
+[
+"en-IN",
+"Four and four make eight",
+"Four and four make eight!"
 ],
 [
 "en-IN",
@@ -3513,6 +3598,11 @@
 ],
 [
 "en-IN",
+"Four and one make five",
+"Four and one make five!"
+],
+[
+"en-IN",
 "Four and seven"
 ],
 [
@@ -3521,11 +3611,26 @@
 ],
 [
 "en-IN",
+"Four and six make ten",
+"Four and six make ten!"
+],
+[
+"en-IN",
 "Four and three"
 ],
 [
 "en-IN",
+"Four and three make seven",
+"Four and three make seven!"
+],
+[
+"en-IN",
 "Four and two"
+],
+[
+"en-IN",
+"Four and two make six",
+"Four and two make six!"
 ],
 [
 "en-IN",
@@ -3536,6 +3641,11 @@
 "en-IN",
 "Four birds fly away",
 "Four birds fly away!"
+],
+[
+"en-IN",
+"Fourteen",
+"Fourteen!"
 ],
 [
 "en-IN",
@@ -4004,6 +4114,10 @@
 ],
 [
 "en-IN",
+"Is it good for us every day?"
+],
+[
+"en-IN",
 "Is it living or not living?"
 ],
 [
@@ -4012,8 +4126,43 @@
 ],
 [
 "en-IN",
+"It cannot eat or grow",
+"It cannot eat or grow."
+],
+[
+"en-IN",
+"It cannot grow",
+"It cannot grow."
+],
+[
+"en-IN",
+"It drinks water and grows",
+"It drinks water and grows."
+],
+[
+"en-IN",
+"It eats and grows",
+"It eats and grows."
+],
+[
+"en-IN",
+"It eats, breathes and grows",
+"It eats, breathes and grows."
+],
+[
+"en-IN",
 "It is cold",
 "It is cold."
+],
+[
+"en-IN",
+"It is living",
+"It is living!"
+],
+[
+"en-IN",
+"It is not living",
+"It is not living."
 ],
 [
 "en-IN",
@@ -4165,6 +4314,11 @@
 ],
 [
 "en-IN",
+"Let us play",
+"Let us play!"
+],
+[
+"en-IN",
 "Let's count",
 "Let's count!"
 ],
@@ -4237,6 +4391,21 @@
 [
 "en-IN",
 "Lion face"
+],
+[
+"en-IN",
+"Living things drink water and grow",
+"Living things drink water and grow."
+],
+[
+"en-IN",
+"Living things eat",
+"Living things eat."
+],
+[
+"en-IN",
+"Living things go here",
+"Living things go here."
 ],
 [
 "en-IN",
@@ -4529,6 +4698,11 @@
 ],
 [
 "en-IN",
+"Nine and one make ten",
+"Nine and one make ten!"
+],
+[
+"en-IN",
 "Nine and seven"
 ],
 [
@@ -4555,12 +4729,22 @@
 ],
 [
 "en-IN",
+"Nineteen",
+"Nineteen!"
+],
+[
+"en-IN",
 "Non-stop",
 "Non-stop!"
 ],
 [
 "en-IN",
 "Nose"
+],
+[
+"en-IN",
+"Not living things go here",
+"Not living things go here."
 ],
 [
 "en-IN",
@@ -4574,6 +4758,11 @@
 [
 "en-IN",
 "Now the sun"
+],
+[
+"en-IN",
+"Now we count them all",
+"Now we count them all."
 ],
 [
 "en-IN",
@@ -4618,7 +4807,17 @@
 ],
 [
 "en-IN",
+"One and eight make nine",
+"One and eight make nine!"
+],
+[
+"en-IN",
 "One and five"
+],
+[
+"en-IN",
+"One and five make six",
+"One and five make six!"
 ],
 [
 "en-IN",
@@ -4626,7 +4825,17 @@
 ],
 [
 "en-IN",
+"One and four make five",
+"One and four make five!"
+],
+[
+"en-IN",
 "One and nine"
+],
+[
+"en-IN",
+"One and nine make ten",
+"One and nine make ten!"
 ],
 [
 "en-IN",
@@ -4634,7 +4843,17 @@
 ],
 [
 "en-IN",
+"One and one make two",
+"One and one make two!"
+],
+[
+"en-IN",
 "One and seven"
+],
+[
+"en-IN",
+"One and seven make eight",
+"One and seven make eight!"
 ],
 [
 "en-IN",
@@ -4642,7 +4861,17 @@
 ],
 [
 "en-IN",
+"One and six make seven",
+"One and six make seven!"
+],
+[
+"en-IN",
 "One and three"
+],
+[
+"en-IN",
+"One and three make four",
+"One and three make four!"
 ],
 [
 "en-IN",
@@ -4650,8 +4879,18 @@
 ],
 [
 "en-IN",
+"One and two make three",
+"One and two make three!"
+],
+[
+"en-IN",
 "One bird flies away",
 "One bird flies away!"
+],
+[
+"en-IN",
+"One more comes",
+"One more comes!"
 ],
 [
 "en-IN",
@@ -4662,6 +4901,16 @@
 "en-IN",
 "One more try",
 "One more try!"
+],
+[
+"en-IN",
+"One, two",
+"One, two."
+],
+[
+"en-IN",
+"One, two, three",
+"One, two, three!"
 ],
 [
 "en-IN",
@@ -5236,6 +5485,11 @@
 ],
 [
 "en-IN",
+"Seven and one make eight",
+"Seven and one make eight!"
+],
+[
+"en-IN",
 "Seven and seven"
 ],
 [
@@ -5248,7 +5502,17 @@
 ],
 [
 "en-IN",
+"Seven and three make ten",
+"Seven and three make ten!"
+],
+[
+"en-IN",
 "Seven and two"
+],
+[
+"en-IN",
+"Seven and two make nine",
+"Seven and two make nine!"
 ],
 [
 "en-IN",
@@ -5259,6 +5523,11 @@
 "en-IN",
 "Seven birds fly away",
 "Seven birds fly away!"
+],
+[
+"en-IN",
+"Seventeen",
+"Seventeen!"
 ],
 [
 "en-IN",
@@ -5341,11 +5610,21 @@
 ],
 [
 "en-IN",
+"Six and four make ten",
+"Six and four make ten!"
+],
+[
+"en-IN",
 "Six and nine"
 ],
 [
 "en-IN",
 "Six and one"
+],
+[
+"en-IN",
+"Six and one make seven",
+"Six and one make seven!"
 ],
 [
 "en-IN",
@@ -5361,7 +5640,17 @@
 ],
 [
 "en-IN",
+"Six and three make nine",
+"Six and three make nine!"
+],
+[
+"en-IN",
 "Six and two"
+],
+[
+"en-IN",
+"Six and two make eight",
+"Six and two make eight!"
 ],
 [
 "en-IN",
@@ -5372,6 +5661,11 @@
 "en-IN",
 "Six birds fly away",
 "Six birds fly away!"
+],
+[
+"en-IN",
+"Sixteen",
+"Sixteen!"
 ],
 [
 "en-IN",
@@ -5853,6 +6147,11 @@
 ],
 [
 "en-IN",
+"That is adding",
+"That is adding!"
+],
+[
+"en-IN",
 "That was good",
 "That was good!"
 ],
@@ -5897,6 +6196,11 @@
 ],
 [
 "en-IN",
+"Thirteen",
+"Thirteen!"
+],
+[
+"en-IN",
 "Thread"
 ],
 [
@@ -5914,7 +6218,17 @@
 ],
 [
 "en-IN",
+"Three and five make eight",
+"Three and five make eight!"
+],
+[
+"en-IN",
 "Three and four"
+],
+[
+"en-IN",
+"Three and four make seven",
+"Three and four make seven!"
 ],
 [
 "en-IN",
@@ -5926,7 +6240,17 @@
 ],
 [
 "en-IN",
+"Three and one make four",
+"Three and one make four!"
+],
+[
+"en-IN",
 "Three and seven"
+],
+[
+"en-IN",
+"Three and seven make ten",
+"Three and seven make ten!"
 ],
 [
 "en-IN",
@@ -5934,11 +6258,26 @@
 ],
 [
 "en-IN",
+"Three and six make nine",
+"Three and six make nine!"
+],
+[
+"en-IN",
 "Three and three"
 ],
 [
 "en-IN",
+"Three and three make six",
+"Three and three make six!"
+],
+[
+"en-IN",
 "Three and two"
+],
+[
+"en-IN",
+"Three and two make five",
+"Three and two make five!"
 ],
 [
 "en-IN",
@@ -6093,6 +6432,16 @@
 ],
 [
 "en-IN",
+"Twelve",
+"Twelve!"
+],
+[
+"en-IN",
+"Twenty",
+"Twenty!"
+],
+[
+"en-IN",
 "Two",
 "Two!"
 ],
@@ -6102,11 +6451,26 @@
 ],
 [
 "en-IN",
+"Two and eight make ten",
+"Two and eight make ten!"
+],
+[
+"en-IN",
 "Two and five"
 ],
 [
 "en-IN",
+"Two and five make seven",
+"Two and five make seven!"
+],
+[
+"en-IN",
 "Two and four"
+],
+[
+"en-IN",
+"Two and four make six",
+"Two and four make six!"
 ],
 [
 "en-IN",
@@ -6118,7 +6482,17 @@
 ],
 [
 "en-IN",
+"Two and one make three",
+"Two and one make three!"
+],
+[
+"en-IN",
 "Two and seven"
+],
+[
+"en-IN",
+"Two and seven make nine",
+"Two and seven make nine!"
 ],
 [
 "en-IN",
@@ -6126,11 +6500,26 @@
 ],
 [
 "en-IN",
+"Two and six make eight",
+"Two and six make eight!"
+],
+[
+"en-IN",
 "Two and three"
 ],
 [
 "en-IN",
+"Two and three make five",
+"Two and three make five!"
+],
+[
+"en-IN",
 "Two and two"
+],
+[
+"en-IN",
+"Two and two make four",
+"Two and two make four!"
 ],
 [
 "en-IN",
@@ -6141,6 +6530,11 @@
 "en-IN",
 "Two birds fly away",
 "Two birds fly away!"
+],
+[
+"en-IN",
+"Two mangoes",
+"Two mangoes."
 ],
 [
 "en-IN",
@@ -6249,6 +6643,11 @@
 ],
 [
 "en-IN",
+"We are living too",
+"We are living too!"
+],
+[
+"en-IN",
 "We made it",
 "We made it!"
 ],
@@ -6286,6 +6685,10 @@
 [
 "en-IN",
 "What does Sravani need?"
+],
+[
+"en-IN",
+"What does it eat?"
 ],
 [
 "en-IN",
@@ -6430,6 +6833,10 @@
 [
 "en-IN",
 "Where are the venus?"
+],
+[
+"en-IN",
+"Where does it live?"
 ],
 [
 "en-IN",
@@ -8285,6 +8692,38 @@
 ],
 [
 "en-IN",
+"Which one is heavier?"
+],
+[
+"en-IN",
+"Which one is lighter?"
+],
+[
+"en-IN",
+"Which one is longer?"
+],
+[
+"en-IN",
+"Which one is shorter?"
+],
+[
+"en-IN",
+"Which one is taller?"
+],
+[
+"en-IN",
+"Which one is the longest?"
+],
+[
+"en-IN",
+"Which one is the shortest?"
+],
+[
+"en-IN",
+"Which part of the body do we use?"
+],
+[
+"en-IN",
 "Which shape fits?"
 ],
 [
@@ -8308,6 +8747,10 @@
 [
 "en-IN",
 "Will it float or sink?"
+],
+[
+"en-IN",
+"Will the magnet pull it?"
 ],
 [
 "en-IN",
