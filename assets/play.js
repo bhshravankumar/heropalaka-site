@@ -18,7 +18,7 @@
   const no = b => { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); window.HPTING(300); window.HPSRAVANI('again'); };
   function won(words) {
     wins++; total++; save(); window.HPSTAR(D.key, total - 1); const t = window.HPWELL(), k = turn; window.HPSAY((words ? words + '! ' : '') + t);
-    if (wins % 3 === 0 && lvl < 3) { lvl++; save(); }
+    if (wins % 3 === 0 && lvl < 6) { lvl++; save(); }
     if (wins % 8 === 0) { window.HPDONE(8); return; }
     setTimeout(() => { if (k === turn) round(); }, 2000);
   }
@@ -35,7 +35,7 @@
 
   // ── memory: turn two cards; the same picture stays open ──
   function memory() {
-    const n = [3, 4, 6, 8][lvl] || 8, g = R(G.filter(x => x.w.length >= n)), w = shuf(g.w).slice(0, n), deck = shuf(w.concat(w));
+    const n = [3, 4, 6, 8, 9, 10, 12][lvl] || 8, g = R(G.filter(x => x.w.length >= n)), w = shuf(g.w).slice(0, n), deck = shuf(w.concat(w));
     setAsk(`<span>${g.i}</span>`, 'Find the pairs');
     let open = [], left = n, lock = false;
     cards(deck.map(x => `<i class="back">?</i><i class="face">${pic(x)}</i>`), 150, 'memo').forEach((b, i) => b.onclick = () => {
@@ -48,29 +48,29 @@
   }
   // ── odd one out: three (or more) of one kind and one that is not ──
   function odd() {
-    const n = [3, 3, 4, 5][lvl], g = R(G.filter(x => x.w.length >= n)), same = shuf(g.w).slice(0, n), other = R(ALL.filter(x => x.f !== g.f)), all = shuf(same.concat([other]));
+    const n = [3, 3, 4, 5, 6, 6, 7][lvl], g = R(G.filter(x => x.w.length >= n)), same = shuf(g.w).slice(0, n), other = R(ALL.filter(x => x.f !== g.f)), all = shuf(same.concat([other]));
     setAsk('🤔', 'Which one is different?');
     cards(all.map(pic), 180).forEach((b, i) => b.onclick = () => { if (all[i] === other) { b.classList.add('yes'); won('The ' + other.n.toLowerCase() + ' is not in ' + g.n.toLowerCase()); } else { window.HPSAY(all[i].n); no(b); } });
   }
   // ── what comes next: a pattern, then three to choose from ──
   function next() {
-    const unit = R([['AB'], ['AB'], ['AAB', 'ABB', 'AB'], ['ABC', 'AABB', 'ABBC', 'ABC']][lvl]), rep = unit.repeat(6), long = rep.slice(0, [5, 5, 6, 7][lvl]), ans = rep[long.length];
-    const g = R(G.filter(x => x.w.length >= 4)), pick = shuf(g.w).slice(0, 3), map = { A: pick[0], B: pick[1], C: pick[2] };
+    const unit = R([['AB'], ['AB'], ['AAB', 'ABB', 'AB'], ['ABC', 'AABB', 'ABBC', 'ABC'], ['ABCD', 'AABC', 'ABAC', 'ABBC'], ['ABCD', 'AABBC', 'ABCB', 'ABBCC'], ['ABCD', 'AABCD', 'ABCDB', 'AABBCD']][lvl]), rep = unit.repeat(6), long = rep.slice(0, [5, 5, 6, 7, 7, 8, 8][lvl]), ans = rep[long.length];
+    const g = R(G.filter(x => x.w.length >= 5)), pick = shuf(g.w).slice(0, 4), map = { A: pick[0], B: pick[1], C: pick[2], D: pick[3] };
     setAsk('❓', 'What comes next?');
-    const opts = shuf([map.A, map.B, map.C].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3));
+    const opts = shuf([...new Set(unit.split(''))].map(c => map[c]).concat(unit.includes('C') ? [] : [map.C]));
     B.className = 'next'; B.innerHTML = `<div class="row">${long.split('').map((c, i) => `<b style="animation-delay:${i * .12}s">${pic(map[c])}</b>`).join('')}<b class="q">?</b></div><div class="opts"></div>`;
     const o = B.querySelector('.opts');
     opts.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pic'; b.innerHTML = pic(x); b.onclick = () => { if (x === map[ans]) { b.classList.add('yes'); const q = B.querySelector('.q'); q.innerHTML = pic(x); q.classList.add('ok'); won(); } else no(b); }; o.appendChild(b); });
   }
   // ── shadows: which picture makes this shadow? ──
   function shadow() {
-    const n = [3, 3, 4, 5][lvl], g = R(G), x = R(EMO.filter(y => y.g === g.k)) || R(EMO), others = shuf((lvl >= 2 ? EMO.filter(y => y.g === x.g) : EMO).filter(y => y.p !== x.p)).slice(0, n - 1), all = shuf(others.concat([x]));
+    const n = [3, 3, 4, 5, 6, 6, 6][lvl], g = R(G), x = R(EMO.filter(y => y.g === g.k)) || R(EMO), others = shuf((lvl >= 2 ? EMO.filter(y => y.g === x.g) : EMO).filter(y => y.p !== x.p)).slice(0, n - 1), all = shuf(others.concat([x]));
     setAsk(`<span class="shd">${x.p}</span>`, 'Whose shadow is this?');
     cards(all.map(pic), 170).forEach((b, i) => b.onclick = () => { if (all[i] === x) { b.classList.add('yes'); ask.querySelector('.shd').classList.add('lit'); won(x.n); } else { window.HPSAY(all[i].n); no(b); } });
   }
   // ── spot the difference: two pictures of a shelf; tap what changed on the right ──
   function spot() {
-    const n = [6, 6, 9, 12][lvl], d = [1, 1, 2, 3][lvl], g = R(G.filter(x => x.w.length >= n + d)), base = shuf(g.w).slice(0, n), spare = g.w.filter(x => !base.includes(x)), ch = shuf([...Array(n).keys()]).slice(0, d);
+    const n = [6, 6, 9, 12, 12, 16, 16][lvl], d = [1, 1, 2, 3, 4, 4, 5][lvl], g = R(G.filter(x => x.w.length >= n + d)), base = shuf(g.w).slice(0, n), spare = g.w.filter(x => !base.includes(x)), ch = shuf([...Array(n).keys()]).slice(0, d);
     const right = base.slice(); ch.forEach((k, j) => { right[k] = spare[j % spare.length]; });
     setAsk(`<span>👀</span><span class="cnt">${'<i></i>'.repeat(d)}</span>`, d > 1 ? 'Find ' + d + ' changes in the second picture' : 'What changed in the second picture?');
     const cols = n === 6 ? 3 : n === 9 ? 3 : 4;
@@ -83,7 +83,7 @@
   }
   // ── letter grid: every one of this letter in the grid ──
   function lgrid() {
-    const S = SETS[sub] || SETS.cap, size = [4, 4, 5, 6][lvl], c = R(S), like = (LOOK[c] || '').split('').filter(x => S.includes(x)), k = Math.min(3 + lvl, 7), cells = [];
+    const S = SETS[sub] || SETS.cap, size = [4, 4, 5, 6, 6, 7, 7][lvl], c = R(S), like = (LOOK[c] || '').split('').filter(x => S.includes(x)), k = Math.min(3 + lvl, 9), cells = [];
     for (let i = 0; i < size * size; i++) cells.push(i < k ? c : lvl >= 2 && like.length && Math.random() < .4 ? R(like) : R(S.filter(x => x !== c)));
     const g = shuf(cells), te = sub === 'te';
     setAsk(`<b class="${te ? 'te' : ''}">${c}</b><span class="cnt">${'<i></i>'.repeat(k)}</span>`, te ? 'Find every ' + c : 'Find every ' + (sub === 'num' ? 'number ' : sub === 'small' ? 'small ' : 'letter ') + c);
@@ -93,7 +93,7 @@
   }
   // ── word search: short words with their pictures, hidden across and down; touch the first letter and slide to the last ──
   function wsearch() {
-    const size = [5, 5, 6, 7][lvl], nw = [2, 2, 3, 4][lvl], pool = D.hw ? shuf(D.hw.filter(x => x.c.length >= 2 && x.c.length <= size)) : shuf(EMO.filter(x => /^[A-Za-z]{3,}$/.test(x.n) && x.n.length <= size)).filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
+    const size = [5, 5, 6, 7, 7, 8, 8][lvl], nw = [2, 2, 3, 4, 5, 5, 6][lvl], pool = D.hw ? shuf(D.hw.filter(x => x.c.length >= 2 && x.c.length <= size)) : shuf(EMO.filter(x => /^[A-Za-z]{3,}$/.test(x.n) && x.n.length <= size)).filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
     let grid, placed;
     for (let tries = 0; tries < 60; tries++) {
       grid = Array(size * size).fill(''); placed = [];
@@ -128,7 +128,7 @@
   }
   // ── maze: take the little one to its food; slide or tap the next square ──
   function maze() {
-    const n = [4, 5, 7, 9][lvl], wall = Array(n * n).fill(0).map(() => [1, 1, 1, 1]), seen = new Set([0]), st = [0];      // walls: top right bottom left
+    const n = [4, 5, 7, 9, 10, 11, 12][lvl], wall = Array(n * n).fill(0).map(() => [1, 1, 1, 1]), seen = new Set([0]), st = [0];      // walls: top right bottom left
     while (st.length) { const c = st[st.length - 1], x = c % n, y = Math.floor(c / n), nb = [[0, -1, 0, 2], [1, 0, 1, 3], [0, 1, 2, 0], [-1, 0, 3, 1]].map(([dx, dy, a, b]) => [x + dx, y + dy, a, b]).filter(([X, Y]) => X >= 0 && Y >= 0 && X < n && Y < n && !seen.has(Y * n + X));
       if (!nb.length) { st.pop(); continue; } const [X, Y, a, b] = R(nb), q = Y * n + X; wall[c][a] = 0; wall[q][b] = 0; seen.add(q); st.push(q); }
     const pair = R([['🐰', '🥕'], ['🐭', '🧀'], ['🐶', '🦴'], ['🐝', '🌻'], ['🐵', '🍌'], ['🐻', '🍯'], ['🐔', '🌽'], ['🐟', '🐚'], ['🚗', '🏠'], ['🐘', '🍉']].filter(p => window.HPOK(p[0]) && window.HPOK(p[1])));
@@ -147,13 +147,13 @@
 
   // ── గుణింతాలు: క + ి = ? ──
   function gun() {
-    const S = D.signs, top = [5, 5, 10, 15][lvl], n = [3, 3, 4, 5][lvl], c = R(D.cons), i = 1 + Math.floor(Math.random() * (top - 1)), others = shuf([...Array(top).keys()].filter(j => j !== i)).slice(0, n - 1), all = shuf(others.concat([i]));
+    const S = D.signs, top = [5, 5, 10, 15, 15, 15, 15][lvl], n = [3, 3, 4, 5, 6, 6, 7][lvl], c = R(D.cons), i = 1 + Math.floor(Math.random() * (top - 1)), others = shuf([...Array(top).keys()].filter(j => j !== i)).slice(0, n - 1), all = shuf(others.concat([i]));
     setAsk(`<b class="te">${c}</b><span class="pl">+</span><b class="te sg">◌${S[i]}</b>`, c + S[i]);
     cards(all.map(j => `<b class="te big">${c + S[j]}</b>`), 170).forEach((b, k) => b.onclick = () => { if (all[k] === i) { b.classList.add('yes'); won(c + S[i]); } else no(b); });
   }
   // ── dot to dot: 1 → 2 → 3 …, then the picture comes ──
   function dots() {
-    const P = R(D.pics), want = [6, 8, 12, 18][lvl];
+    const P = R(D.pics), want = [6, 8, 12, 18, 22, 26, 30][lvl];
     let pts = P.p.map(p => p.slice());
     while (pts.length < want) { let b = 0, bl = -1; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > bl) { bl = l; b = i; } }); const q = pts[(b + 1) % pts.length]; pts.splice(b + 1, 0, [(pts[b][0] + q[0]) / 2, (pts[b][1] + q[1]) / 2]); }
     const st = Math.floor(Math.random() * pts.length); pts = pts.slice(st).concat(pts.slice(0, st));
@@ -169,31 +169,31 @@
     B.onpointermove = e => { if (!down) return; const el = document.elementFromPoint(e.clientX, e.clientY), g = el && el.closest && el.closest('.d'); if (g) hit(+g.dataset.i); };
     mark();
   }
-  // ── muggu: a grid of dots and a muggu to draw over it, dot to dot; every muggu is new and the same all round (8 ways) ──
+  // ── rangoli (was muggu; owner, 23 Dec 2026): a grid of dots and a rangoli to draw over it, dot to dot; every muggu is new and the same all round (8 ways) ──
   function muggu() {
-    const n = [5, 5, 5, 7][lvl], c = (n - 1) / 2, key = (a, b) => a < b ? a + '-' + b : b + '-' + a, id = (x, y) => y * n + x;
+    const n = [5, 5, 5, 7, 7, 7, 9][lvl], c = (n - 1) / 2, key = (a, b) => a < b ? a + '-' + b : b + '-' + a, id = (x, y) => y * n + x;
     const sym = ([x, y]) => { const dx = x - c, dy = y - c; return [[dx, dy], [-dx, dy], [dx, -dy], [-dx, -dy], [dy, dx], [-dy, dx], [dy, -dx], [-dy, -dx]].map(([a, b]) => [a + c, b + c]); };
     const T = new Set(); let guard = 0;
-    while (T.size < [12, 12, 24, 40][lvl] && guard++ < 400) {
+    while (T.size < [12, 12, 24, 40, 48, 56, 72][lvl] && guard++ < 600) {
       const x = Math.floor(Math.random() * n), y = Math.floor(Math.random() * n), [dx, dy] = R([[1, 0], [0, 1], [1, 1], [1, -1], [1, 1], [1, -1]]), X = x + dx, Y = y + dy;
       if (X < 0 || Y < 0 || X >= n || Y >= n) continue;
       const A = sym([x, y]), Bq = sym([X, Y]); A.forEach((p, i) => T.add(key(id(p[0], p[1]), id(Bq[i][0], Bq[i][1])))); }
     const pos = i => [10 + (i % n) * 80 / (n - 1), 10 + Math.floor(i / n) * 80 / (n - 1)], seg = k => k.split('-').map(Number);
     const ink = ['#E8445A', '#F79A1E', '#2FB463', '#2C8CEB', '#8E44D9', '#FF6FA5'];
-    setAsk('<span>✳️</span>', 'Draw the muggu. Go from dot to dot.');
+    setAsk('<span>✳️</span>', 'Draw the rangoli. Go from dot to dot.');
     B.className = 'mg'; B.innerHTML = `<svg viewBox="0 0 100 100">${[...T].map(k => { const [a, b] = seg(k).map(pos); return `<line data-k="${k}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; }).join('')}${[...Array(n * n).keys()].map(i => `<circle data-i="${i}" cx="${pos(i)[0]}" cy="${pos(i)[1]}" r="2.6"/>`).join('')}</svg>`;
     const sv = B.querySelector('svg'); let last = null, got = 0, down = false; fitBox(sv);
     const at = e => { const r = sv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100; let best = null, bd = 1e9;
       for (let i = 0; i < n * n; i++) { const p = pos(i), d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = i; } } return bd < 40 / (n - 1) * .9 ? best : null; };
     const go = i => { if (i === null) return; if (last !== null && i !== last) { const k = key(last, i), l = B.querySelector(`line[data-k="${k}"]`);
         if (l && !l.classList.contains('on')) { l.classList.add('on'); l.style.stroke = ink[got % ink.length]; got++; window.HPTING(520 + got * 12);
-          if (got === T.size) { B.classList.add('end'); won('What a lovely muggu'); } } }
+          if (got === T.size) { B.classList.add('end'); won('What a lovely rangoli'); } } }
       last = i; B.querySelectorAll('circle').forEach(cn => cn.classList.toggle('cur', +cn.dataset.i === i)); };
     sv.onpointerdown = e => { down = true; try { sv.setPointerCapture(e.pointerId); } catch (_) {} last = null; go(at(e)); };
     sv.onpointermove = e => { if (down) go(at(e)); }; sv.onpointerup = sv.onpointercancel = () => { down = false; };
   }
   const GAMES = { memory, odd, next, shadow, spot, lgrid, wsearch, maze, gun, dots, muggu };
-  function round() { turn++; FITS = []; B.removeAttribute('style'); B.onpointerdown = B.onpointermove = B.onpointerup = null; $('#now').innerHTML = D.modes ? (D.modes.find(m => m[0] === sub) || D.modes[0])[1] : '⭐'.repeat(lvl); GAMES[D.game](); }
+  function round() { turn++; FITS = []; B.removeAttribute('style'); B.onpointerdown = B.onpointermove = B.onpointerup = null; $('#now').innerHTML = D.modes ? (D.modes.find(m => m[0] === sub) || D.modes[0])[1] : (lvl <= 3 ? '⭐'.repeat(lvl) : '🌟'.repeat(lvl - 3)); GAMES[D.game](); }
   $('#again').onclick = round;
   $('#lvdone a').onclick = e => { e.preventDefault(); $('#lvdone').close(); round(); };
   $('#lvdone [data-close]').addEventListener('click', round);

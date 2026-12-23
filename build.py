@@ -92,7 +92,7 @@ SECTIONS = [
         ("🚗", "Palaka Ride", "/play/ride/", "ride", 60, "car ride game levels counting plus minus letters road trip palaka"),
         ("find", "Find it", "/play/find/", "find", 60, "find seek hidden pictures letters numbers flowers animals look"), ("paint", "Colouring", "/play/colouring/", "paint", 40, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 40, "jigsaw animals pieces"),
         ("cards", "Memory", "/play/memory/", "memory", 50, "memory game pairs cards"), ("🤔", "Odd one out", "/play/odd-one-out/", "odd", 50, "odd one out different"),
-        ("❓", "What next", "/play/what-next/", "next", 50, "pattern what comes next"), ("👀", "Spot it", "/play/spot/", "spot", 50, "spot the difference"), ("🐰", "Maze", "/play/maze/", "maze", 50, "maze way path"), ("🔢", "Dots", "/play/dots/", "dots", 50, "dot to dot connect numbers join"), ("✳️", "Muggu", "/play/muggu/", "muggu", 50, "muggu rangoli kolam dots draw sankranti"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
+        ("❓", "What next", "/play/what-next/", "next", 50, "pattern what comes next"), ("👀", "Spot it", "/play/spot/", "spot", 50, "spot the difference"), ("🐰", "Maze", "/play/maze/", "maze", 50, "maze way path"), ("🔢", "Dots", "/play/dots/", "dots", 50, "dot to dot connect numbers join"), ("✳️", "Rangoli", "/play/rangoli/", "muggu", 50, "rangoli muggu kolam dots draw sankranti diwali"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
     ("తెలుగు", "#F0A030", "#9A6200", [
         ("అ", "అ ఆ ఇ", "/telugu/tracing/achulu/", "achulu", 16, "telugu letters aksharalu achulu vowels tracing write"), ("క", "క ఖ గ", "/telugu/tracing/hallulu/", "hallulu", 36, "telugu letters aksharalu hallulu consonants tracing write"), ("కా", "గుణింతాలు", "/telugu/guninthalu/ka/", "gun-ka", 15, "telugu guninthalu ka kaa ki kee matra"), ("❓", "ఏది కి?", "/telugu/guninthalu/game/", "gun", 50, "telugu guninthalu game matra which"), ("sound", "వినండి", "", "", 0, "telugu listen words"),
         ("lotus", "పద్యాలు", "", "", 0, "telugu padyalu slokalu"), ("lamp", "పండుగలు", "", "", 0, "telugu festivals sankranti ugadi diwali")]),
@@ -100,14 +100,14 @@ SECTIONS = [
         ("अ", "अ आ इ", "/hindi/tracing/swar/", "swar", 13, "hindi letters swar vowels tracing akshar"), ("क", "क ख ग", "/hindi/tracing/vyanjan/", "vyanjan", 36, "hindi letters vyanjan consonants tracing"),
         ("picture", "शब्द", "/hindi/words/", "hiwords", 117, "hindi words shabd pictures phonetics animals fruits"), ("🔎", "शब्द खोज", "/hindi/word-search/", "hiws", 50, "hindi word search shabd khoj"),
         ("🔠", "अ grid", "/play/letter-grid/#hi", "", 0, "hindi letter grid find")]),
-    ("Languages", "#13A39A", "#0C6E68", [("అ", "తెలుగు", "/telugu/", "", 0, "telugu letters"), ("अ", "हिंदी", "/hindi/", "", 0, "hindi letters")] +
-     [((L[8] or L[9]).split()[0], L[2], "/%s/" % L[1], "", 0, "%s letters tracing %s alphabet" % (L[3].lower(), L[1])) for L in langs.LANGS]),
     ("Basics", "#8E6CD9", "#5E43A6", [
         ("lines", "Lines", "/english/tracing/lines/", "lines", 8, "tracing standing sleeping slanting line pattern"), ("curves", "Curves", "/english/tracing/curves/", "curves", 8, "tracing circles zigzag wave pattern"),
         ("colours", "Colours", "/english/colours/", "colours", 10, "colors names sort"), ("shapes", "Shapes", "/english/words/#shapes", "", 0, "circle square triangle")]),
 ]
-# the kids' page, top to bottom (owner, 22 Dec 2026): basics, English, all the other languages in one row, numbers, play
-HOME = [(6, "sun"), (0, "balloon"), (5, "kite"), (1, "fish"), (2, "balloon")]
+# the kids' page, top to bottom (owner, 23 Dec 2026): basics, English, numbers, Telugu, Hindi, play – and the Palaka Ride card under play.
+# Only three languages from now on: English, Telugu, Hindi (the owner can look after these himself); the other 16 pages now lead home.
+HOME = [(5, "sun"), (0, "balloon"), (1, "fish"), (3, "kite"), (4, "sun"), (2, "balloon")]
+LANGS_ON = []      # langs.LANGS (Tamil … Sindhi) are switched off – owner, 23 Dec 2026
 
 
 def icon(k):
@@ -255,10 +255,12 @@ def hello():
 
 
 def home():
-    ride = ('<a class="ridecard" href="/play/ride/" aria-label="Palaka Ride"><img src="/assets/img/palaka-car.webp" alt="" width="180" height="128"><span><b>Palaka Ride</b>'
-            '<i>🐦 ➕ ➖ 🎈 🌉</i></span><em>▶</em></a>')
-    b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + ride + "".join(
-        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, {x[1]: x[0] for x in CATS}[n], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, f in HOME for t, c, d, its in [SECTIONS[n]]) + "</div>"
+    lv = "".join('<i class="%s">%s</i>' % ("on" if k < 3 else "", "⭐" if k < 3 else k + 1) for k in range(6))
+    ride = ('<a class="ridecard" href="/play/ride/" aria-label="Palaka Ride – play"><span class="rsky"><i class="rcl"></i><i class="rcl c2"></i></span>'
+            '<span class="rmap" aria-hidden="true">%s</span><span class="rroad" aria-hidden="true"><i></i></span>'
+            '<img src="/assets/img/palaka-car.webp" alt="" width="220" height="157"><span class="rtx"><b>Palaka Ride</b><small>60 levels</small></span><em>▶</em></a>') % lv
+    b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
+        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, {x[1]: x[0] for x in CATS}[n], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, f in HOME for t, c, d, its in [SECTIONS[n]]) + ride + "</div>"
     b += '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "HERO Palaka", "url": BASE + "/", "inLanguage": ["en", "te", "hi"]},
         {"@type": "Organization", "name": "HERO Palaka", "url": BASE + "/", "logo": BASE + "/apple-touch-icon.png", "sameAs": [LINKS["channel"]]}]}, ensure_ascii=False)
@@ -697,19 +699,16 @@ CATS = [  # path, section index, page title, description, heading for parents, p
     ("/numbers/", 1, "Numbers for kids – 123 tracing, counting, shapes", "Free number games for kids: trace 0 to 9, count things up to 20, learn shapes and match shadows. No ads, no sign-up.",
      "Number games for young children", ["Trace numbers 0 to 9 with a finger, then count real things: touch each one once and pick how many. Shapes and Shadows train the eyes for maths.",
      "No timers and no wrong-answer buzzers – a wrong pick only says “let's count again”."], [("/numbers/tracing/digits/", "Trace 0–9"), ("/numbers/count/", "Count 1–20")]),
-    ("/play/", 2, "Learning games for kids – colouring, puzzles, memory, maze, muggu", "Free learning games for children aged 2 to 6: colouring pages that come alive, jigsaw puzzles, memory, odd one out, patterns, spot the difference, mazes, dot to dot and muggu.",
+    ("/play/", 2, "Learning games for kids – colouring, puzzles, memory, maze, rangoli", "Free learning games for children aged 2 to 6: colouring pages that come alive, jigsaw puzzles, memory, odd one out, patterns, spot the difference, mazes, dot to dot and rangoli.",
      "Play and learn", ["Forty colouring pages drawn by us – animals, flowers, festivals, birds and vehicles – and each one comes alive when it is finished. The same pictures become jigsaw puzzles of 4, 6 or 9 pieces.",
-     "Find it, Memory, Odd one out, What comes next, Spot it, Maze, Dots and Muggu take from a bank of 500 pictures, so nearly every round is new, and each slowly gets harder."], [("/play/find/", "Find it"), ("/play/muggu/", "Muggu")]),
+     "Find it, Memory, Odd one out, What comes next, Spot it, Maze, Dots and Rangoli take from a bank of 500 pictures, so nearly every round is new, and each slowly gets harder."], [("/play/find/", "Find it"), ("/play/rangoli/", "Rangoli")]),
     ("/telugu/", 3, "తెలుగు అక్షరాలు – Telugu letters for kids: అ ఆ ఇ, క ఖ గ, గుణింతాలు", "పిల్లల కోసం తెలుగు: అచ్చులు, హల్లులు వేలితో రాయడం, గుణింతాలు, ఆటలు. Free Telugu learning games and worksheets – no ads, no sign-up.",
      "తెలుగు నేర్చుకుందాం", ["అ నుండి అః వరకు 16 అచ్చులు, క నుండి ఱ వరకు 36 హల్లులు – ప్రతి అక్షరం ఎక్కడ మొదలుపెట్టాలో, ఏ వైపు రాయాలో చూపిస్తుంది. తర్వాత 26 అక్షరాలకు గుణింతాలు: క కా కి కీ … కః.",
      "Trace all 52 Telugu letters and the guninthalu with a finger, play “ఏది కి?”, and print worksheets of every letter."], [("/telugu/letters/", "ప్రతి అక్షరం ఎలా రాయాలి"), ("/parents/telugu-letters/", "తెలుగు ఎలా నేర్పించాలి"), ("/telugu/worksheets/", "Worksheets – 52 letters")]),
     ("/hindi/", 4, "हिंदी वर्णमाला – Hindi letters for kids: अ आ इ, क ख ग", "बच्चों के लिए हिंदी: स्वर और व्यंजन उंगली से लिखें, अक्षर खोजें। Free Hindi learning games – no ads, no sign-up.",
      "हिंदी सीखें", ["अ से अः तक 13 स्वर और क से ज्ञ तक 36 व्यंजन – पहले अक्षर, फिर खड़ी पाई, आख़िर में शिरोरेखा, जैसे स्कूल में सिखाते हैं।",
      "Trace the Hindi letters with a finger, find them in the letter grid and in Find it."], [("/hindi/letters/", "हर अक्षर कैसे लिखें"), ("/parents/hindi-letters/", "हिंदी कैसे सिखाएँ")]),
-    ("/languages/", 5, "Letters for kids in 18 languages – Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Sanskrit, Konkani, Sinhala, Kashmiri, Sindhi", "Free letter tracing for young children in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Sanskrit, Konkani, Sinhala, Kashmiri and Sindhi: letters and small words, traced with a finger. No ads, no sign-up.",
-     "Languages", ["Pick a language, then trace its letters and a few small words with a finger. Telugu and Hindi show the way to write each letter; for the others the letters come from your phone's own font, big and light, and your child paints over them.",
-     "More languages are coming. If a letter or word looks wrong in your language, please tell us – we will fix it."], [("/play/letter-grid/", "Letter grid")]),
-    ("/basics/", 6, "First steps to writing – lines, curves, colours and shapes for kids", "Before letters: standing, sleeping and slanting lines, curves and circles, colours and shapes – free first writing games for children aged 2 to 5. No ads, no sign-up.",
+    ("/basics/", 5, "First steps to writing – lines, curves, colours and shapes for kids", "Before letters: standing, sleeping and slanting lines, curves and circles, colours and shapes – free first writing games for children aged 2 to 5. No ads, no sign-up.",
      "Before letters", ["Every letter in every language is made of lines and curves. Children who first trace lines, curves and circles find letters easier.",
      "Colours and shapes train the eyes: naming, finding and sorting."], [("/english/tracing/lines/", "Lines"), ("/english/tracing/curves/", "Curves")]),
 ]
@@ -757,7 +756,7 @@ PLAYS = [  # path, game, title, page title, description, icon for the sheet
     ("/english/word-search/", "wsearch", "Word search", "Word search for kids – with pictures", "Short words with their pictures hidden in a grid: slide your finger across the word. For ages 5 and up. Free, no login."),
     ("/telugu/guninthalu/game/", "gun", "ఏది కి?", "తెలుగు గుణింతాలు ఆట – Telugu guninthalu game: which one is కి?", "క + ి = ? Pick the right గుణింతం from three or more. Telugu letters game for kids, new every round. Free, no login."),
     ("/play/dots/", "dots", "Dots", "Dot to dot for kids – join 1 2 3 and see the picture", "Join the dots in order, 1, 2, 3 …, and a picture appears: a star, a fish, a house, a rocket and more. Learn to count while you play. Free, no login."),
-    ("/play/muggu/", "muggu", "Muggu", "Muggu for kids – draw a chukkala muggu (rangoli) with your finger", "A grid of dots and a muggu to follow: slide your finger from dot to dot and draw it. A new muggu every time, bigger as you go. Free, no login."),
+    ("/play/rangoli/", "muggu", "Rangoli", "Rangoli for kids – draw a dot rangoli (muggu, kolam) with your finger", "A grid of dots and a rangoli to follow: slide your finger from dot to dot and draw it. A new rangoli every time, bigger as you go. Free, no login."),
     ("/play/maze/", "maze", "Maze", "Maze for kids – help the bunny find the carrot", "Slide your finger to take the little one to its food. A new maze every time, bigger as you go. Free, no login."),
 ]
 
@@ -775,11 +774,11 @@ def play_page(path, kind, title, ptitle, desc, extra=None, lang="en"):
     if kind == "lgrid":
         data["te"] = [x["n"] for x in telugu.ACHULU + telugu.HALLULU if len(x["n"]) == 1]
         data["hi"] = [x["n"] for x in hindi.SWAR + hindi.VYANJAN if len(x["n"]) == 1]
-        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"], ["hi", "अ"]] + [[L[0], (L[8] or L[9]).split()[0]] for L in langs.LANGS]
-        data["more"] = {L[0]: [c for c in (L[8] + " " + L[9]).split() if len(c) == 1] for L in langs.LANGS}
+        data["modes"] = [["cap", "ABC"], ["small", "abc"], ["num", "123"], ["te", "అ"], ["hi", "अ"]] + [[L[0], (L[8] or L[9]).split()[0]] for L in LANGS_ON]
+        data["more"] = {L[0]: [c for c in (L[8] + " " + L[9]).split() if len(c) == 1] for L in LANGS_ON}
     modes = "".join('<button type="button" class="ico" data-m="%s" aria-label="%s"><b class="n%d">%s</b></button>' % (k, i, len(i), i) for k, i in data.get("modes", []))
     sh = '<div class="sh" id="pick" hidden>%s<div class="tabs lvls">%s</div></div>' % ('<div class="tabs big">%s</div>' % modes if modes else "",
-        "".join('<button type="button" class="ico" data-l="%d" aria-label="Level %d"><b>%s</b></button>' % (l, l, "⭐" * l) for l in (1, 2, 3)))
+        "".join('<button type="button" class="ico" data-l="%d" aria-label="Level %d"><b>%s</b></button>' % (l, l, "⭐" * l if l <= 3 else "🌟" * (l - 3)) for l in (1, 2, 3, 4, 5, 6)))
     nxt = dict((k, p) for p, k, *_r in PLAYS)
     order = [k for _p, k, *_r in PLAYS]
     return game(path, title, ptitle, desc, '<button type="button" class="askq find" id="ask" hidden></button><div id="pb"></div>',
@@ -850,7 +849,7 @@ def free_page(L, part):
 
 def lang_pages():
     out = {}
-    for L in langs.LANGS:
+    for L in LANGS_ON:
         code, slug, native, en, c, d, tag, font, vow, con, words = L
         its = [(x[2][0].get("p") or x[2][0]["t"], x[1] if k != "words" else words[0][0], "/%s/tracing/%s/" % (slug, k), "%s-%s" % (code, k[0]), len(x[2]), "") for x in lang_parts(L) for k in [x[0]]]
         its.append(("🔠", (vow or con).split()[0] + " grid", "/play/letter-grid/#" + code, "", 0, ""))
@@ -1003,7 +1002,7 @@ def voice_list():
         for w in g["w"]:
             add("hi-IN", w["n"])
             add("hi-IN", w["n"] + " कहाँ है?")
-    for L in langs.LANGS:
+    for L in LANGS_ON:
         if L[0] in VOICE_OK:
             for _k, _l, items in lang_parts(L):
                 for it in items:
@@ -1032,7 +1031,7 @@ def ride_langs():
     hl = [x["n"] for x in hindi.SWAR + hindi.VYANJAN]
     out.append({"code": "hi", "tag": "hi", "name": "हिंदी", "en": "Hindi", "first": "अ", "c": "#E0457B", "letters": hl, "voice": "hi-IN",
                 "words": firsts([(w["n"], w["p"]) for g in hi_word_sets() for w in g["w"] if " " not in w["n"]], hl)})
-    for L in langs.LANGS:
+    for L in LANGS_ON:
         letters = (L[8] + " " + L[9]).split()
         out.append({"code": L[0], "tag": L[6], "name": L[2], "en": L[3], "first": letters[0], "c": L[4], "letters": letters, "voice": VOICE_OK.get(L[0]), "words": firsts(L[10], letters)})
     return out
@@ -1047,8 +1046,8 @@ def ride_page():
          '<script>window.RIDE=%s;</script><script src="%s" defer></script>') % (
         ver("ride.css"), ic('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>'), ic('<path d="M4 10h4l8-5v14l-8-5H4zM19 9q2 3 0 6"/>'),
         json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver("ride.js"))
-    return page("/play/ride/", "kids", "Palaka Ride – a learning car game for kids: counting, plus, minus and letters in 19 languages – HERO Palaka",
-                "Drive the Palaka car with Sravani: clear the road by counting birds, adding apples, tracing bridges and finding letters. Levels from easy to harder, in English, Telugu, Hindi and 16 more languages. Free, no ads, no login.",
+    return page("/play/ride/", "kids", "Palaka Ride – a learning car game for kids: counting, plus, minus and letters in English, Telugu and Hindi – HERO Palaka",
+                "Drive the Palaka car with Sravani: clear the road by counting birds, adding apples, tracing bridges and finding letters. Levels from easy to harder, in English, Telugu and Hindi. Free, no ads, no login.",
                 b, True)
 
 
@@ -1060,6 +1059,13 @@ def main():
              "/hindi/words/": hi_words_page(), "/hindi/word-search/": hi_ws_page(), "/play/ride/": ride_page(), **lang_pages()}
     pages.update({bs + x[0] + "/": trace_page(x[0]) for x, bs in SETS})
     old = {"/stories/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place
+    old["/languages/"] = "/"
+    old["/play/muggu/"] = "/play/rangoli/"      # Muggu is called Rangoli now (owner, 23 Dec 2026)
+    for L in langs.LANGS:                 # the 16 languages switched off (owner, 23 Dec 2026): their pages lead home
+        old["/%s/" % L[1]] = "/"
+        vow, con = L[8].split(), L[9].split()
+        for part in (["vowels", "consonants"] if vow else ["letters"]) + ["words"]:
+            old["/%s/tracing/%s/" % (L[1], part)] = "/"
     for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:
         d = os.path.join(HERE, *[p for p in path.split("/") if p])
         os.makedirs(d, exist_ok=True)

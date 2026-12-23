@@ -23,7 +23,7 @@
   const splash = () => { if (SET.sound === false) return; try { const a = ac(), n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .6, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 2) * .4; const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1200; n.buffer = b; n.connect(f).connect(a.destination); n.start(); } catch (_) {} };
   const whoosh = () => { if (SET.sound === false) return; try { const a = ac(), n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .5, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / x.length) * .25; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; n.buffer = b; n.connect(f).connect(a.destination); n.start(); } catch (_) {} };
 
-  // ── the car: Palaka on wheels, Sravani at the wheel ──
+  // ── the car: Palaka drives himself; Sravani rides with her seatbelt on (no steering wheel – YouTube/kids: a child is never shown driving) ──
   const CAR = `<div class="car" id="car"><img class="sv" src="/assets/img/sravani-wave.svg" alt=""><svg viewBox="0 0 420 300" aria-hidden="true">
 <defs><linearGradient id="rwd" x2="0" y2="1"><stop stop-color="#D08F4E"/><stop offset=".5" stop-color="#B0713A"/><stop offset="1" stop-color="#8F5527"/></linearGradient>
 <linearGradient id="rst" x2=".6" y2="1"><stop stop-color="#34534A"/><stop offset="1" stop-color="#1B2E27"/></linearGradient></defs>
@@ -38,7 +38,7 @@
 <circle class="lamp" cx="400" cy="190" r="14" fill="#FFE16A" stroke="#8F5527" stroke-width="4"/><rect x="380" y="232" width="34" height="14" rx="7" fill="#C9C2B2"/><rect x="6" y="232" width="30" height="14" rx="7" fill="#C9C2B2"/>
 <g class="horn"><circle cx="372" cy="112" r="9" fill="#E8445A" stroke="#8F5527" stroke-width="2.5"/><path d="M380 108h10l14-8v24l-14-8h-10z" fill="#FFD23D" stroke="#8F5527" stroke-width="2.5" stroke-linejoin="round"/></g>
 <g transform="rotate(-8 20 220)"><rect x="-6" y="214" width="30" height="12" rx="5" fill="#FFFDF6" stroke="#C9C2B2" stroke-width="2"/></g>
-<g transform="rotate(-20 220 112)"><circle cx="220" cy="112" r="17" fill="none" stroke="#3A2A26" stroke-width="5"/><path d="M220 112v14" stroke="#3A2A26" stroke-width="5"/></g></g>
+<g class="belt"><path d="M172 101L120 121" stroke="#B3261E" stroke-width="9" stroke-linecap="round"/><path d="M172 101L120 121" stroke="#E8574C" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="110" y="112" width="20" height="14" rx="4" fill="#C9C2B2" stroke="#6B6358" stroke-width="2.5"/><rect x="115" y="116" width="10" height="6" rx="2" fill="#6B6358"/></g></g>
 <g class="wh" style="transform-origin:105px 258px"><circle cx="105" cy="258" r="40" fill="#2B2B2B"/><circle cx="105" cy="258" r="22" fill="#C98A50" stroke="#8F5527" stroke-width="4"/><path d="M105 238v40M85 258h40" stroke="#8F5527" stroke-width="4"/><circle cx="105" cy="258" r="6" fill="#FFD23D"/></g>
 <g class="wh" style="transform-origin:315px 258px"><circle cx="315" cy="258" r="40" fill="#2B2B2B"/><circle cx="315" cy="258" r="22" fill="#C98A50" stroke="#8F5527" stroke-width="4"/><path d="M315 238v40M295 258h40" stroke="#8F5527" stroke-width="4"/><circle cx="315" cy="258" r="6" fill="#FFD23D"/></g>
 </svg><i class="puff"></i><i class="puff p2"></i></div>`;
