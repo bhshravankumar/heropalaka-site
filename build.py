@@ -15,6 +15,7 @@ import art
 import bank
 import hindi
 import langs
+import sci
 import pictures
 import telugu
 
@@ -786,7 +787,7 @@ PLAYS = [  # path, game, title, page title, description, icon for the sheet
 ]
 
 
-TEACH = ("living", "add")      # games that teach first (owner, 23 Dec 2026) – the others follow
+TEACH = ("add", "minus", "compare", "share", "measure", "groups", "grow", "living", "float", "weather", "homes", "senses", "food", "magnet")      # games that teach first (owner, 23 Dec 2026)
 
 
 def play_page(path, kind, title, ptitle, desc, extra=None, lang="en"):
@@ -798,6 +799,8 @@ def play_page(path, kind, title, ptitle, desc, extra=None, lang="en"):
         data["pics"] = DOTS
     if kind not in ("lgrid", "maze", "gun", "dots", "muggu") and not extra:
         data["groups"] = bank_sets()
+    if kind in ("grow", "float", "weather", "homes", "senses", "food", "magnet"):
+        data["sci"] = sci.data()
     data.update(extra or {})
     if kind == "lgrid":
         data["te"] = [x["n"] for x in telugu.ACHULU + telugu.HALLULU if len(x["n"]) == 1]
@@ -989,6 +992,11 @@ def voice_list():
         lang = {"achulu": "te-IN", "hallulu": "te-IN", "swar": "hi-IN", "vyanjan": "hi-IN"}.get(x[0], "en-IN")
         for it in x[4]:
             add(lang, it.get("say", ""))
+    for t in sci.lines():
+        add("en-IN", t, True)
+    pj = open(os.path.join(HERE, "assets", "play.js"), encoding="utf-8").read()      # the lessons' words, as play.js has them
+    for line in re.findall(r"say: '((?:[^'\\]|\\')+)'", pj[pj.index("const LESSONS = {"):pj.index("const GAMES = {")]):
+        add("en-IN", line.replace("\\'", "'"), True)
     NW = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
     for t in ("Living things eat.", "Living things drink water and grow. A plant is living. A dog is living. We are living too!", "A teddy cannot eat. It cannot grow. A teddy is not living.",
               "A car and a stone are not living.", "Living things go here. Not living things go here. Let us play!", "Two mangoes. One, two.", "One more comes!",

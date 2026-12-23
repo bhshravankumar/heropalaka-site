@@ -36,10 +36,10 @@
   // the lesson: a list of steps {h: picture html, say: words, ms: at least this long, go: (stage) => an animation}
   async function lesson(steps) {
     const k = turn; B.className = 'learn'; B.innerHTML = `<div class="lstage"></div><img class="lsv" src="/assets/img/sravani-point.svg" alt=""><button type="button" class="lskip" aria-label="Skip">⏭</button>`;
-    let stop = false; B.querySelector('.lskip').onclick = () => { stop = true; try { window.HPSPEAK(''); } catch (_) {} };
+    let stop = false, skipR; const skipP = new Promise(r => { skipR = r; }); B.querySelector('.lskip').onclick = () => { stop = true; skipR(); try { window.HPSPEAK(''); } catch (_) {} };
     const st = B.querySelector('.lstage');
     for (const s2 of steps) { if (stop || k !== turn) break; st.innerHTML = s2.h; st.classList.remove('in'); void st.offsetWidth; st.classList.add('in');
-      if (s2.go) s2.go(st); await talk(s2.say, s2.ms || 1800); if (s2.after) await wait(s2.after); }
+      if (s2.go) s2.go(st); await Promise.race([talk(s2.say, s2.ms || 1800), skipP]); if (s2.after && !stop) await wait(s2.after); }
     return k === turn;
   }
   function startCard(icon, go) {      // the first screen: tap to learn (the voice may only start after a tap)
@@ -250,29 +250,41 @@
   }
   function minus() {
     const top = [0, 3, 5, 5, 10, 10, 10][lvl], n = rnd(2, top), k = rnd(1, n - 1), x = R(ITEMS()), sums = lvl >= 3, bare = lvl >= 6;
+    const why = `${Cap(NUMW[n])} take away ${NUMW[k]} leaves ${NUMW[n - k]}.`;
     setAsk('<span>➖</span>', 'How many are left?');
     B.className = 'mth'; B.innerHTML = (bare ? '' : heap(x, n, 'all')) + (sums ? `<div class="sum">${n} − ${k} = <b class="q">?</b></div>` : '');
     if (!bare) setTimeout(() => B.querySelectorAll('.heap i').forEach((el, i) => { if (i >= n - k) el.classList.add('go'); }), 900 + n * 70);
-    B.appendChild(numOpts(n - k, top, () => { const q = B.querySelector('.q'); if (q) q.textContent = n - k; won(); }));
+    const o = numOpts(n - k, top, async () => { const q = B.querySelector('.q'); if (q) q.textContent = n - k; const t = turn; await talk(why, 800); if (t === turn) won(); });
+    B.appendChild(o);
+    watch({ el: () => [...o.children].find(c => c.dataset.v == n - k), show: () => { if (!bare) countAlong([...B.querySelectorAll('.heap i:not(.go)')]); }, say: bare ? why : '' });
   }
   function compare() {
     const top = [0, 5, 5, 8, 10, 10, 20][lvl], gap = [0, 3, 2, 2, 1, 1, 1][lvl], less = lvl >= 3 && Math.random() < .5, digits = lvl >= 5, x = R(ITEMS());
     let a = rnd(1, top), b; do { b = rnd(1, top); } while (Math.abs(a - b) < gap);
+    const right = less ? Math.min(a, b) : Math.max(a, b), why = digits ? (less ? 'This number is smaller. It is less!' : 'This number is bigger. It is more!') : (less ? 'This side has less!' : 'This side has more!');
     setAsk(`<span>${less ? '⬇️' : '⬆️'}</span>`, less ? 'Which has less?' : 'Which has more?');
     B.className = 'mth'; B.innerHTML = '<div class="two"></div>';
-    [a, b].forEach(v => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'side'; bt.innerHTML = digits ? `<b class="big">${v}</b>` : heap(x, v);
-      bt.onclick = () => { if ((v === Math.max(a, b)) !== less) { bt.classList.add('yes'); won(); } else no(bt); }; B.firstChild.appendChild(bt); });
+    const bts = [a, b].map(v => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'side'; bt.innerHTML = digits ? `<b class="big">${v}</b>` : heap(x, v);
+      bt.onclick = async () => { if (v === right) { bt.classList.add('yes'); clearTimeout(helpT); hand(null, false); const t = turn; await talk(why, 700); if (t === turn) won(); } else no(bt, less ? 'Count them. Which side has less?' : 'Count them. Which side has more?'); };
+      B.firstChild.appendChild(bt); return bt; });
+    watch({ el: () => bts[a === right ? 0 : 1], show: () => { if (!digits) { const L = [...bts[0].querySelectorAll('i')], R2 = [...bts[1].querySelectorAll('i')]; countAlong(L); setTimeout(() => countAlong(R2), L.length * 650 + 900); } }, say: digits ? why : '' });
   }
   function share() {
     const f = [0, 2, 2, 2, 3, 3, 4][lvl], e = [0, 2, 3, 4, 2, 3, 3][lvl], x = R(EMO.filter(y => y.g === 'fruits')) || R(ITEMS()), kids = shuf(['🧒', '👧', '👦', '🧒🏽', '👧🏽', '👦🏽']).slice(0, f);
-    let left = f * e; const got = Array(f).fill(0), askEach = lvl >= 4;
+    let left = f * e; const got = Array(f).fill(0), askEach = lvl >= 4, fair = `Everyone has ${NUMW[e]}. That is fair!`;
     setAsk('<span>➗</span>', 'Share them. Everyone gets the same.');
     B.className = 'mth'; B.innerHTML = heap(x, left, 'pile') + `<div class="plates">${kids.map((k, i) => `<button type="button" class="plate" data-i="${i}"><span class="kid">${k}</span><span class="on"></span></button>`).join('')}</div>`;
-    B.querySelectorAll('.plate').forEach(pl => pl.onclick = () => { const i = +pl.dataset.i; if (!left) return;
-      if (got[i] >= e || got[i] > Math.min(...got)) { no(pl); return; }
+    const plates = [...B.querySelectorAll('.plate')];
+    const next = () => plates[got.indexOf(Math.min(...got))];
+    watch({ el: next, say: 'One for you, one for you. Give one to everyone.' });
+    plates.forEach(pl => pl.onclick = async () => { const i = +pl.dataset.i; if (!left) return;
+      if (got[i] >= e || got[i] > Math.min(...got)) { no(pl, 'Wait! Give everyone one first.'); return; }
       got[i]++; left--; window.HPTING(500 + got[i] * 40); const it = B.querySelector('.pile i:not(.gone)'); if (it) it.classList.add('gone');
       pl.querySelector('.on').insertAdjacentHTML('beforeend', `<i>${pic(x)}</i>`);
-      if (!left) { if (askEach) { setAsk('<span>➗</span>', 'How many does each one get?'); B.appendChild(numOpts(e, e + 3, () => won())); } else won(); } });
+      if (left) { watch({ el: next, say: 'One for you, one for you. Give one to everyone.' }); return; }
+      clearTimeout(helpT); hand(null, false); HELP = null; const t = turn; await talk(fair, 900); if (t !== turn) return;
+      if (askEach) { setAsk('<span>➗</span>', 'How many does each one get?'); const o = numOpts(e, e + 3, () => won()); B.appendChild(o); watch({ el: () => [...o.children].find(c => c.dataset.v == e), show: () => countAlong([...plates[0].querySelectorAll('.on i')]) }); }
+      else won(); });
   }
 
   // ── Science (owner, 23 Dec 2026): grow a plant / life cycles · living or not · float or sink · weather clothes – 6 levels each ──
@@ -296,113 +308,171 @@
       ...shuf(dead).slice(0, Math.floor(n / 2)).map(x => [x.p, 1, `${Cap(nm(x))}. It cannot eat or grow. It is not living.`])]);
     twoWay(items, [['🌱'], ['🪨']], 'Is it living or not living?', '🌱', (it, k) => { B.querySelectorAll('.side2')[k].insertAdjacentHTML('beforeend', `<i>${it[0]}</i>`); });
   }
-  const FLOAT = ['🦆', '🍃', '🪵', '⚽', '🍎', '🛶', '🧽', '🪶', '🥥', '🎈', '🏐', '🍋'], SINK = ['🪨', '🔑', '🪙', '🥄', '⚓', '🔨', '💍', '🔩', '🧲', '✂️', '🔔', '🧱'];
+  const S2 = D.sci || {};
   function float() {
-    const n = [0, 3, 3, 4, 5, 6, 8][lvl], items = shuf([...shuf(FLOAT).slice(0, Math.ceil(n / 2)).map(x => [x, 0]), ...shuf(SINK).slice(0, Math.floor(n / 2)).map(x => [x, 1])]);
+    const n = [0, 3, 3, 4, 5, 6, 8][lvl], all = S2.float || [], items = shuf([...shuf(all.filter(x => !x[1])).slice(0, Math.ceil(n / 2)), ...shuf(all.filter(x => x[1])).slice(0, Math.floor(n / 2))]);
     twoWay(items, [['<span class="up">⬆️</span>'], ['<span class="dn">⬇️</span>']], 'Will it float or sink?', '💧', (it, k) => {
       const w = B.querySelector('.stage2'); w.insertAdjacentHTML('beforeend', `<i class="${k ? 'sink' : 'float'}" style="left:${8 + Math.random() * 80}%">${it[0]}</i>`); });
     B.querySelector('.stage2').classList.add('tub');
   }
-  const CYCLES = [['🌰', '🌱', '🪴', '🌻'], ['🥚', '🐣', '🐥', '🐔'], ['🥚', '🐛', '🦋'], ['👶', '🧒', '🧑', '👵'], ['🌱', '🌿', '🌳', '🍎'], ['🫘', '🌱', '🌾', '🍚']];
   function grow() {
-    if (lvl <= 2) {      // grow a plant: seed, water, sun – in that order
-      const steps = [['🌰', 'Put the seed in the soil'], ['💧', 'Give it water'], ['☀️', 'Now the sun']], stage = ['', '🌰', '🌱', '🌻'];
+    if (lvl <= 2) {      // grow a plant: seed, water, sun – in that order, each says why
+      const steps = [['🌰', 'Put the seed in the soil', 'The seed sleeps in the soil.'], ['💧', 'Give it water', 'Water helps the seed wake up and grow.'], ['☀️', 'Now the sun', 'The sun gives it food to grow. Look, a flower!']], stage = ['', '🌰', '🌱', '🌻'];
       let k = 0; setAsk('<span>🌱</span>', steps[0][1]);
       B.className = 'sci'; B.innerHTML = `<div class="pot"><b class="plant"></b><i class="soil"></i></div><div class="opts">${shuf(steps.map((s2, i) => i)).map(i => `<button type="button" class="pic nb" data-i="${i}"><b>${steps[i][0]}</b></button>`).join('')}</div>`;
-      B.querySelectorAll('.opts button').forEach(bt => bt.onclick = () => { if (+bt.dataset.i !== k) { no(bt); return; }
-        bt.classList.add('yes'); bt.disabled = true; k++; const pl = B.querySelector('.plant'); pl.textContent = stage[k]; pl.classList.remove('pop'); void pl.offsetWidth; pl.classList.add('pop'); window.HPTING(600 + k * 60);
-        if (k >= steps.length) won(); else setAsk('<span>🌱</span>', steps[k][1]); });
+      const btn = i => B.querySelector(`.opts [data-i="${i}"]`);
+      watch({ el: () => btn(k), say: 'First the seed. Then water. Then the sun.' });
+      B.querySelectorAll('.opts button').forEach(bt => bt.onclick = async () => { if (+bt.dataset.i !== k) { no(bt, 'First the seed. Then water. Then the sun.'); return; }
+        clearTimeout(helpT); hand(null, false); bt.classList.add('yes'); bt.disabled = true; const why = steps[k][2]; k++; const pl = B.querySelector('.plant'); pl.textContent = stage[k]; pl.classList.remove('pop'); void pl.offsetWidth; pl.classList.add('pop'); window.HPTING(600 + k * 60);
+        const t = turn; await talk(why, 900); if (t !== turn) return;
+        if (k >= steps.length) won(); else { setAsk('<span>🌱</span>', steps[k][1]); watch({ el: () => btn(k), say: 'First the seed. Then water. Then the sun.' }); } });
       return; }
-    const c = R(CYCLES), order = c.slice(0, lvl >= 4 ? c.length : 3), extra = lvl >= 5 ? shuf(CYCLES.flat().filter(e => !c.includes(e))).slice(0, lvl - 4) : [];
+    const cy = R(S2.cycles || [[['🌰', '🌱', '🪴', '🌻'], '']]), c = cy[0], order = c.slice(0, lvl >= 4 ? c.length : 3), extra = lvl >= 5 ? shuf((S2.cycles || []).flatMap(x => x[0]).filter(e => !c.includes(e))).slice(0, lvl - 4) : [];
     let k = 0; setAsk('<span>🔄</span>', 'Put them in order. What comes first?');
     B.className = 'sci'; B.innerHTML = `<div class="row2">${order.map(() => '<b class="slot"></b>').join('<i>➜</i>')}</div><div class="opts"></div>`;
-    const o = B.querySelector('.opts');
-    shuf(order.map((e, i) => i).concat(extra.map((e, j) => -1 - j))).forEach(i => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.innerHTML = `<b>${i >= 0 ? order[i] : extra[-1 - i]}</b>`;
-      bt.onclick = () => { if (i !== k) { no(bt); return; } bt.classList.add('yes'); bt.style.visibility = 'hidden'; const sl = B.querySelectorAll('.slot')[k]; sl.textContent = order[i]; sl.classList.add('ok'); k++; window.HPTING(600 + k * 60); if (k >= order.length) won(); };
+    const o = B.querySelector('.opts'), btns = {};
+    shuf(order.map((e, i) => i).concat(extra.map((e, j) => -1 - j))).forEach(i => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.innerHTML = `<b>${i >= 0 ? order[i] : extra[-1 - i]}</b>`; btns[i] = bt;
+      bt.onclick = async () => { if (i !== k) { no(bt, 'What comes first? Look at the smallest one.'); return; } clearTimeout(helpT); hand(null, false); bt.classList.add('yes'); bt.style.visibility = 'hidden'; const sl = B.querySelectorAll('.slot')[k]; sl.textContent = order[i]; sl.classList.add('ok'); k++; window.HPTING(600 + k * 60);
+        if (k >= order.length) { const t = turn; if (order.length === c.length && cy[1]) await talk(cy[1], 1500); if (t === turn) won(); } else watch({ el: () => btns[k], say: 'What comes first? Look at the smallest one.' }); };
       o.appendChild(bt); });
+    watch({ el: () => btns[k], say: 'What comes first? Look at the smallest one.' });
   }
-  const WEATHER = [['☀️', 'It is sunny. What does Sravani need?', ['🕶️', '🧢', '👒', '🩴'], ['☂️', '🧣', '🧤', '👢']], ['🌧️', 'It is raining. What does Sravani need?', ['☂️', '👢', '🧥'], ['🕶️', '🩴', '👒', '🧣']], ['❄️', 'It is cold. What does Sravani need?', ['🧣', '🧤', '🧥', '🥾'], ['🕶️', '🩴', '👒', '☂️']]];
   function weather() {
-    const w = R(WEATHER), need = [0, 1, 1, 2, 2, 3, 3][lvl], spare = [0, 2, 2, 2, 3, 3, 4][lvl], good = shuf(w[2]).slice(0, need), bad = shuf(w[3]).slice(0, spare);
-    let got = 0; setAsk(`<span>${w[0]}</span>`, w[1]);
-    B.className = 'sci'; B.innerHTML = `<div class="sky2 ${w[0] === '☀️' ? 'sun' : w[0] === '🌧️' ? 'rain' : 'snow'}"><b>${w[0]}</b><img src="/assets/img/sravani-wave.svg" alt=""><span class="wear"></span></div><div class="opts"></div>`;
-    const o = B.querySelector('.opts');
-    shuf(good.concat(bad)).forEach(e => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.innerHTML = `<b>${e}</b>`;
-      bt.onclick = () => { if (!good.includes(e)) { no(bt); return; } bt.classList.add('yes'); bt.disabled = true; bt.style.visibility = 'hidden'; B.querySelector('.wear').insertAdjacentHTML('beforeend', `<i>${e}</i>`); got++; window.HPTING(600 + got * 60); if (got >= need) won(); };
+    const w = R(S2.weather || []), need = [0, 1, 1, 2, 2, 3, 3][lvl], spare = [0, 2, 2, 2, 3, 3, 4][lvl], good = shuf(w[3]).slice(0, need), bad = shuf(w[4]).slice(0, spare);
+    let got = 0; setAsk(`<span>${w[0]}</span>`, w[2]);
+    B.className = 'sci'; B.innerHTML = `<div class="sky2 ${w[1]}"><b>${w[0]}</b><img src="/assets/img/sravani-wave.svg" alt=""><span class="wear"></span></div><div class="opts"></div>`;
+    const o = B.querySelector('.opts'), left = () => [...o.children].find(b => good.some(g => g[0] === b.dataset.e) && !b.disabled);
+    shuf(good.concat(bad)).forEach(([e, why]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.dataset.e = e; bt.innerHTML = `<b>${e}</b>`;
+      bt.onclick = async () => { if (!good.some(g => g[0] === e)) { no(bt, why); return; } clearTimeout(helpT); hand(null, false); bt.classList.add('yes'); bt.disabled = true; bt.style.visibility = 'hidden'; B.querySelector('.wear').insertAdjacentHTML('beforeend', `<i>${e}</i>`); got++; window.HPTING(600 + got * 60);
+        const t = turn; await talk(why, 900); if (t !== turn) return; if (got >= need) won(); else watch({ el: left, say: w[2] }); };
       o.appendChild(bt); });
+    watch({ el: left, say: w[2] });
   }
-
-  // ── Phase 3 (owner, 23 Dec 2026): animal homes and food · senses · healthy food · magnet · measure · groups ──
-  function pickOne(thing, options, right, askT, icon) {      // a big thing, options below, one is right
+  function pickOne(thing, options, right, askT, icon, why, wrong) {      // a big thing, options below, one is right
     setAsk(`<span>${icon}</span>`, askT);
     B.className = 'sci'; B.innerHTML = `<div class="item"><b class="in">${thing}</b></div><div class="opts"></div>`;
-    const o = B.querySelector('.opts');
-    shuf(options).forEach(e => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.innerHTML = `<b>${e}</b>`;
-      bt.onclick = () => { if (e !== right) { no(bt); return; } bt.classList.add('yes'); won(); }; o.appendChild(bt); });
+    const o = B.querySelector('.opts'); let rb = null;
+    shuf(options).forEach(e => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.innerHTML = `<b>${e}</b>`; if (e === right) rb = bt;
+      bt.onclick = async () => { if (e !== right) { no(bt, wrong || why); return; } clearTimeout(helpT); hand(null, false); bt.classList.add('yes'); const t = turn; await talk(why, 900); if (t === turn) won(); }; o.appendChild(bt); });
+    watch({ el: () => rb, say: why });
   }
-  const HOMES = [['🐦', '🪺'], ['🐟', '🌊'], ['🐒', '🌳'], ['🐫', '🏜️'], ['🐧', '🧊'], ['🐸', '🪷'], ['🐇', '🕳️'], ['🕷️', '🕸️'], ['🐄', '🛖'], ['🐕', '🏠']];
-  const EATS = [['🐄', '🌾'], ['🐒', '🍌'], ['🐰', '🥕'], ['🐭', '🧀'], ['🐼', '🎋'], ['🐕', '🦴'], ['🐈', '🐟'], ['🐝', '🌻'], ['🐿️', '🥜'], ['🐻', '🍯']];
   function homes() {
-    const eat = lvl >= 4, list = eat ? EATS : HOMES, n = [0, 3, 3, 4, 3, 4, 5][lvl], pair = R(list), opts = [pair[1], ...shuf(list.filter(x => x !== pair)).slice(0, n - 1).map(x => x[1])];
-    pickOne(pair[0], opts, pair[1], eat ? 'What does it eat?' : 'Where does it live?', eat ? '🍽️' : '🏠');
+    const eat = lvl >= 4, list = (eat ? S2.eats : S2.homes) || [], n = [0, 3, 3, 4, 3, 4, 5][lvl], pair = R(list), opts = [pair[1], ...shuf(list.filter(x => x !== pair)).slice(0, n - 1).map(x => x[1])];
+    pickOne(pair[0], opts, pair[1], eat ? 'What does it eat?' : 'Where does it live?', eat ? '🍽️' : '🏠', pair[2]);
   }
-  const SENSE = [['👀', ['🌈', '📖', '🎆', '⭐']], ['👂', ['🎵', '🔔', '🥁', '📢']], ['👃', ['🌸', '🧄', '☕', '🌹']], ['👅', ['🍦', '🍋', '🍯', '🍬']], ['✋', ['🧸', '🌵', '🧊', '🪶']]];
   function senses() {
-    const n = [0, 3, 3, 4, 4, 5, 5][lvl], s2 = R(SENSE), thing = R(s2[1]), opts = [s2[0], ...shuf(SENSE.filter(x => x !== s2)).slice(0, n - 1).map(x => x[0])];
-    pickOne(thing, opts, s2[0], 'Which part of the body do we use?', '🙂');
+    const L = S2.senses || [], n = [0, 3, 3, 4, 4, 5, 5][lvl], s2 = R(L), th = R(s2[1]), opts = [s2[0], ...shuf(L.filter(x => x !== s2)).slice(0, n - 1).map(x => x[0])];
+    pickOne(th[0], opts, s2[0], 'Which part of the body do we use?', '🙂', th[1]);
   }
-  const GOOD = ['🍎', '🥕', '🥦', '🍌', '🥛', '🍇', '🍊', '🥚', '🍚', '🥗', '🍐', '🥒', '🍉', '🫘'], JUNK = ['🍭', '🍬', '🍩', '🍟', '🍔', '🥤', '🍰', '🍫', '🧁', '🍕'];
-  function food() {
-    const n = [0, 4, 4, 6, 6, 8, 10][lvl], items = shuf([...shuf(GOOD).slice(0, Math.ceil(n / 2)).map(x => [x, 0]), ...shuf(JUNK).slice(0, Math.floor(n / 2)).map(x => [x, 1])]);
-    twoWay(items, [['💪'], ['🛑']], 'Is it good for us every day?', '🍎', (it, k) => { B.querySelectorAll('.side2')[k].insertAdjacentHTML('beforeend', `<i>${it[0]}</i>`); });
+  function sortTwo(key, sides, askT, icon) {
+    const all = S2[key] || [], n = [0, 4, 4, 6, 6, 8, 10][lvl], items = shuf([...shuf(all.filter(x => !x[1])).slice(0, Math.ceil(n / 2)), ...shuf(all.filter(x => x[1])).slice(0, Math.floor(n / 2))]);
+    twoWay(items, sides, askT, icon, (it, k) => { B.querySelectorAll('.side2')[k].insertAdjacentHTML('beforeend', `<i>${it[0]}</i>`); });
   }
-  const IRON = ['📎', '🔑', '🔩', '🪛', '✂️', '🧷', '🔧', '🪝', '🥄', '🔨'], NOT = ['🪵', '🧸', '🍎', '🪶', '🧽', '🧦', '🖍️', '🎈', '📄', '🥥'];
-  function magnet() {
-    const n = [0, 4, 4, 6, 6, 8, 10][lvl], items = shuf([...shuf(IRON).slice(0, Math.ceil(n / 2)).map(x => [x, 0]), ...shuf(NOT).slice(0, Math.floor(n / 2)).map(x => [x, 1])]);
-    twoWay(items, [['🧲'], ['🚫']], 'Will the magnet pull it?', '🧲', (it, k) => { B.querySelectorAll('.side2')[k].insertAdjacentHTML('beforeend', `<i>${it[0]}</i>`); });
-  }
+  const food = () => sortTwo('food', [['💪'], ['🍬']], 'Is it good for us every day?', '🍎');
+  const magnet = () => sortTwo('magnet', [['🧲'], ['🚫']], 'Will the magnet pull it?', '🧲');
   const HEAVY = [['🐘', '🐭'], ['🚚', '🚲'], ['🪨', '🪶'], ['🍉', '🍒'], ['🐄', '🐔'], ['🏠', '🧸']];
   function measure() {
     const kinds = lvl <= 2 ? ['long', 'tall'] : lvl <= 4 ? ['long', 'tall', 'heavy'] : ['long', 'tall', 'heavy', 'longest'], kind = R(kinds), opp = Math.random() < (lvl >= 2 ? .5 : 0);
     B.className = 'mth'; B.innerHTML = '<div class="two"></div>';
-    const box = B.firstChild, ink = R(INKS);
+    const box = B.firstChild, ink = R(INKS); let rb = null, why = '';
+    const tap = (bt, ok) => async () => { if (!ok) { no(bt, why); return; } clearTimeout(helpT); hand(null, false); bt.classList.add('yes'); const t = turn; await talk(why, 800); if (t === turn) won(); };
     if (kind === 'heavy') {
-      const pr = R(HEAVY), right = opp ? 1 : 0;
+      const pr = R(HEAVY), right = opp ? 1 : 0; why = opp ? 'This one is lighter!' : 'This one is heavier!';
       setAsk(`<span>${opp ? '🪶' : '🏋️'}</span>`, opp ? 'Which one is lighter?' : 'Which one is heavier?');
-      shuf([0, 1]).forEach(k => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'side'; bt.innerHTML = `<b class="big">${pr[k]}</b>`;
-        bt.onclick = () => { if (k === right) { bt.classList.add('yes'); won(); } else no(bt); }; box.appendChild(bt); });
-      return; }
+      shuf([0, 1]).forEach(k => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'side'; bt.innerHTML = `<b class="big">${pr[k]}</b>`; if (k === right) rb = bt; bt.onclick = tap(bt, k === right); box.appendChild(bt); });
+      watch({ el: () => rb, say: why }); return; }
     const n = kind === 'longest' ? 3 : 2, gap = [0, 40, 30, 25, 20, 15, 12][lvl];
     let ls; do { ls = Array.from({ length: n }, () => 25 + Math.floor(Math.random() * 70)); } while (ls.some((a, i) => ls.some((b, j) => i !== j && Math.abs(a - b) < gap)));
     const want = opp ? Math.min(...ls) : Math.max(...ls), tall = kind === 'tall';
+    why = tall ? (opp ? 'This one is shorter!' : 'This one is taller!') : n === 3 ? (opp ? 'This one is the shortest!' : 'This one is the longest!') : (opp ? 'This one is shorter!' : 'This one is longer!');
     setAsk(`<span>${tall ? (opp ? '🔽' : '🔼') : (opp ? '◀️' : '▶️')}</span>`, tall ? (opp ? 'Which one is shorter?' : 'Which one is taller?') : n === 3 ? (opp ? 'Which one is the shortest?' : 'Which one is the longest?') : (opp ? 'Which one is shorter?' : 'Which one is longer?'));
     box.className = tall ? 'two up' : 'bars';
     ls.forEach(l => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'side bar';
       bt.innerHTML = tall ? `<svg viewBox="0 0 60 110" style="width:min(24vw,110px)"><rect x="24" y="${105 - l}" width="12" height="${l}" rx="3" fill="#8A5733"/><circle cx="30" cy="${105 - l}" r="${14 + l / 8}" fill="#2FB463"/><rect x="0" y="104" width="60" height="6" rx="3" fill="#9AD27A"/></svg>`
         : `<svg viewBox="0 0 110 24" style="width:min(80vw,380px)"><rect x="2" y="6" width="${l}" height="12" rx="3" fill="${ink}"/><path d="M${l + 2} 6l12 6-12 6z" fill="#F3C992"/><path d="M${l + 11} 10.5l3 1.5-3 1.5z" fill="#3A2A26"/></svg>`;
-      bt.onclick = () => { if (l === want) { bt.classList.add('yes'); won(); } else no(bt); }; box.appendChild(bt); });
+      if (l === want) rb = bt; bt.onclick = tap(bt, l === want); box.appendChild(bt); });
+    watch({ el: () => rb, say: why });
   }
   function groups() {
-    const f = [0, 2, 2, 3, 3, 4, 5][lvl], e = [0, 2, 3, 2, 3, 3, 2][lvl] + (lvl >= 5 ? Math.floor(Math.random() * 2) : 0), x = R(ITEMS()), sums = lvl >= 4;
+    const f = [0, 2, 2, 3, 3, 4, 5][lvl], e = Math.min(4, [0, 2, 3, 2, 3, 3, 2][lvl] + (lvl >= 5 ? Math.floor(Math.random() * 2) : 0)), x = R(ITEMS()), sums = lvl >= 4;
+    const why = `${Cap(NUMW[f])} groups of ${NUMW[e]} make ${NUMW[f * e]}!`;
     setAsk('<span>✖️</span>', 'How many altogether?');
-    B.className = 'mth'; B.innerHTML = `<div class="plates">${Array.from({ length: f }, (_, i) => `<div class="plate sm"><span class="on">${Array.from({ length: e }, () => `<i>${pic(x)}</i>`).join('')}</span></div>`).join('')}</div>` + (sums ? `<div class="sum">${f} × ${e} = <b class="q">?</b></div>` : '');
-    B.appendChild(numOpts(f * e, f * e + 3, () => { const q = B.querySelector('.q'); if (q) q.textContent = f * e; won(); }));
+    B.className = 'mth'; B.innerHTML = `<div class="plates">${Array.from({ length: f }, () => `<div class="plate sm"><span class="on heap">${Array.from({ length: e }, () => `<i>${pic(x)}</i>`).join('')}</span></div>`).join('')}</div>` + (sums ? `<div class="sum">${f} × ${e} = <b class="q">?</b></div>` : '');
+    const o = numOpts(f * e, f * e + 3, async () => { const q = B.querySelector('.q'); if (q) q.textContent = f * e; const t = turn; await talk(why, 900); if (t === turn) won(); });
+    B.appendChild(o);
+    watch({ el: () => [...o.children].find(c => c.dataset.v == f * e), show: () => countAlong([...B.querySelectorAll('.plate .on i')]) });
   }
 
   // ── the lessons, step by step (Sravani says each line; the pictures move) ──
+  const H = (c, a = '') => `<div class="lrow">${c}</div>${a}`;
   const LESSONS = {
     living: { icon: '🌱', steps: () => [
-      { h: '<div class="lrow"><b class="big">🐶</b><b class="mv">🦴</b></div>', say: 'Living things eat.', ms: 2200 },
-      { h: '<div class="lrow"><b class="grow3"><i>🌱</i><i>🌿</i><i>🌳</i></b><b class="drop">💧</b></div>', say: 'Living things drink water and grow. A plant is living. A dog is living. We are living too!', ms: 4200 },
-      { h: '<div class="lrow"><b class="big still">🧸</b><b class="no2">🦴</b></div>', say: 'A teddy cannot eat. It cannot grow. A teddy is not living.', ms: 3200 },
-      { h: '<div class="lrow"><b class="big still">🚗</b><b class="big still">🪨</b></div>', say: 'A car and a stone are not living.', ms: 2400 },
+      { h: H('<b class="big">🐶</b><b class="mv">🦴</b>'), say: 'Living things eat.', ms: 2200 },
+      { h: H('<b class="grow3"><i>🌱</i><i>🌿</i><i>🌳</i></b><b class="drop">💧</b>'), say: 'Living things drink water and grow. A plant is living. A dog is living. We are living too!', ms: 4200 },
+      { h: H('<b class="big still">🧸</b><b class="no2">🦴</b>'), say: 'A teddy cannot eat. It cannot grow. A teddy is not living.', ms: 3200 },
+      { h: H('<b class="big still">🚗</b><b class="big still">🪨</b>'), say: 'A car and a stone are not living.', ms: 2400 },
       { h: '<div class="two demo"><span class="side2 glow1">🌱<i>🐶</i><i>🌻</i></span><span class="side2 glow2">🪨<i>🧸</i><i>🚗</i></span></div>', say: 'Living things go here. Not living things go here. Let us play!', ms: 3600 }] },
     add: { icon: '➕', steps: () => [
-      { h: '<div class="lrow"><div class="heap"><i class="lit" data-n="1">🥭</i><i class="lit d2" data-n="2">🥭</i></div></div>', say: 'Two mangoes. One, two.', ms: 2600 },
-      { h: '<div class="lrow"><div class="heap"><i>🥭</i><i>🥭</i><i class="drop">🥭</i></div></div>', say: 'One more comes!', ms: 1800 },
-      { h: '<div class="lrow"><div class="heap"><i class="lit" data-n="1">🥭</i><i class="lit d2" data-n="2">🥭</i><i class="lit d3" data-n="3">🥭</i></div></div>', say: 'Now we count them all. One, two, three!', ms: 3200 },
-      { h: '<div class="lrow"><b class="sum">2 + 1 = 3</b></div>', say: 'Two and one make three. That is adding! Let us play!', ms: 3200 }] },
+      { h: H('<div class="heap"><i class="lit" data-n="1">🥭</i><i class="lit d2" data-n="2">🥭</i></div>'), say: 'Two mangoes. One, two.', ms: 2600 },
+      { h: H('<div class="heap"><i>🥭</i><i>🥭</i><i class="drop">🥭</i></div>'), say: 'One more comes!', ms: 1800 },
+      { h: H('<div class="heap"><i class="lit" data-n="1">🥭</i><i class="lit d2" data-n="2">🥭</i><i class="lit d3" data-n="3">🥭</i></div>'), say: 'Now we count them all. One, two, three!', ms: 3200 },
+      { h: H('<b class="sum">2 + 1 = 3</b>'), say: 'Two and one make three. That is adding! Let us play!', ms: 3200 }] },
+    minus: { icon: '➖', steps: () => [
+      { h: H('<div class="heap"><i>🐦</i><i>🐦</i><i>🐦</i><i>🐦</i></div>'), say: 'Four birds.', ms: 1800 },
+      { h: H('<div class="heap"><i>🐦</i><i>🐦</i><i>🐦</i><i class="fly">🐦</i></div>'), say: 'One bird flies away!', ms: 2200 },
+      { h: H('<div class="heap"><i class="lit" data-n="1">🐦</i><i class="lit d2" data-n="2">🐦</i><i class="lit d3" data-n="3">🐦</i></div>'), say: 'We count the birds that stay. One, two, three!', ms: 3400 },
+      { h: H('<b class="sum">4 − 1 = 3</b>'), say: 'Four take away one leaves three. That is taking away! Let us play!', ms: 3400 }] },
+    compare: { icon: '⚖️', steps: () => [
+      { h: '<div class="two demo"><span class="side2 glow1"><i>🍎</i><i>🍎</i><i>🍎</i><i>🍎</i><i>🍎</i></span><span class="side2"><i>🍎</i><i>🍎</i></span></div>', say: 'This side has many apples. It has more.', ms: 3000 },
+      { h: '<div class="two demo"><span class="side2"><i>🍎</i><i>🍎</i><i>🍎</i><i>🍎</i><i>🍎</i></span><span class="side2 glow1"><i>🍎</i><i>🍎</i></span></div>', say: 'This side has only a few. It has less.', ms: 3000 },
+      { h: H('<b class="big">5</b><b class="op">&gt;</b><b class="big" style="opacity:.6">2</b>'), say: 'Five is more than two. Count, and you will know! Let us play!', ms: 3400 }] },
+    share: { icon: '➗', steps: () => [
+      { h: H('<div class="heap"><i>🍪</i><i>🍪</i><i>🍪</i><i>🍪</i></div>') + H('<b class="big">🧒</b><b class="big">👧</b>'), say: 'Four cookies. Two friends.', ms: 2200 },
+      { h: H('<b class="plate2">🧒<span><i class="drop">🍪</i></span></b><b class="plate2">👧<span><i class="drop d2">🍪</i></span></b>'), say: 'One for you, one for you.', ms: 2400 },
+      { h: H('<b class="plate2">🧒<span><i>🍪</i><i class="drop">🍪</i></span></b><b class="plate2">👧<span><i>🍪</i><i class="drop d2">🍪</i></span></b>'), say: 'One more for you, one more for you.', ms: 2600 },
+      { h: H('<b class="sum">4 ÷ 2 = 2</b>'), say: 'Everyone has two. Same, same! That is sharing. Let us play!', ms: 3400 }] },
+    measure: { icon: '📏', steps: () => [
+      { h: '<div class="bars demo"><span class="pen" style="width:85%"></span><span class="pen" style="width:40%"></span></div>', say: 'This pencil is long. This pencil is short.', ms: 3000 },
+      { h: H('<b class="tree" style="--h:190px">🌳</b><b class="tree" style="--h:110px">🌳</b>'), say: 'This tree is tall. This tree is short.', ms: 3000 },
+      { h: H('<b class="saw"><i>🐘</i><i>🪶</i></b>'), say: 'An elephant is heavy. A feather is light.', ms: 3200 },
+      { h: H('<b class="big">📏</b>'), say: 'Look carefully, and compare! Let us play!', ms: 2200 }] },
+    groups: { icon: '✖️', steps: () => [
+      { h: H('<b class="plate2"><span><i>🍪</i><i>🍪</i></span></b><b class="plate2"><span><i>🍪</i><i>🍪</i></span></b><b class="plate2"><span><i>🍪</i><i>🍪</i></span></b>'), say: 'Three plates. Two cookies on each plate.', ms: 3000 },
+      { h: H('<b class="plate2"><span><i class="lit" data-n="1">🍪</i><i class="lit d2" data-n="2">🍪</i></span></b><b class="plate2"><span><i class="lit d3" data-n="3">🍪</i><i class="lit d4" data-n="4">🍪</i></span></b><b class="plate2"><span><i class="lit d5" data-n="5">🍪</i><i class="lit d6" data-n="6">🍪</i></span></b>'), say: 'We count them all. One, two, three, four, five, six!', ms: 5200 },
+      { h: H('<b class="sum">3 × 2 = 6</b>'), say: 'Three groups of two make six! Let us play!', ms: 3000 }] },
+    grow: { icon: '🌱', steps: () => [
+      { h: H('<b class="big">🌰</b>'), say: 'This is a seed.', ms: 1800 },
+      { h: H('<b class="big">🌰</b><b class="drop">💧</b><b class="big">☀️</b>'), say: 'A seed needs soil, water and sun.', ms: 2800 },
+      { h: H('<b class="grow3"><i>🌱</i><i>🪴</i><i>🌻</i></b>'), say: 'Then it grows, step by step, into a flower!', ms: 4200 },
+      { h: H('<b class="grow3"><i>🥚</i><i>🐣</i><i>🐔</i></b>'), say: 'Every living thing grows, step by step. Let us play!', ms: 4200 }] },
+    float: { icon: '💧', steps: () => [
+      { h: '<div class="tub2"><i class="fl">⚽</i></div>', say: 'A ball is light. It floats on the water.', ms: 3000 },
+      { h: '<div class="tub2"><i class="sk">🪨</i></div>', say: 'A stone is heavy. It sinks to the bottom.', ms: 3000 },
+      { h: H('<b class="big">⬆️</b><b class="big">⬇️</b>'), say: 'Up means float. Down means sink. Let us play!', ms: 3000 }] },
+    weather: { icon: '🌦️', steps: () => [
+      { h: H('<b class="big">☀️</b><b class="big">🧢</b><b class="big">🕶️</b>'), say: 'When it is sunny, we wear a cap and sunglasses.', ms: 3200 },
+      { h: H('<b class="big">🌧️</b><b class="big">☂️</b><b class="big">👢</b>'), say: 'When it rains, we take an umbrella and boots.', ms: 3200 },
+      { h: H('<b class="big">❄️</b><b class="big">🧣</b><b class="big">🧤</b>'), say: 'When it is cold, we wear a scarf and gloves. Let us help Sravani!', ms: 3400 }] },
+    homes: { icon: '🏠', steps: () => [
+      { h: H('<b class="big">🐦</b><b class="drop">🪺</b>'), say: 'A bird lives in a nest.', ms: 2400 },
+      { h: H('<b class="big">🐟</b><b class="big">🌊</b>'), say: 'A fish lives in water.', ms: 2400 },
+      { h: H('<b class="big">🐒</b><b class="big">🍌</b>'), say: 'A monkey eats bananas. Every animal has a home and its own food. Let us play!', ms: 4200 }] },
+    senses: { icon: '🙂', steps: () => [
+      { h: H('<b class="big">👀</b><b class="big">🌈</b>'), say: 'We see with our eyes.', ms: 2000 },
+      { h: H('<b class="big">👂</b><b class="big">🎵</b>'), say: 'We hear with our ears.', ms: 2000 },
+      { h: H('<b class="big">👃</b><b class="big">🌸</b>'), say: 'We smell with our nose.', ms: 2000 },
+      { h: H('<b class="big">👅</b><b class="big">🍦</b>'), say: 'We taste with our tongue.', ms: 2000 },
+      { h: H('<b class="big">✋</b><b class="big">🧸</b>'), say: 'We feel with our hands. Let us play!', ms: 2600 }] },
+    food: { icon: '🥦', steps: () => [
+      { h: H('<b class="big">🍎</b><b class="big">🥕</b><b class="big">🥛</b><b class="big">💪</b>'), say: 'Fruits, vegetables and milk make us strong. Good every day!', ms: 3600 },
+      { h: H('<b class="big">🍭</b><b class="big">🍟</b><b class="big">🍬</b>'), say: 'Sweets and chips have lots of sugar or oil. Only sometimes!', ms: 3600 },
+      { h: '<div class="two demo"><span class="side2 glow1">💪<i>🍎</i><i>🥕</i></span><span class="side2 glow2">🍬<i>🍭</i><i>🍟</i></span></div>', say: 'Good every day goes here. Only sometimes goes here. Let us play!', ms: 3600 }] },
+    magnet: { icon: '🧲', steps: () => [
+      { h: H('<b class="big">🧲</b><b class="pull">📎</b>'), say: 'A magnet pulls iron things, like a paper clip.', ms: 3000 },
+      { h: H('<b class="big">🧲</b><b class="big still">🧸</b>'), say: 'A teddy is not iron. The magnet cannot pull it.', ms: 3000 },
+      { h: '<div class="two demo"><span class="side2 glow1">🧲<i>📎</i><i>🔑</i></span><span class="side2 glow2">🚫<i>🧸</i><i>🪵</i></span></div>', say: 'Pulls goes here. Does not pull goes here. Let us play!', ms: 3600 }] },
   };
+
   const GAMES = { memory, odd, next, shadow, spot, lgrid, wsearch, maze, gun, dots, muggu, add, minus, compare, share, grow, living, float, weather, homes, senses, food, magnet, measure, groups };
   function round() { turn++; FITS = []; B.removeAttribute('style'); B.onpointerdown = B.onpointermove = B.onpointerup = null; $('#now').innerHTML = D.modes ? (D.modes.find(m => m[0] === sub) || D.modes[0])[1] : (lvl <= 3 ? '⭐'.repeat(lvl) : '🌟'.repeat(lvl - 3)); clearTimeout(helpT); hand(null, false); HELP = null;
     const L = LESSONS[D.game]; if (L && !TAUGHT[D.game]) { TAUGHT[D.game] = 1; startCard(L.icon, async () => { if (await lesson(L.steps(L.icon))) { together = true; round(); } }); return; }

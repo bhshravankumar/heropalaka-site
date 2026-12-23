@@ -89,8 +89,88 @@
 ],
 [
 "en-IN",
+"A ball is light",
+"A ball is light."
+],
+[
+"en-IN",
+"A banana makes us strong",
+"A banana makes us strong."
+],
+[
+"en-IN",
+"A bear eats honey",
+"A bear eats honey."
+],
+[
+"en-IN",
+"A bee drinks from flowers",
+"A bee drinks from flowers."
+],
+[
+"en-IN",
+"A bird lives in a nest",
+"A bird lives in a nest."
+],
+[
+"en-IN",
+"A burger has lots of sugar or oil",
+"A burger has lots of sugar or oil."
+],
+[
+"en-IN",
+"A camel lives in the desert",
+"A camel lives in the desert."
+],
+[
+"en-IN",
+"A cap keeps the hot sun off our head",
+"A cap keeps the hot sun off our head."
+],
+[
+"en-IN",
 "A car and a stone are not living",
 "A car and a stone are not living."
+],
+[
+"en-IN",
+"A carrot makes us strong",
+"A carrot makes us strong."
+],
+[
+"en-IN",
+"A cat eats fish",
+"A cat eats fish."
+],
+[
+"en-IN",
+"A cold drink has lots of sugar or oil",
+"A cold drink has lots of sugar or oil."
+],
+[
+"en-IN",
+"A cow eats grass",
+"A cow eats grass."
+],
+[
+"en-IN",
+"A cow lives in a shed",
+"A cow lives in a shed."
+],
+[
+"en-IN",
+"A cucumber makes us strong",
+"A cucumber makes us strong."
+],
+[
+"en-IN",
+"A cupcake has lots of sugar or oil",
+"A cupcake has lots of sugar or oil."
+],
+[
+"en-IN",
+"A dog eats bones",
+"A dog eats bones."
 ],
 [
 "en-IN",
@@ -99,7 +179,67 @@
 ],
 [
 "en-IN",
+"A dog lives in our house",
+"A dog lives in our house."
+],
+[
+"en-IN",
+"A doughnut has lots of sugar or oil",
+"A doughnut has lots of sugar or oil."
+],
+[
+"en-IN",
+"A feather is light",
+"A feather is light."
+],
+[
+"en-IN",
+"A fish lives in water",
+"A fish lives in water."
+],
+[
+"en-IN",
 "A for apple"
+],
+[
+"en-IN",
+"A frog lives in a pond",
+"A frog lives in a pond."
+],
+[
+"en-IN",
+"A lollipop has lots of sugar or oil",
+"A lollipop has lots of sugar or oil."
+],
+[
+"en-IN",
+"A magnet pulls iron things, like a paper clip",
+"A magnet pulls iron things, like a paper clip."
+],
+[
+"en-IN",
+"A monkey eats bananas",
+"A monkey eats bananas."
+],
+[
+"en-IN",
+"A monkey lives in a tree",
+"A monkey lives in a tree."
+],
+[
+"en-IN",
+"A mouse eats cheese",
+"A mouse eats cheese."
+],
+[
+"en-IN",
+"A panda eats bamboo",
+"A panda eats bamboo."
+],
+[
+"en-IN",
+"A penguin lives on the ice",
+"A penguin lives on the ice."
 ],
 [
 "en-IN",
@@ -108,8 +248,68 @@
 ],
 [
 "en-IN",
+"A rabbit eats carrots",
+"A rabbit eats carrots."
+],
+[
+"en-IN",
+"A rabbit lives in a hole",
+"A rabbit lives in a hole."
+],
+[
+"en-IN",
+"A raincoat keeps us dry",
+"A raincoat keeps us dry."
+],
+[
+"en-IN",
+"A scarf keeps our neck warm",
+"A scarf keeps our neck warm."
+],
+[
+"en-IN",
+"A seed needs soil, water and sun",
+"A seed needs soil, water and sun."
+],
+[
+"en-IN",
+"A spider lives in a web",
+"A spider lives in a web."
+],
+[
+"en-IN",
+"A squirrel eats nuts",
+"A squirrel eats nuts."
+],
+[
+"en-IN",
+"A stone is heavy",
+"A stone is heavy."
+],
+[
+"en-IN",
+"A sun hat keeps us cool",
+"A sun hat keeps us cool."
+],
+[
+"en-IN",
+"A sweater keeps us warm",
+"A sweater keeps us warm."
+],
+[
+"en-IN",
+"A sweet has lots of sugar or oil",
+"A sweet has lots of sugar or oil."
+],
+[
+"en-IN",
 "A teddy cannot eat",
 "A teddy cannot eat."
+],
+[
+"en-IN",
+"A teddy is not iron",
+"A teddy is not iron."
 ],
 [
 "en-IN",
@@ -162,6 +362,31 @@
 [
 "en-IN",
 "Ambulance"
+],
+[
+"en-IN",
+"An apple makes us strong",
+"An apple makes us strong."
+],
+[
+"en-IN",
+"An egg makes us strong",
+"An egg makes us strong."
+],
+[
+"en-IN",
+"An elephant is heavy",
+"An elephant is heavy."
+],
+[
+"en-IN",
+"An orange makes us strong",
+"An orange makes us strong."
+],
+[
+"en-IN",
+"An umbrella keeps the rain off",
+"An umbrella keeps the rain off."
 ],
 [
 "en-IN",
@@ -430,6 +655,11 @@
 ],
 [
 "en-IN",
+"Broccoli makes us strong",
+"Broccoli makes us strong."
+],
+[
+"en-IN",
 "Broom"
 ],
 [
@@ -497,6 +727,11 @@
 [
 "en-IN",
 "Cake"
+],
+[
+"en-IN",
+"Cake has lots of sugar or oil",
+"Cake has lots of sugar or oil."
 ],
 [
 "en-IN",
@@ -699,7 +934,17 @@
 ],
 [
 "en-IN",
+"Chips has lots of sugar or oil",
+"Chips has lots of sugar or oil."
+],
+[
+"en-IN",
 "Chocolate"
+],
+[
+"en-IN",
+"Chocolate has lots of sugar or oil",
+"Chocolate has lots of sugar or oil."
 ],
 [
 "en-IN",
@@ -788,8 +1033,18 @@
 ],
 [
 "en-IN",
+"Count them",
+"Count them."
+],
+[
+"en-IN",
 "Count with me",
 "Count with me!"
+],
+[
+"en-IN",
+"Count, and you will know",
+"Count, and you will know!"
 ],
 [
 "en-IN",
@@ -909,6 +1164,11 @@
 ],
 [
 "en-IN",
+"Does not pull goes here",
+"Does not pull goes here."
+],
+[
+"en-IN",
 "Dog"
 ],
 [
@@ -938,6 +1198,11 @@
 [
 "en-IN",
 "Dove"
+],
+[
+"en-IN",
+"Down means sink",
+"Down means sink."
 ],
 [
 "en-IN",
@@ -1047,6 +1312,41 @@
 ],
 [
 "en-IN",
+"Eight take away five leaves three",
+"Eight take away five leaves three."
+],
+[
+"en-IN",
+"Eight take away four leaves four",
+"Eight take away four leaves four."
+],
+[
+"en-IN",
+"Eight take away one leaves seven",
+"Eight take away one leaves seven."
+],
+[
+"en-IN",
+"Eight take away seven leaves one",
+"Eight take away seven leaves one."
+],
+[
+"en-IN",
+"Eight take away six leaves two",
+"Eight take away six leaves two."
+],
+[
+"en-IN",
+"Eight take away three leaves five",
+"Eight take away three leaves five."
+],
+[
+"en-IN",
+"Eight take away two leaves six",
+"Eight take away two leaves six."
+],
+[
+"en-IN",
 "Eighteen",
 "Eighteen!"
 ],
@@ -1065,8 +1365,33 @@
 ],
 [
 "en-IN",
+"Every animal has a home and its own food",
+"Every animal has a home and its own food."
+],
+[
+"en-IN",
+"Every living thing grows, step by step",
+"Every living thing grows, step by step."
+],
+[
+"en-IN",
 "Everyone gets the same",
 "Everyone gets the same."
+],
+[
+"en-IN",
+"Everyone has four",
+"Everyone has four."
+],
+[
+"en-IN",
+"Everyone has three",
+"Everyone has three."
+],
+[
+"en-IN",
+"Everyone has two",
+"Everyone has two."
 ],
 [
 "en-IN",
@@ -3433,6 +3758,41 @@
 ],
 [
 "en-IN",
+"First a baby, then a child, then a grown up, and then a grandma",
+"First a baby, then a child, then a grown up, and then a grandma!"
+],
+[
+"en-IN",
+"First a little plant, then it grows, it becomes a tree, and the tree gives apples",
+"First a little plant, then it grows, it becomes a tree, and the tree gives apples!"
+],
+[
+"en-IN",
+"First the egg, then a caterpillar, and then a butterfly",
+"First the egg, then a caterpillar, and then a butterfly!"
+],
+[
+"en-IN",
+"First the egg, then the chick comes out, the chick grows, and it becomes a hen",
+"First the egg, then the chick comes out, the chick grows, and it becomes a hen!"
+],
+[
+"en-IN",
+"First the seed",
+"First the seed."
+],
+[
+"en-IN",
+"First the seed, then a little plant, then a big plant, and then a flower",
+"First the seed, then a little plant, then a big plant, and then a flower!"
+],
+[
+"en-IN",
+"First the seed, then a little plant, then rice grows, and we cook it",
+"First the seed, then a little plant, then rice grows, and we cook it!"
+],
+[
+"en-IN",
 "First try",
 "First try!"
 ],
@@ -3515,6 +3875,46 @@
 "en-IN",
 "Five birds fly away",
 "Five birds fly away!"
+],
+[
+"en-IN",
+"Five groups of four make twenty",
+"Five groups of four make twenty!"
+],
+[
+"en-IN",
+"Five groups of three make fifteen",
+"Five groups of three make fifteen!"
+],
+[
+"en-IN",
+"Five groups of two make ten",
+"Five groups of two make ten!"
+],
+[
+"en-IN",
+"Five is more than two",
+"Five is more than two."
+],
+[
+"en-IN",
+"Five take away four leaves one",
+"Five take away four leaves one."
+],
+[
+"en-IN",
+"Five take away one leaves four",
+"Five take away one leaves four."
+],
+[
+"en-IN",
+"Five take away three leaves two",
+"Five take away three leaves two."
+],
+[
+"en-IN",
+"Five take away two leaves three",
+"Five take away two leaves three."
 ],
 [
 "en-IN",
@@ -3644,6 +4044,41 @@
 ],
 [
 "en-IN",
+"Four cookies",
+"Four cookies."
+],
+[
+"en-IN",
+"Four groups of four make sixteen",
+"Four groups of four make sixteen!"
+],
+[
+"en-IN",
+"Four groups of three make twelve",
+"Four groups of three make twelve!"
+],
+[
+"en-IN",
+"Four groups of two make eight",
+"Four groups of two make eight!"
+],
+[
+"en-IN",
+"Four take away one leaves three",
+"Four take away one leaves three."
+],
+[
+"en-IN",
+"Four take away three leaves one",
+"Four take away three leaves one."
+],
+[
+"en-IN",
+"Four take away two leaves two",
+"Four take away two leaves two."
+],
+[
+"en-IN",
 "Fourteen",
 "Fourteen!"
 ],
@@ -3666,6 +4101,11 @@
 [
 "en-IN",
 "Frog face"
+],
+[
+"en-IN",
+"Fruits, vegetables and milk make us strong",
+"Fruits, vegetables and milk make us strong."
 ],
 [
 "en-IN",
@@ -3720,7 +4160,17 @@
 ],
 [
 "en-IN",
+"Give everyone one first",
+"Give everyone one first."
+],
+[
+"en-IN",
 "Give it water"
+],
+[
+"en-IN",
+"Give one to everyone",
+"Give one to everyone."
 ],
 [
 "en-IN",
@@ -3737,6 +4187,11 @@
 [
 "en-IN",
 "Gloves"
+],
+[
+"en-IN",
+"Gloves keep our hands warm",
+"Gloves keep our hands warm."
 ],
 [
 "en-IN",
@@ -3770,6 +4225,16 @@
 "en-IN",
 "Good effort",
 "Good effort!"
+],
+[
+"en-IN",
+"Good every day",
+"Good every day!"
+],
+[
+"en-IN",
+"Good every day goes here",
+"Good every day goes here."
 ],
 [
 "en-IN",
@@ -3828,6 +4293,11 @@
 [
 "en-IN",
 "Grapes"
+],
+[
+"en-IN",
+"Grapes makes us strong",
+"Grapes makes us strong."
 ],
 [
 "en-IN",
@@ -4151,13 +4621,43 @@
 ],
 [
 "en-IN",
+"It floats",
+"It floats!"
+],
+[
+"en-IN",
+"It floats on the water",
+"It floats on the water."
+],
+[
+"en-IN",
+"It has less",
+"It has less."
+],
+[
+"en-IN",
+"It has more",
+"It has more."
+],
+[
+"en-IN",
 "It is cold",
 "It is cold."
 ],
 [
 "en-IN",
+"It is less",
+"It is less!"
+],
+[
+"en-IN",
 "It is living",
 "It is living!"
+],
+[
+"en-IN",
+"It is more",
+"It is more!"
 ],
 [
 "en-IN",
@@ -4173,6 +4673,16 @@
 "en-IN",
 "It is sunny",
 "It is sunny."
+],
+[
+"en-IN",
+"It sinks",
+"It sinks!"
+],
+[
+"en-IN",
+"It sinks to the bottom",
+"It sinks to the bottom."
 ],
 [
 "en-IN",
@@ -4314,6 +4824,11 @@
 ],
 [
 "en-IN",
+"Let us help Sravani",
+"Let us help Sravani!"
+],
+[
+"en-IN",
 "Let us play",
 "Let us play!"
 ],
@@ -4443,6 +4958,11 @@
 ],
 [
 "en-IN",
+"Look at the smallest one",
+"Look at the smallest one."
+],
+[
+"en-IN",
 "Look at you go",
 "Look at you go!"
 ],
@@ -4450,6 +4970,16 @@
 "en-IN",
 "Look carefully",
 "Look carefully!"
+],
+[
+"en-IN",
+"Look carefully, and compare",
+"Look carefully, and compare!"
+],
+[
+"en-IN",
+"Look, a flower",
+"Look, a flower!"
 ],
 [
 "en-IN",
@@ -4551,6 +5081,11 @@
 [
 "en-IN",
 "Milk"
+],
+[
+"en-IN",
+"Milk makes us strong",
+"Milk makes us strong."
 ],
 [
 "en-IN",
@@ -4729,6 +5264,46 @@
 ],
 [
 "en-IN",
+"Nine take away eight leaves one",
+"Nine take away eight leaves one."
+],
+[
+"en-IN",
+"Nine take away five leaves four",
+"Nine take away five leaves four."
+],
+[
+"en-IN",
+"Nine take away four leaves five",
+"Nine take away four leaves five."
+],
+[
+"en-IN",
+"Nine take away one leaves eight",
+"Nine take away one leaves eight."
+],
+[
+"en-IN",
+"Nine take away seven leaves two",
+"Nine take away seven leaves two."
+],
+[
+"en-IN",
+"Nine take away six leaves three",
+"Nine take away six leaves three."
+],
+[
+"en-IN",
+"Nine take away three leaves six",
+"Nine take away three leaves six."
+],
+[
+"en-IN",
+"Nine take away two leaves seven",
+"Nine take away two leaves seven."
+],
+[
+"en-IN",
 "Nineteen",
 "Nineteen!"
 ],
@@ -4750,6 +5325,11 @@
 "en-IN",
 "Not quite",
 "Not quite!"
+],
+[
+"en-IN",
+"Not today",
+"Not today."
 ],
 [
 "en-IN",
@@ -4889,8 +5469,18 @@
 ],
 [
 "en-IN",
+"One for you, one for you",
+"One for you, one for you."
+],
+[
+"en-IN",
 "One more comes",
 "One more comes!"
+],
+[
+"en-IN",
+"One more for you, one more for you",
+"One more for you, one more for you."
 ],
 [
 "en-IN",
@@ -4914,7 +5504,22 @@
 ],
 [
 "en-IN",
+"One, two, three, four, five, six",
+"One, two, three, four, five, six!"
+],
+[
+"en-IN",
 "Onion"
+],
+[
+"en-IN",
+"Only sometimes",
+"Only sometimes!"
+],
+[
+"en-IN",
+"Only sometimes goes here",
+"Only sometimes goes here."
 ],
 [
 "en-IN",
@@ -5114,6 +5719,11 @@
 ],
 [
 "en-IN",
+"Pizza has lots of sugar or oil",
+"Pizza has lots of sugar or oil."
+],
+[
+"en-IN",
 "Plant"
 ],
 [
@@ -5176,6 +5786,11 @@
 [
 "en-IN",
 "Puffer fish"
+],
+[
+"en-IN",
+"Pulls goes here",
+"Pulls goes here."
 ],
 [
 "en-IN",
@@ -5276,6 +5891,11 @@
 ],
 [
 "en-IN",
+"Rain boots keep our feet dry",
+"Rain boots keep our feet dry."
+],
+[
+"en-IN",
 "Rainbow"
 ],
 [
@@ -5309,6 +5929,11 @@
 [
 "en-IN",
 "Rice"
+],
+[
+"en-IN",
+"Rice makes us strong",
+"Rice makes us strong."
 ],
 [
 "en-IN",
@@ -5382,7 +6007,17 @@
 ],
 [
 "en-IN",
+"Salad makes us strong",
+"Salad makes us strong."
+],
+[
+"en-IN",
 "Salt"
+],
+[
+"en-IN",
+"Same, same",
+"Same, same!"
 ],
 [
 "en-IN",
@@ -5526,6 +6161,36 @@
 ],
 [
 "en-IN",
+"Seven take away five leaves two",
+"Seven take away five leaves two."
+],
+[
+"en-IN",
+"Seven take away four leaves three",
+"Seven take away four leaves three."
+],
+[
+"en-IN",
+"Seven take away one leaves six",
+"Seven take away one leaves six."
+],
+[
+"en-IN",
+"Seven take away six leaves one",
+"Seven take away six leaves one."
+],
+[
+"en-IN",
+"Seven take away three leaves four",
+"Seven take away three leaves four."
+],
+[
+"en-IN",
+"Seven take away two leaves five",
+"Seven take away two leaves five."
+],
+[
+"en-IN",
 "Seventeen",
 "Seventeen!"
 ],
@@ -5661,6 +6326,31 @@
 "en-IN",
 "Six birds fly away",
 "Six birds fly away!"
+],
+[
+"en-IN",
+"Six take away five leaves one",
+"Six take away five leaves one."
+],
+[
+"en-IN",
+"Six take away four leaves two",
+"Six take away four leaves two."
+],
+[
+"en-IN",
+"Six take away one leaves five",
+"Six take away one leaves five."
+],
+[
+"en-IN",
+"Six take away three leaves three",
+"Six take away three leaves three."
+],
+[
+"en-IN",
+"Six take away two leaves four",
+"Six take away two leaves four."
 ],
 [
 "en-IN",
@@ -5979,6 +6669,11 @@
 ],
 [
 "en-IN",
+"Sunglasses keep the bright sun out of our eyes",
+"Sunglasses keep the bright sun out of our eyes."
+],
+[
+"en-IN",
 "Super",
 "Super!"
 ],
@@ -6032,6 +6727,11 @@
 [
 "en-IN",
 "Sweets"
+],
+[
+"en-IN",
+"Sweets and chips have lots of sugar or oil",
+"Sweets and chips have lots of sugar or oil."
 ],
 [
 "en-IN",
@@ -6134,6 +6834,51 @@
 ],
 [
 "en-IN",
+"Ten take away eight leaves two",
+"Ten take away eight leaves two."
+],
+[
+"en-IN",
+"Ten take away five leaves five",
+"Ten take away five leaves five."
+],
+[
+"en-IN",
+"Ten take away four leaves six",
+"Ten take away four leaves six."
+],
+[
+"en-IN",
+"Ten take away nine leaves one",
+"Ten take away nine leaves one."
+],
+[
+"en-IN",
+"Ten take away one leaves nine",
+"Ten take away one leaves nine."
+],
+[
+"en-IN",
+"Ten take away seven leaves three",
+"Ten take away seven leaves three."
+],
+[
+"en-IN",
+"Ten take away six leaves four",
+"Ten take away six leaves four."
+],
+[
+"en-IN",
+"Ten take away three leaves seven",
+"Ten take away three leaves seven."
+],
+[
+"en-IN",
+"Ten take away two leaves eight",
+"Ten take away two leaves eight."
+],
+[
+"en-IN",
 "Tennis"
 ],
 [
@@ -6149,6 +6894,21 @@
 "en-IN",
 "That is adding",
 "That is adding!"
+],
+[
+"en-IN",
+"That is fair",
+"That is fair!"
+],
+[
+"en-IN",
+"That is sharing",
+"That is sharing."
+],
+[
+"en-IN",
+"That is taking away",
+"That is taking away!"
 ],
 [
 "en-IN",
@@ -6172,8 +6932,233 @@
 ],
 [
 "en-IN",
+"The anchor is heavy",
+"The anchor is heavy."
+],
+[
+"en-IN",
+"The apple is light",
+"The apple is light."
+],
+[
+"en-IN",
+"The apple is not iron",
+"The apple is not iron."
+],
+[
+"en-IN",
+"The ball is light",
+"The ball is light."
+],
+[
+"en-IN",
+"The balloon is light",
+"The balloon is light."
+],
+[
+"en-IN",
+"The balloon is not iron",
+"The balloon is not iron."
+],
+[
+"en-IN",
+"The boat is light",
+"The boat is light."
+],
+[
+"en-IN",
+"The bolt is heavy",
+"The bolt is heavy."
+],
+[
+"en-IN",
+"The bolt is made of iron",
+"The bolt is made of iron."
+],
+[
+"en-IN",
+"The brick is heavy",
+"The brick is heavy."
+],
+[
+"en-IN",
+"The coconut is light",
+"The coconut is light."
+],
+[
+"en-IN",
+"The coconut is not iron",
+"The coconut is not iron."
+],
+[
+"en-IN",
+"The coin is heavy",
+"The coin is heavy."
+],
+[
+"en-IN",
+"The crayon is not iron",
+"The crayon is not iron."
+],
+[
+"en-IN",
+"The feather is light",
+"The feather is light."
+],
+[
+"en-IN",
+"The feather is not iron",
+"The feather is not iron."
+],
+[
+"en-IN",
+"The hammer is heavy",
+"The hammer is heavy."
+],
+[
+"en-IN",
+"The hook is made of iron",
+"The hook is made of iron."
+],
+[
+"en-IN",
+"The key is heavy",
+"The key is heavy."
+],
+[
+"en-IN",
+"The key is made of iron",
+"The key is made of iron."
+],
+[
+"en-IN",
+"The leaf is light",
+"The leaf is light."
+],
+[
+"en-IN",
+"The magnet cannot pull it",
+"The magnet cannot pull it."
+],
+[
+"en-IN",
+"The magnet is heavy",
+"The magnet is heavy."
+],
+[
+"en-IN",
+"The magnet pulls it",
+"The magnet pulls it!"
+],
+[
+"en-IN",
+"The paper clip is made of iron",
+"The paper clip is made of iron."
+],
+[
+"en-IN",
+"The paper is not iron",
+"The paper is not iron."
+],
+[
+"en-IN",
+"The ring is heavy",
+"The ring is heavy."
+],
+[
+"en-IN",
+"The rubber duck is light",
+"The rubber duck is light."
+],
+[
+"en-IN",
+"The safety pin is made of iron",
+"The safety pin is made of iron."
+],
+[
+"en-IN",
+"The scissors is made of iron",
+"The scissors is made of iron."
+],
+[
+"en-IN",
+"The screwdriver is made of iron",
+"The screwdriver is made of iron."
+],
+[
+"en-IN",
+"The seed sleeps in the soil",
+"The seed sleeps in the soil."
+],
+[
+"en-IN",
+"The sock is not iron",
+"The sock is not iron."
+],
+[
+"en-IN",
+"The spanner is made of iron",
+"The spanner is made of iron."
+],
+[
+"en-IN",
+"The sponge is light",
+"The sponge is light."
+],
+[
+"en-IN",
+"The sponge is not iron",
+"The sponge is not iron."
+],
+[
+"en-IN",
+"The spoon is heavy",
+"The spoon is heavy."
+],
+[
+"en-IN",
+"The stone is heavy",
+"The stone is heavy."
+],
+[
+"en-IN",
+"The sun gives it food to grow",
+"The sun gives it food to grow."
+],
+[
+"en-IN",
+"The teddy is not iron",
+"The teddy is not iron."
+],
+[
+"en-IN",
 "The whole set",
 "The whole set!"
+],
+[
+"en-IN",
+"The wood is light",
+"The wood is light."
+],
+[
+"en-IN",
+"The wood is not iron",
+"The wood is not iron."
+],
+[
+"en-IN",
+"Then it grows, step by step, into a flower",
+"Then it grows, step by step, into a flower!"
+],
+[
+"en-IN",
+"Then the sun",
+"Then the sun."
+],
+[
+"en-IN",
+"Then water",
+"Then water."
 ],
 [
 "en-IN",
@@ -6198,6 +7183,96 @@
 "en-IN",
 "Thirteen",
 "Thirteen!"
+],
+[
+"en-IN",
+"This is a seed",
+"This is a seed."
+],
+[
+"en-IN",
+"This number is bigger",
+"This number is bigger."
+],
+[
+"en-IN",
+"This number is smaller",
+"This number is smaller."
+],
+[
+"en-IN",
+"This one is heavier",
+"This one is heavier!"
+],
+[
+"en-IN",
+"This one is lighter",
+"This one is lighter!"
+],
+[
+"en-IN",
+"This one is longer",
+"This one is longer!"
+],
+[
+"en-IN",
+"This one is shorter",
+"This one is shorter!"
+],
+[
+"en-IN",
+"This one is taller",
+"This one is taller!"
+],
+[
+"en-IN",
+"This one is the longest",
+"This one is the longest!"
+],
+[
+"en-IN",
+"This one is the shortest",
+"This one is the shortest!"
+],
+[
+"en-IN",
+"This pencil is long",
+"This pencil is long."
+],
+[
+"en-IN",
+"This pencil is short",
+"This pencil is short."
+],
+[
+"en-IN",
+"This side has less",
+"This side has less!"
+],
+[
+"en-IN",
+"This side has many apples",
+"This side has many apples."
+],
+[
+"en-IN",
+"This side has more",
+"This side has more!"
+],
+[
+"en-IN",
+"This side has only a few",
+"This side has only a few."
+],
+[
+"en-IN",
+"This tree is short",
+"This tree is short."
+],
+[
+"en-IN",
+"This tree is tall",
+"This tree is tall."
 ],
 [
 "en-IN",
@@ -6291,8 +7366,38 @@
 ],
 [
 "en-IN",
+"Three groups of four make twelve",
+"Three groups of four make twelve!"
+],
+[
+"en-IN",
+"Three groups of three make nine",
+"Three groups of three make nine!"
+],
+[
+"en-IN",
+"Three groups of two make six",
+"Three groups of two make six!"
+],
+[
+"en-IN",
 "Three in a row",
 "Three in a row!"
+],
+[
+"en-IN",
+"Three plates",
+"Three plates."
+],
+[
+"en-IN",
+"Three take away one leaves two",
+"Three take away one leaves two."
+],
+[
+"en-IN",
+"Three take away two leaves one",
+"Three take away two leaves one."
 ],
 [
 "en-IN",
@@ -6533,8 +7638,38 @@
 ],
 [
 "en-IN",
+"Two cookies on each plate",
+"Two cookies on each plate."
+],
+[
+"en-IN",
+"Two friends",
+"Two friends."
+],
+[
+"en-IN",
+"Two groups of four make eight",
+"Two groups of four make eight!"
+],
+[
+"en-IN",
+"Two groups of three make six",
+"Two groups of three make six!"
+],
+[
+"en-IN",
+"Two groups of two make four",
+"Two groups of two make four!"
+],
+[
+"en-IN",
 "Two mangoes",
 "Two mangoes."
+],
+[
+"en-IN",
+"Two take away one leaves one",
+"Two take away one leaves one."
 ],
 [
 "en-IN",
@@ -6560,6 +7695,11 @@
 "en-IN",
 "Unstoppable",
 "Unstoppable!"
+],
+[
+"en-IN",
+"Up means float",
+"Up means float."
 ],
 [
 "en-IN",
@@ -6622,7 +7762,17 @@
 ],
 [
 "en-IN",
+"Wait",
+"Wait!"
+],
+[
+"en-IN",
 "Water"
+],
+[
+"en-IN",
+"Water helps the seed wake up and grow",
+"Water helps the seed wake up and grow."
 ],
 [
 "en-IN",
@@ -6631,6 +7781,11 @@
 [
 "en-IN",
 "Watermelon"
+],
+[
+"en-IN",
+"Watermelon makes us strong",
+"Watermelon makes us strong."
 ],
 [
 "en-IN",
@@ -6648,8 +7803,143 @@
 ],
 [
 "en-IN",
+"We count the birds that stay",
+"We count the birds that stay."
+],
+[
+"en-IN",
+"We count them all",
+"We count them all."
+],
+[
+"en-IN",
+"We feel the cold ice with our hands",
+"We feel the cold ice with our hands."
+],
+[
+"en-IN",
+"We feel the prickly cactus with our hands",
+"We feel the prickly cactus with our hands."
+],
+[
+"en-IN",
+"We feel the soft feather with our hands",
+"We feel the soft feather with our hands."
+],
+[
+"en-IN",
+"We feel the soft teddy with our hands",
+"We feel the soft teddy with our hands."
+],
+[
+"en-IN",
+"We feel with our hands",
+"We feel with our hands."
+],
+[
+"en-IN",
+"We hear the bell with our ears",
+"We hear the bell with our ears."
+],
+[
+"en-IN",
+"We hear the drum with our ears",
+"We hear the drum with our ears."
+],
+[
+"en-IN",
+"We hear the loud sound with our ears",
+"We hear the loud sound with our ears."
+],
+[
+"en-IN",
+"We hear the music with our ears",
+"We hear the music with our ears."
+],
+[
+"en-IN",
+"We hear with our ears",
+"We hear with our ears."
+],
+[
+"en-IN",
 "We made it",
 "We made it!"
+],
+[
+"en-IN",
+"We see the book with our eyes",
+"We see the book with our eyes."
+],
+[
+"en-IN",
+"We see the fireworks with our eyes",
+"We see the fireworks with our eyes."
+],
+[
+"en-IN",
+"We see the rainbow with our eyes",
+"We see the rainbow with our eyes."
+],
+[
+"en-IN",
+"We see the stars with our eyes",
+"We see the stars with our eyes."
+],
+[
+"en-IN",
+"We see with our eyes",
+"We see with our eyes."
+],
+[
+"en-IN",
+"We smell the flower with our nose",
+"We smell the flower with our nose."
+],
+[
+"en-IN",
+"We smell the garlic with our nose",
+"We smell the garlic with our nose."
+],
+[
+"en-IN",
+"We smell the rose with our nose",
+"We smell the rose with our nose."
+],
+[
+"en-IN",
+"We smell the tea with our nose",
+"We smell the tea with our nose."
+],
+[
+"en-IN",
+"We smell with our nose",
+"We smell with our nose."
+],
+[
+"en-IN",
+"We taste the honey with our tongue",
+"We taste the honey with our tongue."
+],
+[
+"en-IN",
+"We taste the ice cream with our tongue",
+"We taste the ice cream with our tongue."
+],
+[
+"en-IN",
+"We taste the lemon with our tongue",
+"We taste the lemon with our tongue."
+],
+[
+"en-IN",
+"We taste the sweet with our tongue",
+"We taste the sweet with our tongue."
+],
+[
+"en-IN",
+"We taste with our tongue",
+"We taste with our tongue."
 ],
 [
 "en-IN",
@@ -6689,6 +7979,21 @@
 [
 "en-IN",
 "What does it eat?"
+],
+[
+"en-IN",
+"When it is cold, we wear a scarf and gloves",
+"When it is cold, we wear a scarf and gloves."
+],
+[
+"en-IN",
+"When it is sunny, we wear a cap and sunglasses",
+"When it is sunny, we wear a cap and sunglasses."
+],
+[
+"en-IN",
+"When it rains, we take an umbrella and boots",
+"When it rains, we take an umbrella and boots."
 ],
 [
 "en-IN",
@@ -8725,6 +10030,14 @@
 [
 "en-IN",
 "Which shape fits?"
+],
+[
+"en-IN",
+"Which side has less?"
+],
+[
+"en-IN",
+"Which side has more?"
 ],
 [
 "en-IN",
