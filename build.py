@@ -105,10 +105,13 @@ SECTIONS = [
     ("Basics", "#8E6CD9", "#5E43A6", [
         ("lines", "Lines", "/english/tracing/lines/", "lines", 8, "tracing standing sleeping slanting line pattern"), ("curves", "Curves", "/english/tracing/curves/", "curves", 8, "tracing circles zigzag wave pattern"),
         ("colours", "Colours", "/english/colours/", "colours", 10, "colors names sort"), ("shapes", "Shapes", "/english/words/#shapes", "", 0, "circle square triangle")]),
+    ("Science", "#13A39A", "#0C6E68", [
+        ("🌱", "Grow", "/science/grow/", "grow", 50, "plant grow seed water sun life cycle butterfly egg science"), ("🐶", "Living or not", "/science/living/", "living", 50, "living non living things science"),
+        ("💧", "Float or sink", "/science/float-sink/", "float", 50, "float sink water science experiment"), ("🌦️", "Weather", "/science/weather/", "weather", 50, "weather sunny rainy cold clothes seasons science")]),
 ]
 # the kids' page, top to bottom (owner, 23 Dec 2026): basics, English, numbers, Telugu, Hindi, play – and the Palaka Ride card under play.
 # Only three languages from now on: English, Telugu, Hindi (the owner can look after these himself); the other 16 pages now lead home.
-HOME = [(5, "sun"), (0, "balloon"), (1, "fish"), (3, "kite"), (4, "sun"), (2, "balloon")]
+HOME = [(5, "sun"), (0, "balloon"), (1, "fish"), (3, "kite"), (4, "sun"), (6, "fish"), (2, "balloon")]
 LANGS_ON = []      # langs.LANGS (Tamil … Sindhi) are switched off – owner, 23 Dec 2026
 
 
@@ -710,6 +713,9 @@ CATS = [  # path, section index, page title, description, heading for parents, p
     ("/hindi/", 4, "हिंदी वर्णमाला – Hindi letters for kids: अ आ इ, क ख ग", "बच्चों के लिए हिंदी: स्वर और व्यंजन उंगली से लिखें, अक्षर खोजें। Free Hindi learning games – no ads, no sign-up.",
      "हिंदी सीखें", ["अ से अः तक 13 स्वर और क से ज्ञ तक 36 व्यंजन – पहले अक्षर, फिर खड़ी पाई, आख़िर में शिरोरेखा, जैसे स्कूल में सिखाते हैं।",
      "Trace the Hindi letters with a finger, find them in the letter grid and in Find it."], [("/hindi/letters/", "हर अक्षर कैसे लिखें"), ("/parents/hindi-letters/", "हिंदी कैसे सिखाएँ")]),
+    ("/science/", 6, "Science for kids – grow a plant, living or not, float or sink, weather", "Free first science games for children aged 3 to 6: grow a plant and put life cycles in order, sort living and non-living things, guess what floats or sinks, and dress for the weather. No ads, no sign-up.",
+     "First science for young children", ["Children learn science by looking, guessing and trying. Each game asks a simple question, lets the child guess, and shows what really happens.",
+     "Grow starts with seed, water and sun, then life cycles: seed to flower, egg to hen, caterpillar to butterfly. Living or not, Float or sink and Weather sort the world into simple groups."], [("/science/grow/", "Grow"), ("/science/float-sink/", "Float or sink")]),
     ("/basics/", 5, "First steps to writing – lines, curves, colours and shapes for kids", "Before letters: standing, sleeping and slanting lines, curves and circles, colours and shapes – free first writing games for children aged 2 to 5. No ads, no sign-up.",
      "Before letters", ["Every letter in every language is made of lines and curves. Children who first trace lines, curves and circles find letters easier.",
      "Colours and shapes train the eyes: naming, finding and sorting."], [("/english/tracing/lines/", "Lines"), ("/english/tracing/curves/", "Curves")]),
@@ -760,6 +766,10 @@ PLAYS = [  # path, game, title, page title, description, icon for the sheet
     ("/play/dots/", "dots", "Dots", "Dot to dot for kids – join 1 2 3 and see the picture", "Join the dots in order, 1, 2, 3 …, and a picture appears: a star, a fish, a house, a rocket and more. Learn to count while you play. Free, no login."),
     ("/play/rangoli/", "muggu", "Rangoli", "Rangoli for kids – draw a dot rangoli (muggu, kolam) with your finger", "A grid of dots and a rangoli to follow: slide your finger from dot to dot and draw it. A new rangoli every time, bigger as you go. Free, no login."),
     ("/play/maze/", "maze", "Maze", "Maze for kids – help the bunny find the carrot", "Slide your finger to take the little one to its food. A new maze every time, bigger as you go. Free, no login."),
+    ("/science/grow/", "grow", "Grow", "Grow a plant and life cycles for kids", "Put a seed in the soil, give it water and sun, and watch it grow – then put life cycles in order: seed to flower, egg to hen, caterpillar to butterfly. Six levels. Free, no login."),
+    ("/science/living/", "living", "Living or not", "Living and non-living things for kids", "Is it living or not living? Sort animals, birds, flowers, toys and things into two groups. Six levels. Free, no login."),
+    ("/science/float-sink/", "float", "Float or sink", "Float or sink for kids – a first science game", "Will it float or sink? Guess, then watch it in the water: a duck, a leaf, a key, a stone and more. Six levels. Free, no login."),
+    ("/science/weather/", "weather", "Weather", "Weather for kids – what to wear on a sunny, rainy or cold day", "Sunny, rainy or cold: help Sravani pick what she needs – an umbrella, a cap, a scarf. Six levels. Free, no login."),
     ("/maths/add/", "add", "Add", "Addition for kids – add with pictures, then with numbers", "Two groups of fruit come together: how many altogether? Pictures first, then 2 + 1 = 3, slowly up to 10. Six levels. Free, no login."),
     ("/maths/take-away/", "minus", "Take away", "Subtraction for kids – take away with pictures", "Some fly away, some stay: how many are left? Pictures first, then 5 − 2 = 3, slowly up to 10. Six levels. Free, no login."),
     ("/maths/more-less/", "compare", "More or less", "More or less for kids – compare groups and numbers", "Which side has more? Which has less? Groups of pictures first, then numbers up to 20. Six levels. Free, no login."),
@@ -966,6 +976,9 @@ def voice_list():
         lang = {"achulu": "te-IN", "hallulu": "te-IN", "swar": "hi-IN", "vyanjan": "hi-IN"}.get(x[0], "en-IN")
         for it in x[4]:
             add(lang, it.get("say", ""))
+    for t in ("Is it living or not living?", "Will it float or sink?", "Put the seed in the soil", "Give it water", "Now the sun", "Put them in order. What comes first?",
+              "It is sunny. What does Sravani need?", "It is raining. What does Sravani need?", "It is cold. What does Sravani need?"):
+        add("en-IN", t, True)
     for t in ("How many altogether?", "How many are left?", "Which has more?", "Which has less?", "Share them. Everyone gets the same.", "How many does each one get?", "Draw the rangoli. Go from dot to dot.", "What a lovely rangoli"):
         add("en-IN", t, True)
     for t in ("Find the words. Slide your finger from the first letter to the last.", "Let's count again"):

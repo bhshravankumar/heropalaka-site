@@ -236,7 +236,58 @@
       pl.querySelector('.on').insertAdjacentHTML('beforeend', `<i>${pic(x)}</i>`);
       if (!left) { if (askEach) { setAsk('<span>➗</span>', 'How many does each one get?'); B.appendChild(numOpts(e, e + 3, () => won())); } else won(); } });
   }
-  const GAMES = { memory, odd, next, shadow, spot, lgrid, wsearch, maze, gun, dots, muggu, add, minus, compare, share };
+
+  // ── Science (owner, 23 Dec 2026): grow a plant / life cycles · living or not · float or sink · weather clothes – 6 levels each ──
+  function twoWay(items, sides, askT, icon, place) {      // one thing at a time, two big buttons; place(el, k) shows where it went
+    let i = 0, wait = false; setAsk(`<span>${icon}</span>`, askT);
+    B.className = 'sci'; B.innerHTML = `<div class="stage2"></div><div class="item"></div><div class="two">${sides.map((sd, k) => `<button type="button" class="side2" data-k="${k}">${sd[0]}</button>`).join('')}</div>`;
+    const show = () => { wait = false; const it = items[i]; if (!it) return; B.querySelector('.item').innerHTML = `<b>${it[0]}</b>`; B.querySelector('.item b').classList.add('in'); };
+    B.querySelectorAll('.side2').forEach(bt => bt.onclick = () => { const it = items[i]; if (!it || wait) return;
+      if (+bt.dataset.k !== it[1]) { no(bt); return; }
+      bt.classList.remove('yes'); void bt.offsetWidth; bt.classList.add('yes'); window.HPTING(560 + i * 30); place(it, +bt.dataset.k); i++; wait = true;
+      if (i >= items.length) { B.querySelector('.item').innerHTML = ''; won(); } else setTimeout(show, 450); });
+    show(); }
+  function living() {
+    const live = EMO.filter(x => ['animals', 'birds', 'sea', 'bugs', 'flowers', 'wild'].includes(x.g)), dead = EMO.filter(x => ['toys', 'travel', 'school', 'tools', 'kitchen', 'clothes'].includes(x.g));
+    const n = [0, 4, 4, 6, 6, 8, 10][lvl], items = shuf([...shuf(live).slice(0, Math.ceil(n / 2)).map(x => [x.p, 0]), ...shuf(dead).slice(0, Math.floor(n / 2)).map(x => [x.p, 1])]);
+    twoWay(items, [['🌱'], ['🪨']], 'Is it living or not living?', '🌱', (it, k) => { B.querySelectorAll('.side2')[k].insertAdjacentHTML('beforeend', `<i>${it[0]}</i>`); });
+  }
+  const FLOAT = ['🦆', '🍃', '🪵', '⚽', '🍎', '🛶', '🧽', '🪶', '🥥', '🎈', '🏐', '🍋'], SINK = ['🪨', '🔑', '🪙', '🥄', '⚓', '🔨', '💍', '🔩', '🧲', '✂️', '🔔', '🧱'];
+  function float() {
+    const n = [0, 3, 3, 4, 5, 6, 8][lvl], items = shuf([...shuf(FLOAT).slice(0, Math.ceil(n / 2)).map(x => [x, 0]), ...shuf(SINK).slice(0, Math.floor(n / 2)).map(x => [x, 1])]);
+    twoWay(items, [['<span class="up">⬆️</span>'], ['<span class="dn">⬇️</span>']], 'Will it float or sink?', '💧', (it, k) => {
+      const w = B.querySelector('.stage2'); w.insertAdjacentHTML('beforeend', `<i class="${k ? 'sink' : 'float'}" style="left:${8 + Math.random() * 80}%">${it[0]}</i>`); });
+    B.querySelector('.stage2').classList.add('tub');
+  }
+  const CYCLES = [['🌰', '🌱', '🪴', '🌻'], ['🥚', '🐣', '🐥', '🐔'], ['🥚', '🐛', '🦋'], ['👶', '🧒', '🧑', '👵'], ['🌱', '🌿', '🌳', '🍎'], ['🫘', '🌱', '🌾', '🍚']];
+  function grow() {
+    if (lvl <= 2) {      // grow a plant: seed, water, sun – in that order
+      const steps = [['🌰', 'Put the seed in the soil'], ['💧', 'Give it water'], ['☀️', 'Now the sun']], stage = ['', '🌰', '🌱', '🌻'];
+      let k = 0; setAsk('<span>🌱</span>', steps[0][1]);
+      B.className = 'sci'; B.innerHTML = `<div class="pot"><b class="plant"></b><i class="soil"></i></div><div class="opts">${shuf(steps.map((s2, i) => i)).map(i => `<button type="button" class="pic nb" data-i="${i}"><b>${steps[i][0]}</b></button>`).join('')}</div>`;
+      B.querySelectorAll('.opts button').forEach(bt => bt.onclick = () => { if (+bt.dataset.i !== k) { no(bt); return; }
+        bt.classList.add('yes'); bt.disabled = true; k++; const pl = B.querySelector('.plant'); pl.textContent = stage[k]; pl.classList.remove('pop'); void pl.offsetWidth; pl.classList.add('pop'); window.HPTING(600 + k * 60);
+        if (k >= steps.length) won(); else setAsk('<span>🌱</span>', steps[k][1]); });
+      return; }
+    const c = R(CYCLES), order = c.slice(0, lvl >= 4 ? c.length : 3), extra = lvl >= 5 ? shuf(CYCLES.flat().filter(e => !c.includes(e))).slice(0, lvl - 4) : [];
+    let k = 0; setAsk('<span>🔄</span>', 'Put them in order. What comes first?');
+    B.className = 'sci'; B.innerHTML = `<div class="row2">${order.map(() => '<b class="slot"></b>').join('<i>➜</i>')}</div><div class="opts"></div>`;
+    const o = B.querySelector('.opts');
+    shuf(order.map((e, i) => i).concat(extra.map((e, j) => -1 - j))).forEach(i => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.innerHTML = `<b>${i >= 0 ? order[i] : extra[-1 - i]}</b>`;
+      bt.onclick = () => { if (i !== k) { no(bt); return; } bt.classList.add('yes'); bt.style.visibility = 'hidden'; const sl = B.querySelectorAll('.slot')[k]; sl.textContent = order[i]; sl.classList.add('ok'); k++; window.HPTING(600 + k * 60); if (k >= order.length) won(); };
+      o.appendChild(bt); });
+  }
+  const WEATHER = [['☀️', 'It is sunny. What does Sravani need?', ['🕶️', '🧢', '👒', '🩴'], ['☂️', '🧣', '🧤', '👢']], ['🌧️', 'It is raining. What does Sravani need?', ['☂️', '👢', '🧥'], ['🕶️', '🩴', '👒', '🧣']], ['❄️', 'It is cold. What does Sravani need?', ['🧣', '🧤', '🧥', '🥾'], ['🕶️', '🩴', '👒', '☂️']]];
+  function weather() {
+    const w = R(WEATHER), need = [0, 1, 1, 2, 2, 3, 3][lvl], spare = [0, 2, 2, 2, 3, 3, 4][lvl], good = shuf(w[2]).slice(0, need), bad = shuf(w[3]).slice(0, spare);
+    let got = 0; setAsk(`<span>${w[0]}</span>`, w[1]);
+    B.className = 'sci'; B.innerHTML = `<div class="sky2 ${w[0] === '☀️' ? 'sun' : w[0] === '🌧️' ? 'rain' : 'snow'}"><b>${w[0]}</b><img src="/assets/img/sravani-wave.svg" alt=""><span class="wear"></span></div><div class="opts"></div>`;
+    const o = B.querySelector('.opts');
+    shuf(good.concat(bad)).forEach(e => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.innerHTML = `<b>${e}</b>`;
+      bt.onclick = () => { if (!good.includes(e)) { no(bt); return; } bt.classList.add('yes'); bt.disabled = true; bt.style.visibility = 'hidden'; B.querySelector('.wear').insertAdjacentHTML('beforeend', `<i>${e}</i>`); got++; window.HPTING(600 + got * 60); if (got >= need) won(); };
+      o.appendChild(bt); });
+  }
+  const GAMES = { memory, odd, next, shadow, spot, lgrid, wsearch, maze, gun, dots, muggu, add, minus, compare, share, grow, living, float, weather };
   function round() { turn++; FITS = []; B.removeAttribute('style'); B.onpointerdown = B.onpointermove = B.onpointerup = null; $('#now').innerHTML = D.modes ? (D.modes.find(m => m[0] === sub) || D.modes[0])[1] : (lvl <= 3 ? '⭐'.repeat(lvl) : '🌟'.repeat(lvl - 3)); GAMES[D.game](); }
   $('#again').onclick = round;
   $('#lvdone a').onclick = e => { e.preventDefault(); $('#lvdone').close(); round(); };
