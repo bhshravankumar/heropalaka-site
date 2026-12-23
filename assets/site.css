@@ -297,3 +297,31 @@ dialog{max-width:calc(100% - 16px)}#lovebox{width:min(360px,calc(100% - 16px));m
 @keyframes rdash{to{background-position-x:-60px}}@keyframes rcl{to{transform:translateX(-120vw)}}@keyframes rgo{50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.ridecard *{animation:none!important}}
 .ridecard .rcl:before,.ridecard .rcl:after{content:"";position:absolute;background:#fff;border-radius:50%}.ridecard .rcl:before{width:30px;height:30px;left:12px;top:-14px}.ridecard .rcl:after{width:22px;height:22px;left:34px;top:-9px}
+
+/* Maths: add · take away · more or less · share */
+#pb.mth{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:8px}
+#pb.mth .eq{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#pb.mth .heap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:min(42vw,300px);padding:10px;border-radius:20px;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(60,40,0,.08)}
+#pb.mth .heap.all,#pb.mth .heap.pile{max-width:min(88vw,520px)}
+#pb.mth .heap i{font-style:normal;font-size:min(9vw,46px);line-height:1;animation:pin .4s cubic-bezier(.3,1.5,.5,1) backwards;transition:transform .9s ease-in,opacity .9s ease-in}
+#pb.mth .heap i svg{width:min(9vw,46px);height:min(9vw,46px)}
+#pb.mth .heap i.go{transform:translateY(-24px) scale(.8);opacity:.18;filter:grayscale(1)}
+#pb.mth .heap i.gone{opacity:.15;transform:scale(.7)}
+#pb.mth .op{font:900 min(11vw,52px)/1 system-ui,sans-serif;color:#8E6AD8}
+#pb.mth .sum{font:900 min(11vw,54px)/1 ui-rounded,system-ui,sans-serif;color:#3A2A26;letter-spacing:2px}
+#pb.mth .sum .q{color:#8E6AD8}
+#pb.mth .opts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#pb.mth .nb{--s:min(22vw,104px);background:#fff;box-shadow:0 4px 0 #E3D6C3;border-radius:24px}
+#pb.mth .nb b{font:900 min(11vw,54px)/1 ui-rounded,system-ui,sans-serif;color:#3A2A26}
+#pb.mth .nb.yes{background:#DFF5E4;box-shadow:0 4px 0 #36A64F}
+#pb.mth .two{display:flex;gap:16px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+#pb.mth .side{border:4px solid transparent;background:none;padding:0;border-radius:24px;cursor:pointer;display:flex}
+#pb.mth .side .heap{max-width:min(40vw,280px);min-height:120px;align-content:center}
+#pb.mth .side .big{display:grid;place-items:center;width:min(38vw,190px);height:min(38vw,190px);border-radius:28px;background:#fff;font:900 min(20vw,96px)/1 ui-rounded,system-ui,sans-serif;color:#3A2A26;box-shadow:0 4px 0 #E3D6C3}
+#pb.mth .side.yes{border-color:#36A64F}
+#pb.mth .plates{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#pb.mth .plate{width:min(40vw,170px);min-height:min(40vw,170px);border:0;border-radius:50%;background:radial-gradient(#fff 58%,#F1E7D6 60%,#fff 70%);box-shadow:0 4px 0 #E3D6C3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:10px}
+#pb.mth .plate .kid{font-size:min(10vw,44px);line-height:1}
+#pb.mth .plate .on{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:80%}
+#pb.mth .plate .on i{font-style:normal;font-size:min(6vw,28px);animation:pin .35s cubic-bezier(.3,1.5,.5,1)}
+#pb.mth .plate .on i svg{width:min(6vw,28px);height:min(6vw,28px)}

@@ -192,7 +192,51 @@
     sv.onpointerdown = e => { down = true; try { sv.setPointerCapture(e.pointerId); } catch (_) {} last = null; go(at(e)); };
     sv.onpointermove = e => { if (down) go(at(e)); }; sv.onpointerup = sv.onpointercancel = () => { down = false; };
   }
-  const GAMES = { memory, odd, next, shadow, spot, lgrid, wsearch, maze, gun, dots, muggu };
+
+  // ── Maths (owner, 23 Dec 2026): add · take away · more or less · share – real things to count, numbers come in later levels; 6 levels each ──
+  const ITEMS = () => { const f = EMO.filter(x => ['fruits', 'animals', 'birds'].includes(x.g)); return f.length ? f : EMO; };
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const heap = (x, n, cls = '', off = 0) => `<div class="heap ${cls}">${Array.from({ length: n }, (_, i) => `<i style="animation-delay:${off + i * .07}s">${pic(x)}</i>`).join('')}</div>`;
+  function numOpts(ans, max, ok) {
+    const set = new Set([ans]); let g = 0;
+    while (set.size < 3 && g++ < 50) { const v = ans + R([-3, -2, -1, 1, 2, 3]); if (v >= 0 && v <= Math.max(max, ans + 3)) set.add(v); }
+    const o = document.createElement('div'); o.className = 'opts';
+    shuf([...set]).forEach(v => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pic nb'; b.innerHTML = `<b>${v}</b>`;
+      b.onclick = () => { if (v === ans) { b.classList.add('yes'); window.HPSAY(String(v)); ok(); } else no(b); }; o.appendChild(b); });
+    return o; }
+  function add() {
+    const top = [0, 3, 5, 5, 10, 10, 10][lvl], a = rnd(1, top - 1), b = rnd(1, top - a), x = R(ITEMS()), sums = lvl >= 3, bare = lvl >= 6;
+    setAsk('<span>➕</span>', 'How many altogether?');
+    B.className = 'mth'; B.innerHTML = (bare ? '' : `<div class="eq">${heap(x, a)}<b class="op">+</b>${heap(x, b, 'late', .5 + a * .07)}</div>`) + (sums ? `<div class="sum">${a} + ${b} = <b class="q">?</b></div>` : '');
+    B.appendChild(numOpts(a + b, top, () => { const q = B.querySelector('.q'); if (q) q.textContent = a + b; won(); }));
+  }
+  function minus() {
+    const top = [0, 3, 5, 5, 10, 10, 10][lvl], n = rnd(2, top), k = rnd(1, n - 1), x = R(ITEMS()), sums = lvl >= 3, bare = lvl >= 6;
+    setAsk('<span>➖</span>', 'How many are left?');
+    B.className = 'mth'; B.innerHTML = (bare ? '' : heap(x, n, 'all')) + (sums ? `<div class="sum">${n} − ${k} = <b class="q">?</b></div>` : '');
+    if (!bare) setTimeout(() => B.querySelectorAll('.heap i').forEach((el, i) => { if (i >= n - k) el.classList.add('go'); }), 900 + n * 70);
+    B.appendChild(numOpts(n - k, top, () => { const q = B.querySelector('.q'); if (q) q.textContent = n - k; won(); }));
+  }
+  function compare() {
+    const top = [0, 5, 5, 8, 10, 10, 20][lvl], gap = [0, 3, 2, 2, 1, 1, 1][lvl], less = lvl >= 3 && Math.random() < .5, digits = lvl >= 5, x = R(ITEMS());
+    let a = rnd(1, top), b; do { b = rnd(1, top); } while (Math.abs(a - b) < gap);
+    setAsk(`<span>${less ? '⬇️' : '⬆️'}</span>`, less ? 'Which has less?' : 'Which has more?');
+    B.className = 'mth'; B.innerHTML = '<div class="two"></div>';
+    [a, b].forEach(v => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'side'; bt.innerHTML = digits ? `<b class="big">${v}</b>` : heap(x, v);
+      bt.onclick = () => { if ((v === Math.max(a, b)) !== less) { bt.classList.add('yes'); won(); } else no(bt); }; B.firstChild.appendChild(bt); });
+  }
+  function share() {
+    const f = [0, 2, 2, 2, 3, 3, 4][lvl], e = [0, 2, 3, 4, 2, 3, 3][lvl], x = R(EMO.filter(y => y.g === 'fruits')) || R(ITEMS()), kids = shuf(['🧒', '👧', '👦', '🧒🏽', '👧🏽', '👦🏽']).slice(0, f);
+    let left = f * e; const got = Array(f).fill(0), askEach = lvl >= 4;
+    setAsk('<span>➗</span>', 'Share them. Everyone gets the same.');
+    B.className = 'mth'; B.innerHTML = heap(x, left, 'pile') + `<div class="plates">${kids.map((k, i) => `<button type="button" class="plate" data-i="${i}"><span class="kid">${k}</span><span class="on"></span></button>`).join('')}</div>`;
+    B.querySelectorAll('.plate').forEach(pl => pl.onclick = () => { const i = +pl.dataset.i; if (!left) return;
+      if (got[i] >= e || got[i] > Math.min(...got)) { no(pl); return; }
+      got[i]++; left--; window.HPTING(500 + got[i] * 40); const it = B.querySelector('.pile i:not(.gone)'); if (it) it.classList.add('gone');
+      pl.querySelector('.on').insertAdjacentHTML('beforeend', `<i>${pic(x)}</i>`);
+      if (!left) { if (askEach) { setAsk('<span>➗</span>', 'How many does each one get?'); B.appendChild(numOpts(e, e + 3, () => won())); } else won(); } });
+  }
+  const GAMES = { memory, odd, next, shadow, spot, lgrid, wsearch, maze, gun, dots, muggu, add, minus, compare, share };
   function round() { turn++; FITS = []; B.removeAttribute('style'); B.onpointerdown = B.onpointermove = B.onpointerup = null; $('#now').innerHTML = D.modes ? (D.modes.find(m => m[0] === sub) || D.modes[0])[1] : (lvl <= 3 ? '⭐'.repeat(lvl) : '🌟'.repeat(lvl - 3)); GAMES[D.game](); }
   $('#again').onclick = round;
   $('#lvdone a').onclick = e => { e.preventDefault(); $('#lvdone').close(); round(); };

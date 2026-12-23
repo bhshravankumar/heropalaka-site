@@ -85,8 +85,10 @@ SECTIONS = [
         ("picture", "Words", "/english/words/", "words", 368, "first words animals birds fruits vegetables flowers vehicles body home clothes toys music sports space planets"), ("🌸", "Flowers", "/english/words/#flowers", "", 0, "flowers rose lotus jasmine marigold sunflower"), ("🪐", "Space", "/english/words/#space", "", 0, "planets grahalu sun moon earth mars jupiter saturn space"),
         ("🦁", "Animals", "/english/words/#animals", "", 0, "animals wild farm birds sea"), ("🔎", "Word search", "/english/word-search/", "wsearch", 50, "word search find words grid spelling"),
         ("🔠", "Letter grid", "/play/letter-grid/", "lgrid", 50, "letter grid find letters abc 123 telugu"), ("✍️", "My name", "/english/my-name/", "", 0, "write my name tracing peru"), ("sound", "Phonics", "", "", 0, "letter sounds")]),
-    ("Numbers", "#4CAF6A", "#2E7F48", [
+    ("Maths", "#4CAF6A", "#2E7F48", [
         ("123", "123", "/numbers/tracing/digits/", "digits", 10, "numbers tracing 0 9"), ("count", "Count", "/numbers/count/", "count", 20, "counting numbers 1 to 20"),
+        ("➕", "Add", "/maths/add/", "add", 50, "addition plus add sums maths"), ("➖", "Take away", "/maths/take-away/", "minus", 50, "subtraction minus take away maths"),
+        ("⚖️", "More or less", "/maths/more-less/", "compare", 50, "more less compare bigger smaller greater maths"), ("➗", "Share", "/maths/share/", "share", 50, "share division divide equal fair maths"),
         ("shadow", "Shadows", "/play/shadows/", "shadow", 50, "shadow match")]),
     ("Play", "#E86A7A", "#B8404F", [
         ("🚗", "Palaka Ride", "/play/ride/", "ride", 60, "car ride game levels counting plus minus letters road trip palaka"),
@@ -696,8 +698,8 @@ CATS = [  # path, section index, page title, description, heading for parents, p
      "English games for young children", ["Children start with lines and curves, then trace capital letters A to Z and small letters a to z with a finger. Each letter shows where to start and which way to go.",
      "Words has more than 500 pictures in 30 groups – animals, birds, fruits, vegetables, flowers, planets, vehicles, clothes, feelings – with a new mix every time. Colours, Word search and Letter grid make the same words into games.",
      "Everything is free, with no ads and no sign-up."], [("/english/letters/", "Every letter A–Z, how to write it"), ("/parents/teach-abc/", "How to teach ABC at home")]),
-    ("/numbers/", 1, "Numbers for kids – 123 tracing, counting, shapes", "Free number games for kids: trace 0 to 9, count things up to 20, learn shapes and match shadows. No ads, no sign-up.",
-     "Number games for young children", ["Trace numbers 0 to 9 with a finger, then count real things: touch each one once and pick how many. Shapes and Shadows train the eyes for maths.",
+    ("/numbers/", 1, "Maths for kids – 123 tracing, counting, add, take away, more or less, share", "Free maths games for kids aged 2 to 6: trace 0 to 9, count up to 20, add and take away with pictures, compare more and less, and share fairly – a first step to division. No ads, no sign-up.",
+     "Maths games for young children", ["Trace numbers 0 to 9 with a finger, then count real things: touch each one once and pick how many. Shapes and Shadows train the eyes for maths.",
      "No timers and no wrong-answer buzzers – a wrong pick only says “let's count again”."], [("/numbers/tracing/digits/", "Trace 0–9"), ("/numbers/count/", "Count 1–20")]),
     ("/play/", 2, "Learning games for kids – colouring, puzzles, memory, maze, rangoli", "Free learning games for children aged 2 to 6: colouring pages that come alive, jigsaw puzzles, memory, odd one out, patterns, spot the difference, mazes, dot to dot and rangoli.",
      "Play and learn", ["Forty colouring pages drawn by us – animals, flowers, festivals, birds and vehicles – and each one comes alive when it is finished. The same pictures become jigsaw puzzles of 4, 6 or 9 pieces.",
@@ -758,6 +760,10 @@ PLAYS = [  # path, game, title, page title, description, icon for the sheet
     ("/play/dots/", "dots", "Dots", "Dot to dot for kids – join 1 2 3 and see the picture", "Join the dots in order, 1, 2, 3 …, and a picture appears: a star, a fish, a house, a rocket and more. Learn to count while you play. Free, no login."),
     ("/play/rangoli/", "muggu", "Rangoli", "Rangoli for kids – draw a dot rangoli (muggu, kolam) with your finger", "A grid of dots and a rangoli to follow: slide your finger from dot to dot and draw it. A new rangoli every time, bigger as you go. Free, no login."),
     ("/play/maze/", "maze", "Maze", "Maze for kids – help the bunny find the carrot", "Slide your finger to take the little one to its food. A new maze every time, bigger as you go. Free, no login."),
+    ("/maths/add/", "add", "Add", "Addition for kids – add with pictures, then with numbers", "Two groups of fruit come together: how many altogether? Pictures first, then 2 + 1 = 3, slowly up to 10. Six levels. Free, no login."),
+    ("/maths/take-away/", "minus", "Take away", "Subtraction for kids – take away with pictures", "Some fly away, some stay: how many are left? Pictures first, then 5 − 2 = 3, slowly up to 10. Six levels. Free, no login."),
+    ("/maths/more-less/", "compare", "More or less", "More or less for kids – compare groups and numbers", "Which side has more? Which has less? Groups of pictures first, then numbers up to 20. Six levels. Free, no login."),
+    ("/maths/share/", "share", "Share", "Sharing for kids – a first step to division", "Share the fruit so every child gets the same – then say how many each one gets. Two, three and four friends. Six levels. Free, no login."),
 ]
 
 
@@ -960,6 +966,8 @@ def voice_list():
         lang = {"achulu": "te-IN", "hallulu": "te-IN", "swar": "hi-IN", "vyanjan": "hi-IN"}.get(x[0], "en-IN")
         for it in x[4]:
             add(lang, it.get("say", ""))
+    for t in ("How many altogether?", "How many are left?", "Which has more?", "Which has less?", "Share them. Everyone gets the same.", "How many does each one get?", "Draw the rangoli. Go from dot to dot.", "What a lovely rangoli"):
+        add("en-IN", t, True)
     for t in ("Find the words. Slide your finger from the first letter to the last.", "Let's count again"):
         add("en-IN", t)
     sv = open(os.path.join(HERE, "assets", "site.js"), encoding="utf-8").read()      # Sravani's words, as site.js has them (SV), said with their "!"
