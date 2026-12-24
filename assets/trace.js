@@ -31,7 +31,7 @@
   function fit() {
     const s = cv.parentElement, w = s.clientWidth, h = s.clientHeight; if (!w || !h) return;
     size = Math.floor(Math.max(120, Math.min(w - 4, h - 8, 900)));
-    const r = devicePixelRatio || 1; cv.width = size * r; cv.height = size * r; cv.style.width = cv.style.height = size + 'px';
+    const r = Math.min(devicePixelRatio || 1, 2); cv.width = size * r; cv.height = size * r; cv.style.width = cv.style.height = size + 'px';
     cx.setTransform(r * size / 100, 0, 0, r * size / 100, 0, 0); draw();
   }
   function load(i) {
@@ -121,11 +121,11 @@
     for (let i = 0; i < 14; i++) { const s = document.createElement('span'); s.textContent = ['⭐', '🌟', '✨', '🎉'][i % 4];
       s.style.setProperty('--x', (Math.random() * 240 - 120) + 'px'); s.style.setProperty('--y', (-Math.random() * 220 - 40) + 'px'); s.style.animationDelay = (i * 0.03) + 's'; box.appendChild(s); }
   }
-  let AC = null; const ac = () => (AC = AC || new (window.AudioContext || window.webkitAudioContext)());
+  let AC = null; const ac = () => (AC = window.HPAC());
   function tone(f, t, d, v, type) { const a = ac(), o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.value = f; o.connect(g); g.connect(a.destination);
     g.gain.setValueAtTime(v, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + t + d); o.start(a.currentTime + t); o.stop(a.currentTime + t + d + .02); }
   function confetti() {                     // a colourful blast over the slate
-    const c = document.createElement('canvas'), box = $('.stage'), r = box.getBoundingClientRect(), px = devicePixelRatio || 1;
+    const c = document.createElement('canvas'), box = $('.stage'), r = box.getBoundingClientRect(), px = Math.min(devicePixelRatio || 1, 2);
     c.className = 'boom'; c.width = r.width * px; c.height = r.height * px; box.appendChild(c); const g = c.getContext('2d'); g.scale(px, px);
     const cols = ['#E86A7A', '#4FA3D9', '#F0A030', '#4CAF6A', '#8E6CD9', '#FFC83D'], P = [];
     for (let i = 0; i < 90; i++) P.push({ x: r.width / 2, y: r.height * .55, vx: Math.random() * 12 - 6, vy: -Math.random() * 11 - 4, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, a: Math.random() * 6, va: Math.random() * .4 - .2, c: cols[i % 6] });
@@ -142,13 +142,13 @@
     if (cur >= strokes.length || (auto === true && touched)) return;
     stopDemo(); if (auto !== true) { voiced = true; say(D.items[idx].say || D.items[idx].n, true); }
     if (calm) return;
-    const all = strokes.slice(cur); let k = 0, i = 0, wait = 0;
+    const all = strokes.slice(cur); let k = 0, i = 0, wait = 0, odd = 0;
     const step = () => {
       if (wait > 0) { wait--; demo.t = requestAnimationFrame(step); return; }
-      if (k >= all.length) { demo.end = (demo.end || 0) + 1; if (demo.end > 30) { demo = null; draw(); hop(); return; } demo.t = requestAnimationFrame(step); draw(); return; }
+      if (k >= all.length) { demo.t = 0; draw(); const d = demo; setTimeout(() => { if (demo !== d) return; demo = null; draw(); hop(); }, 500); return; }
       demo = Object.assign(demo || {}, { k: k + cur, i: i, p: all[k].pts[i] }); i += 1;
       if (i >= all[k].pts.length) { k++; i = 0; wait = 18; }
-      draw(); demo.t = requestAnimationFrame(step);
+      if ((odd ^= 1) || wait) draw(); demo.t = requestAnimationFrame(step);      // drawn every second frame: half the work, the same pace
     };
     demo = {}; step();
   }

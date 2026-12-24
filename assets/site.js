@@ -61,6 +61,16 @@
   srv.onclick = () => window.HPSRAVANI('hi');
 
   // shared by the games: voice, ting, stars, a shower of little stars, pictures as big as the room allows
+  // one sound engine for the whole page; it sleeps 4 s after the last sound, and at once when the page is left or hidden
+  let ACX = null, acT = 0; const acOff = () => { clearTimeout(acT); if (ACX && ACX.state === 'running') ACX.suspend().catch(() => {}); };
+  window.HPAC = () => { ACX = ACX || new (window.AudioContext || window.webkitAudioContext)(); if (ACX.state !== 'running') ACX.resume().catch(() => {}); clearTimeout(acT); acT = setTimeout(acOff, 4000); return ACX; };
+  // the page is hidden (another tab or app, or the next page): the voice waits, moving pictures stand still; all go on when the child is back
+  const seenAgain = () => document.hidden ? new Promise(r => { const f = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', f); r(); } }; document.addEventListener('visibilitychange', f); }) : null;
+  const rest = off => { document.documentElement.classList.toggle('away', off); if (off) { acOff(); try { speechSynthesis.cancel(); } catch (_) {} if (va) va.pause(); } else if (va && va.paused && !va.ended) { const a = va; a.play().catch(() => a.onended && a.onended()); } };
+  document.addEventListener('visibilitychange', () => rest(document.hidden)); addEventListener('pagehide', () => rest(true)); addEventListener('pageshow', e => { if (e.persisted) rest(false); });
+  // Sravani in a game is a still picture (the moving one was drawn again 60 times a second); she only blinks
+  setInterval(() => { if (document.hidden || matchMedia('(prefers-reduced-motion:reduce)').matches) return; all('img[data-girl]').forEach(i => { const o = i.dataset.o = i.dataset.o || i.getAttribute('src'), s = new Image(); s.src = o.replace('.webp', '-blink.webp');
+    s.decode().then(() => { i.src = s.src; setTimeout(() => { i.src = o; }, 150); }).catch(() => {}); }); }, 3800);
   let AC = null, spoke = false; document.addEventListener('pointerdown', () => { spoke = true; }, { capture: true, passive: true });
   // older phones: 100dvh is not known there and 100vh is taller than the screen, so the menu at the foot fell out of sight – the real height
   const fitH = () => { if (!(window.CSS && CSS.supports('height', '100dvh'))) document.body.style.height = window.innerHeight + 'px'; }; fitH(); addEventListener('resize', fitH);
@@ -80,17 +90,18 @@
     if (Array.isArray(t)) t = t.map(x => x[0]).join('. ');
     if (!ps.length || !(window.crypto && crypto.subtle) || !ps.every(([l]) => GOOD.includes(l))) return synth(t, lang || LANGOF(t));
     for (let i = 0; i < ps.length; i++) {
+      if (document.hidden) await seenAgain();
       if (k !== vtok) return;
       const src = '/assets/voice/' + await vkey(ps[i][0], ps[i][1]) + '.mp3';
-      const ok = await new Promise(res => { if (k !== vtok) return res(true); const a = va = new Audio(src); a.onended = () => res(true); a.onerror = () => res(false); a.play().catch(() => res(false)); });
+      const ok = await new Promise(res => { if (k !== vtok) return res(true); const a = va = new Audio(src); a.onended = () => { if (va === a) va = null; res(true); }; a.onerror = () => res(false); a.play().catch(() => res(false)); });
       if (!ok) { if (k === vtok) synth(ps.slice(i).map(x => x[1]).join('. '), lang || ps[i][0]); return; }
     }
   };
   window.HPWARM = async t => { try { for (const p of PARTS(t)) { const l = LANGOF(p); if (GOOD.includes(l)) fetch('/assets/voice/' + await vkey(l, p) + '.mp3').catch(() => {}); } } catch (_) {} };
   document.addEventListener('pointerdown', () => { Object.keys(SV).forEach(k => { const b = bag(k); if (b.length) window.HPWARM(SV[k][b[0]]); }); }, { once: true, capture: true, passive: true });
   window.HPSAY = t => { if (!SET.voice || !spoke) return; window.HPSPEAK(t); };
-  window.HPTING = (f = 880) => { if (!SET.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .36); } catch (_) {} };
-  window.HPCHEER = () => { if (!SET.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t0 = AC.currentTime;
+  window.HPTING = (f = 880) => { if (!SET.sound) return; try { AC = window.HPAC(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .36); } catch (_) {} };
+  window.HPCHEER = () => { if (!SET.sound) return; try { AC = window.HPAC(); const t0 = AC.currentTime;
     if (Math.random() < .5) { for (let i = 0; i < 6; i++) { const n = AC.createBufferSource(), d = AC.createBuffer(1, AC.sampleRate * .06, AC.sampleRate), x = d.getChannelData(0); for (let j = 0; j < x.length; j++) x[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / x.length, 3);
         const f = AC.createBiquadFilter(), g = AC.createGain(); f.type = 'bandpass'; f.frequency.value = 1400 + Math.random() * 600; g.gain.value = .5; n.buffer = d; n.connect(f).connect(g).connect(AC.destination); n.start(t0 + i * .16 + Math.random() * .03); } }      // claps
     else [[523, 0], [659, .12], [784, .24], [1047, .36]].forEach(([fq, at]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = fq; g.gain.setValueAtTime(.12, t0 + at); g.gain.exponentialRampToValueAtTime(.001, t0 + at + (at > .3 ? .6 : .2)); o.connect(g).connect(AC.destination); o.start(t0 + at); o.stop(t0 + at + .7); });      // ta-da

@@ -15,7 +15,7 @@
   const SET = window.HPSET || {};
 
   // ── sounds made on the phone: the horn, a pop, a whoosh ──
-  let AC = null; const ac = () => (AC = AC || new (window.AudioContext || window.webkitAudioContext)());
+  let AC = null; const ac = () => (AC = window.HPAC());
   function tone(f, t0, d, type = 'square', v = .08) { const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); }
   const horn = () => { if (SET.sound === false) return; try { [0, .22].forEach(t => { tone(392, t, .16, 'square', .06); tone(494, t, .16, 'square', .05); }); } catch (_) {} };
   const pop = () => { if (SET.sound === false) return; try { tone(660, 0, .08, 'triangle', .12); tone(990, .05, .1, 'triangle', .08); } catch (_) {} };
@@ -152,7 +152,7 @@
   function hand(at, path) { let h = $('#hand'); if (!at) { if (h) h.remove(); return; } if (!h) { st.insertAdjacentHTML('beforeend', '<i class="hand" id="hand">👆</i>'); h = $('#hand'); }
     const s = st.getBoundingClientRect(); if (path) { h.className = 'hand trace'; let i = 0; const go2 = () => { if (!$('#hand') || i >= path.length) return; const p = path[i++]; h.style.left = (p[0] - s.left) + 'px'; h.style.top = (p[1] - s.top) + 'px'; requestAnimationFrame(() => setTimeout(go2, 70)); }; go2(); return; }
     const r = at.getBoundingClientRect(); h.className = 'hand tap'; h.style.left = (r.left + r.width / 2 - s.left) + 'px'; h.style.top = (r.top + r.height * .55 - s.top) + 'px'; }
-  function helpOn(kind) { lastTouch = Date.now(); clearInterval(helpT); helpT = setInterval(() => { if (busy || Date.now() - lastTouch < 6000) return; lastTouch = Date.now();
+  function helpOn(kind) { lastTouch = Date.now(); clearInterval(helpT); helpT = setInterval(() => { if (busy || document.hidden || Date.now() - lastTouch < 6000) return; lastTouch = Date.now();
       const a = $('#rask'); if (a && !a.hidden) a.onclick && a.onclick();
       if (kind === 'trace' && window.rideTracePts) hand(1, window.rideTracePts()); else hand($('#ans button:not([disabled])') ? $('#ans') : $('#obs .bal, #obs .tl') || $('#obs')); }, 1000); }
   function helpOff() { clearInterval(helpT); hand(null); }

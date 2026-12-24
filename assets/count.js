@@ -7,7 +7,7 @@
   try { PROG = JSON.parse(localStorage.getItem('hp-prog') || '{}'); max = +(localStorage.getItem('hp-count-max') || 5); } catch (_) {}
   const got = () => (PROG.count = PROG.count || []);
   function say(t) { if (SET.voice === false || !voiced || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-IN'; u.rate = .9; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) {} }
-  let AC; function ding(f) { if (SET.sound === false) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain();
+  let AC; function ding(f) { if (SET.sound === false) return; try { AC = window.HPAC(); const o = AC.createOscillator(), g = AC.createGain();
     o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(AC.destination); g.gain.setValueAtTime(.1, AC.currentTime); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + .25); o.start(); o.stop(AC.currentTime + .26); } catch (_) {} }
   function hint(t) { $('#hint').textContent = t; }
   function fit() {                          // the things as big as the screen allows

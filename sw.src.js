@@ -13,7 +13,7 @@ async function put(req, res) {
 }
 async function pageOf(e) {
   const u = new URL(e.request.url), key = u.origin + u.pathname, c = await caches.open(C);
-  const net = fetch(e.request).then(r => { if (okay(r)) e.waitUntil(put(key, r.clone())); return r; });
+  const net = fetch(u.href, { cache: 'no-cache', redirect: 'manual' }).then(r => { if (okay(r)) e.waitUntil(put(key, r.clone())); return r; });
   e.waitUntil(net.catch(() => {}));
   const kept = await c.match(key);
   if (!kept) return net.catch(async () => (await c.match(u.origin + '/')) || Response.error());

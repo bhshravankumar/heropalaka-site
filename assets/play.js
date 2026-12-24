@@ -35,7 +35,7 @@
     if (why) window.HPSAY(why); else window.HPSRAVANI('again'); if (misses >= 2) setTimeout(help, why ? 2200 : 600); };
   // the lesson: a list of steps {h: picture html, say: words, ms: at least this long, go: (stage) => an animation}
   async function lesson(steps) {
-    const k = turn; B.className = 'learn'; B.innerHTML = `<div class="lstage"></div><img class="lsv" src="/assets/img/sravani-point.svg" alt=""><button type="button" class="lskip" aria-label="Skip">⏭</button>`;
+    const k = turn; B.className = 'learn'; B.innerHTML = `<div class="lstage"></div><img class="lsv" data-girl src="/assets/img/sravani-point.webp" alt=""><button type="button" class="lskip" aria-label="Skip">⏭</button>`;
     let stop = false, skipR; const skipP = new Promise(r => { skipR = r; }); B.querySelector('.lskip').onclick = () => { stop = true; skipR(); try { window.HPSPEAK(''); } catch (_) {} };
     const st = B.querySelector('.lstage');
     for (const s2 of steps) { if (stop || k !== turn) break; st.innerHTML = s2.h; st.classList.remove('in'); void st.offsetWidth; st.classList.add('in');
@@ -43,7 +43,7 @@
     return k === turn;
   }
   function startCard(icon, go) {      // the first screen: tap to learn (the voice may only start after a tap)
-    B.className = 'learn'; B.innerHTML = `<button type="button" class="lgo" aria-label="Learn"><img src="/assets/img/sravani-wave.svg" alt=""><b>${icon}</b><i>▶</i></button>`;
+    B.className = 'learn'; B.innerHTML = `<button type="button" class="lgo" aria-label="Learn"><img data-girl src="/assets/img/sravani-ride.webp" alt=""><b>${icon}</b><i>▶</i></button>`;
     B.querySelector('.lgo').onclick = go; ask.hidden = true; }
 
   function won(words) {
@@ -340,7 +340,7 @@
   function weather() {
     const w = R(S2.weather || []), need = [0, 1, 1, 2, 2, 3, 3][lvl], spare = [0, 2, 2, 2, 3, 3, 4][lvl], good = shuf(w[3]).slice(0, need), bad = shuf(w[4]).slice(0, spare);
     let got = 0; setAsk(`<span>${w[0]}</span>`, w[2]);
-    B.className = 'sci'; B.innerHTML = `<div class="sky2 ${w[1]}"><b>${w[0]}</b><img src="/assets/img/sravani-wave.svg" alt=""><span class="wear"></span></div><div class="opts"></div>`;
+    B.className = 'sci'; B.innerHTML = `<div class="sky2 ${w[1]}"><b>${w[0]}</b><img data-girl src="/assets/img/sravani-ride.webp" alt=""><span class="wear"></span></div><div class="opts"></div>`;
     const o = B.querySelector('.opts'), left = () => [...o.children].find(b => good.some(g => g[0] === b.dataset.e) && !b.disabled);
     shuf(good.concat(bad)).forEach(([e, why]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pic nb'; bt.dataset.e = e; bt.innerHTML = `<b>${e}</b>`;
       bt.onclick = async () => { if (!good.some(g => g[0] === e)) { no(bt, why); return; } clearTimeout(helpT); hand(null, false); bt.classList.add('yes'); bt.disabled = true; bt.style.visibility = 'hidden'; B.querySelector('.wear').insertAdjacentHTML('beforeend', `<i>${e}</i>`); got++; window.HPTING(600 + got * 60);
