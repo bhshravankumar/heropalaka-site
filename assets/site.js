@@ -158,4 +158,8 @@
     sd.querySelectorAll('[name=lvl]').forEach(r => { r.checked = r.value === SET.level; r.onchange = () => { SET.level = r.value; window.HPKEEP(); }; });
     cog.classList.add('on'); sd.showModal(); }); };
   sd.addEventListener('close', () => cog.classList.remove('on'));
+
+  // pictures that move forever stand still while they are off the screen
+  const mv = document.querySelectorAll('.pal, .ridecard, .crayon');
+  if (mv.length && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('offs', !e.isIntersecting)), { rootMargin: '60px' }); mv.forEach(x => io.observe(x)); }
 })();

@@ -25,21 +25,24 @@
 /* the road */
 .ride.drive .sky{position:absolute;inset:0 0 34% 0;background:linear-gradient(#BFE6FF,#EAF7FF)}
 .sky .sun{position:absolute;left:6%;top:8%;width:54px;height:54px;border-radius:50%;background:radial-gradient(#FFF0A0,#FFC93C);box-shadow:0 0 30px #FFE07A}
-.sky .cl{position:absolute;top:12%;left:100%;width:90px;height:26px;background:#fff;border-radius:30px;animation:cl 18s linear infinite}.sky .cl.c2{top:24%;animation-duration:26s;animation-delay:-9s;transform:scale(.8)}
+.sky .cl{--s:1;position:absolute;top:12%;left:100%;width:90px;height:26px;background:#fff;border-radius:30px;animation:cl 18s linear infinite}.sky .cl.c2{top:24%;animation-duration:26s;animation-delay:-9s;--s:.8}
 .sky .cl:before{content:"";position:absolute;width:40px;height:40px;left:14px;top:-20px;background:#fff;border-radius:50%}
-@keyframes cl{to{left:-120px}}
-.hills{position:absolute;left:0;right:0;bottom:30%;height:26%;background:radial-gradient(60% 100% at 25% 100%,var(--g) 60%,transparent 61%),radial-gradient(50% 90% at 75% 100%,color-mix(in srgb,var(--g) 85%,#000) 60%,transparent 61%);background-size:420px 100%;background-repeat:repeat-x;animation:mv 14s linear infinite;animation-play-state:paused}
+@keyframes cl{from{transform:translateX(0) scale(var(--s))}to{transform:translateX(calc(-100vw - 120px)) scale(var(--s))}}
+/* everything that moves here moves by transform only: the picture is drawn once and slid, never drawn again on each frame */
+.hills{position:absolute;left:0;right:0;bottom:30%;height:26%;overflow:hidden}
+.hills:before{content:"";position:absolute;top:0;bottom:0;left:0;right:-420px;background:radial-gradient(60% 100% at 25% 100%,var(--g) 60%,transparent 61%),radial-gradient(50% 90% at 75% 100%,color-mix(in srgb,var(--g) 85%,#000) 60%,transparent 61%);background-size:420px 100%;background-repeat:repeat-x;animation:mv 14s linear infinite;animation-play-state:paused}
 .trees{position:absolute;left:0;right:0;bottom:30%;height:60px;overflow:hidden}.trees i{position:absolute;bottom:0;font-size:40px;font-style:normal;animation:tr 7s linear infinite;animation-play-state:paused}
 .trees i:nth-child(2){animation-delay:-1.75s}.trees i:nth-child(3){animation-delay:-3.5s}.trees i:nth-child(4){animation-delay:-5.25s}
 @keyframes tr{from{transform:translateX(110vw)}to{transform:translateX(-30vw)}}
 .ride.drive .road{position:absolute;left:0;right:0;bottom:0;height:30%;top:auto;width:auto;background:linear-gradient(#8A8F98,#6E737C);border-top:6px solid #9AD27A}
-.road .dash{position:absolute;left:0;right:0;top:46%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 46px,transparent 46px 90px);background-size:90px 6px;animation:dash .5s linear infinite;animation-play-state:paused;opacity:.9}
-@keyframes mv{to{background-position-x:-420px}}@keyframes dash{to{background-position-x:-90px}}
-.ride.go .hills,.ride.go .dash,.ride.go .trees i{animation-play-state:running}
+.road .dash{position:absolute;left:0;right:-90px;top:46%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 46px,transparent 46px 90px);background-size:90px 6px;animation:dash .5s linear infinite;animation-play-state:paused;opacity:.9}
+@keyframes mv{to{transform:translateX(-420px)}}@keyframes dash{to{transform:translateX(-90px)}}
+.ride.go .hills:before,.ride.go .dash,.ride.go .trees i{animation-play-state:running}
 /* the car */
 .car{position:absolute;left:4%;bottom:15%;width:min(42%,260px);aspect-ratio:420/300;z-index:4}
-.car svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.car .sv{position:absolute;left:23%;top:-2%;width:29%;height:63%;z-index:-1}
+.car .bd{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.car .shd2{position:absolute;left:6%;top:94%;width:88%;height:6.7%;border-radius:50%;background:rgba(0,0,0,.18);z-index:-1}
+.car .sv{position:absolute;left:23%;top:-2%;width:29%;height:63%;z-index:-1}.car .shut{opacity:0}.car.blink .shut{opacity:1}
+.car .wh{position:absolute;top:72.67%;width:19.05%;height:26.67%;border-radius:50%}.car .w1{left:15.48%}.car .w2{left:65.48%}
 .car .wh{animation:spin .6s linear infinite;animation-play-state:paused}.ride.go .car .wh,.mcar .car .wh{animation-play-state:running}
 .ride.go .car .bd{animation:bump .3s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes bump{50%{transform:translateY(-3px)}}
@@ -105,8 +108,8 @@
 @media (max-height:520px) and (orientation:landscape){.ans{top:16%}.ans button{height:56px;min-width:56px;font-size:28px}.car{width:min(30%,220px)}}
 .ask .pat{font-size:24px;letter-spacing:1px}.ask .pat b{display:inline-block;width:1.2em;margin-left:4px;border:3px dashed #3A2A26;border-radius:10px;text-align:center}
 /* the spotlight: while a question waits, the rest of the picture is a little darker */
-.ride.focus .sky,.ride.focus .hills,.ride.focus .trees,.ride.focus .road,.ride.focus .car{filter:brightness(.72) saturate(.85);transition:filter .4s}
-.ride .sky,.ride .hills,.ride .trees,.ride .road,.ride .car{transition:filter .4s}
+.ride.drive:after{content:"";position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none;transition:opacity .4s}.ride.focus:after{opacity:.28}
+.ride .car{transition:filter .4s}.ride.focus .car{filter:brightness(.72)}
 /* the helping hand */
 .hand{position:absolute;z-index:8;font-size:46px;font-style:normal;pointer-events:none;transform:translate(-30%,-10%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));transition:left .5s,top .5s}
 .hand.tap{animation:tap 1s ease-in-out infinite}.hand.trace{transition:left .04s linear,top .04s linear}

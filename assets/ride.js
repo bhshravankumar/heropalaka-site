@@ -24,10 +24,10 @@
   const whoosh = () => { if (SET.sound === false) return; try { const a = ac(), n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .5, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / x.length) * .25; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; n.buffer = b; n.connect(f).connect(a.destination); n.start(); } catch (_) {} };
 
   // ── the car: Palaka drives himself; Sravani rides with her seatbelt on (no steering wheel – YouTube/kids: a child is never shown driving) ──
-  const CAR = `<div class="car" id="car"><img class="sv" src="/assets/img/sravani-wave.svg" alt=""><svg viewBox="0 0 420 300" aria-hidden="true">
+  const CAR = `<div class="car" id="car"><i class="shd2"></i><img class="sv" src="/assets/img/sravani-ride.webp" alt=""><img class="sv shut" src="/assets/img/sravani-ride-blink.webp" alt=""><svg class="bd" viewBox="0 0 420 300" aria-hidden="true">
 <defs><linearGradient id="rwd" x2="0" y2="1"><stop stop-color="#D08F4E"/><stop offset=".5" stop-color="#B0713A"/><stop offset="1" stop-color="#8F5527"/></linearGradient>
 <linearGradient id="rst" x2=".6" y2="1"><stop stop-color="#34534A"/><stop offset="1" stop-color="#1B2E27"/></linearGradient></defs>
-<ellipse cx="210" cy="292" rx="185" ry="10" fill="#000" opacity=".18"/><g class="bd"><rect x="20" y="120" width="380" height="140" rx="30" fill="#6E3F1B"/><rect x="20" y="114" width="380" height="140" rx="30" fill="url(#rwd)"/>
+<g><rect x="20" y="120" width="380" height="140" rx="30" fill="#6E3F1B"/><rect x="20" y="114" width="380" height="140" rx="30" fill="url(#rwd)"/>
 <path d="M44 120H376" stroke="#F3C992" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="236" y="96" width="124" height="16" rx="8" fill="#5A3314"/><path d="M242 104H354" stroke="#E8D2AE" stroke-width="2"/>
 <g class="bead"><circle cx="252" cy="104" r="7" fill="#E8445A"/><circle cx="268" cy="104" r="7" fill="#F79A1E"/><circle cx="284" cy="104" r="7" fill="#FFD23D"/><circle cx="313" cy="104" r="7" fill="#2FB463"/><circle cx="329" cy="104" r="7" fill="#2C8CEB"/><circle cx="345" cy="104" r="7" fill="#8E44D9"/></g>
 <rect x="38" y="132" width="344" height="104" rx="16" fill="#5A3314"/><rect x="42" y="136" width="336" height="96" rx="14" fill="url(#rst)"/>
@@ -39,9 +39,10 @@
 <g class="horn"><circle cx="372" cy="112" r="9" fill="#E8445A" stroke="#8F5527" stroke-width="2.5"/><path d="M380 108h10l14-8v24l-14-8h-10z" fill="#FFD23D" stroke="#8F5527" stroke-width="2.5" stroke-linejoin="round"/></g>
 <g transform="rotate(-8 20 220)"><rect x="-6" y="214" width="30" height="12" rx="5" fill="#FFFDF6" stroke="#C9C2B2" stroke-width="2"/></g>
 <g class="belt"><path d="M172 101L120 121" stroke="#B3261E" stroke-width="9" stroke-linecap="round"/><path d="M172 101L120 121" stroke="#E8574C" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="110" y="112" width="20" height="14" rx="4" fill="#C9C2B2" stroke="#6B6358" stroke-width="2.5"/><rect x="115" y="116" width="10" height="6" rx="2" fill="#6B6358"/></g></g>
-<g class="wh" style="transform-origin:105px 258px"><circle cx="105" cy="258" r="40" fill="#2B2B2B"/><circle cx="105" cy="258" r="22" fill="#C98A50" stroke="#8F5527" stroke-width="4"/><path d="M105 238v40M85 258h40" stroke="#8F5527" stroke-width="4"/><circle cx="105" cy="258" r="6" fill="#FFD23D"/></g>
-<g class="wh" style="transform-origin:315px 258px"><circle cx="315" cy="258" r="40" fill="#2B2B2B"/><circle cx="315" cy="258" r="22" fill="#C98A50" stroke="#8F5527" stroke-width="4"/><path d="M315 238v40M295 258h40" stroke="#8F5527" stroke-width="4"/><circle cx="315" cy="258" r="6" fill="#FFD23D"/></g>
-</svg><i class="puff"></i><i class="puff p2"></i></div>`;
+</svg><svg class="wh w1" viewBox="65 218 80 80" aria-hidden="true"><circle cx="105" cy="258" r="40" fill="#2B2B2B"/><circle cx="105" cy="258" r="22" fill="#C98A50" stroke="#8F5527" stroke-width="4"/><path d="M105 238v40M85 258h40" stroke="#8F5527" stroke-width="4"/><circle cx="105" cy="258" r="6" fill="#FFD23D"/></svg><svg class="wh w2" viewBox="65 218 80 80" aria-hidden="true"><circle cx="105" cy="258" r="40" fill="#2B2B2B"/><circle cx="105" cy="258" r="22" fill="#C98A50" stroke="#8F5527" stroke-width="4"/><path d="M105 238v40M85 258h40" stroke="#8F5527" stroke-width="4"/><circle cx="105" cy="258" r="6" fill="#FFD23D"/></svg><i class="puff"></i><i class="puff p2"></i></div>`;
+
+  // Speed (24 Dec 2026): the moving sravani-wave.svg was redrawn 60 times a second and made tablets lag. Here she is two still pictures; this swaps them to blink.
+  if (!calm) setInterval(() => { if (document.hidden) return; const c = st.querySelector('.car'); if (!c) return; c.classList.add('blink'); setTimeout(() => c.classList.remove('blink'), 140); }, 3800);
 
   // ── what each level teaches: blocks of ten, a little harder each block; the tenth is a "boss" ride with one of everything ──
   const ZONES = [['Village', '#A6DA86', '🏡🌾🐄🌳'], ['Town', '#B9D98A', '🏘️🚲🏪🌳'], ['Forest', '#7CC36A', '🌲🦌🍄🌳'], ['Beach', '#F2DFA4', '🏖️🌴🐚⛵'], ['Mountains', '#B8D3A8', '⛰️🏔️🦅🌲'], ['Space', '#C9C3F0', '🚀🪐⭐🌙']];
