@@ -162,4 +162,17 @@
   // pictures that move forever stand still while they are off the screen
   const mv = document.querySelectorAll('.pal, .ridecard, .crayon');
   if (mv.length && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('offs', !e.isIntersecting)), { rootMargin: '60px' }); mv.forEach(x => io.observe(x)); }
+
+  // the site as an app on the home screen (24 Dec 2026): sw.js keeps what was played, so it also opens without internet
+  if ('serviceWorker' in navigator) addEventListener('load', () => { const first = !navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).then(r => {      // the very first page was loaded before sw.js was there: keep it too
+      if (first) r.active.postMessage({ keep: [location.pathname, ...performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin))] }); }).catch(() => {}); });
+  // no "install" pop-up in front of a child: the button is on the Parents page only
+  let inst = null; const box = $('#getapp'), alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); inst = e; if (box) { box.querySelector('.ib').hidden = false; box.querySelector('.ih').hidden = true; } });
+  if (box && !alone) { box.hidden = false;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    box.querySelector(ios ? '.ios' : '.oth').hidden = false;
+    box.querySelector('.ib').onclick = () => { if (!inst) return; inst.prompt(); inst.userChoice.then(c => { if (c.outcome === 'accepted') box.hidden = true; inst = null; }); };
+    addEventListener('appinstalled', () => { box.hidden = true; }); }
 })();

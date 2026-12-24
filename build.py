@@ -162,7 +162,7 @@ def page(path, tab, title, desc, body, app=False, lang="en", pic="home"):
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{base}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="HERO Palaka"><meta property="og:url" content="{base}{path}"><meta property="og:image" content="{base}/assets/share/{pic}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFF6DC"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FFF6DC"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="{css}">{ga}</head>
 <body{cls}><header class="top"><a class="brand" href="/" aria-label="HERO Palaka – home"><img src="/assets/img/logo-mark-96.webp" alt="" width="48" height="48"></a>
 <a class="ytb" href="{yt}" data-gate rel="noopener" aria-label="HERO Palaka on YouTube">{i_ytc}<span>HERO Palaka</span></a><button class="srv" type="button" id="srv" aria-label="Sravani">{srv}</button></header>
@@ -931,6 +931,8 @@ def parents():
 <section class="card"><h2>Worksheets</h2><p>Pick a letter to print it. A4, twelve times.</p><div class="tabs" id="wtabs">{tabs}</div><div class="ltr" id="wl"></div><a class="dl" href="/telugu/worksheets/"><b>తెలుగు – all 52 letters</b><span>PDF, 9 pages</span></a></section>
 <section class="card"><h2>Guides</h2><ul><li><a href="/parents/teach-abc/">How to teach ABC at home</a></li><li><a href="/parents/telugu-letters/">తెలుగు అక్షరాలు ఎలా నేర్పించాలి</a></li><li><a href="/parents/hindi-letters/">हिंदी वर्णमाला कैसे सिखाएँ</a></li><li><a href="/parents/screen-time/">Learning games and screen time</a></li></ul><p><a href="/english/letters/">A–Z</a> · <a href="/telugu/letters/">తెలుగు అక్షరాలు</a> · <a href="/hindi/letters/">हिंदी वर्णमाला</a></p></section>
 <section class="card"><h2>Free for kids, forever</h2>{give}</section>
+<section class="card" id="getapp" hidden><h2>📲 HERO Palaka as an app</h2><p>Puts our icon on your home screen. Games your child has already played also open without internet.</p><button type="button" class="pb ib" hidden>Install</button>
+<div class="ih"><p class="ios" hidden>In Safari: tap Share, then “Add to Home Screen”.</p><p class="oth" hidden>In Chrome: tap the ⋮ menu, then “Install app” or “Add to Home screen”.</p></div></section>
 <section class="card"><h2>Tell a friend</h2><p>Send this site to a family with small children.</p>{share}</section>
 <section class="card" id="ridel" hidden><h2>🚗 Learned in Palaka Ride</h2><div class="rl"></div><p class="small">Kept on this device only.</p></section>
 <script>(function(){{var S={{}};try{{S=JSON.parse(localStorage.getItem('hp-ride')||'{{}}')}}catch(e){{}}var L=S.learned||{{}},k=Object.keys(L).filter(function(x){{return L[x].length}});if(!k.length)return;
@@ -1111,6 +1113,21 @@ def ride_page():
                 b, True)
 
 
+def app_files():
+    """the site as an app (24 Dec 2026): the manifest and the worker that keeps played pages for days without internet"""
+    man = {"id": "/", "name": "HERO Palaka", "short_name": "HERO Palaka", "description": "Free Telugu, ABC and number games for kids", "start_url": "/", "scope": "/", "display": "standalone",
+           "background_color": "#FFF6DC", "theme_color": "#FFF6DC", "lang": "en", "categories": ["education", "kids"],
+           "icons": [{"src": "/assets/app/icon-%d.png" % s, "sizes": "%dx%d" % (s, s), "type": "image/png"} for s in (192, 512)] +
+                    [{"src": "/assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+    with open(os.path.join(HERE, "manifest.webmanifest"), "w", encoding="utf-8") as fh:
+        json.dump(man, fh, ensure_ascii=False, indent=1)
+    first = ["/", ver("site.css"), ver("site.js"), "/assets/img/logo-mark-96.webp", "/favicon.png"]
+    with open(os.path.join(HERE, "sw.src.js"), encoding="utf-8") as fh:
+        t = fh.read()
+    with open(os.path.join(HERE, "sw.js"), "w", encoding="utf-8") as fh:
+        fh.write(t.replace("/*FIRST*/[]", json.dumps(first)))
+
+
 def main():
     pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
@@ -1136,6 +1153,7 @@ def main():
     with open(os.path.join(HERE, "robots.txt"), "w") as fh:
         fh.write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
     open(os.path.join(HERE, ".nojekyll"), "w").close()
+    app_files()
     os.makedirs(os.path.join(HERE, "voice"), exist_ok=True)
     with open(os.path.join(HERE, "voice", "list.json"), "w", encoding="utf-8") as fh:
         json.dump(voice_list(), fh, ensure_ascii=False, indent=0)
