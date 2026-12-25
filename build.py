@@ -1129,6 +1129,14 @@ def app_files():
         fh.write(t.replace("/*FIRST*/[]", json.dumps(first)))
 
 
+def ride_trial():
+    """the driving trial (owner, 25 Dec 2026): not linked from anywhere, not in the sitemap, not for search engines"""
+    data = {"langs": [{k: x[k] for k in ("code", "tag", "en", "first", "voice")} | {"letters": x["letters"][:8]} for x in ride_langs()], "colours": [[n, c] for n, c, _t in COLOURS if n not in ("White", "Black")]}
+    t = page("/play/ride-test/", "kids", "Palaka Ride – trial – HERO Palaka", "A trial of the new Palaka Ride.", '<link rel="stylesheet" href="%s"><h1 class="sr">Palaka Ride</h1><div class="r2" id="r2"></div><script>window.RIDE=%s;</script><script src="%s" defer></script>' % (
+        ver("ride2.css"), json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver("ride2.js")), app=True)
+    return t.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
+
+
 def main():
     pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
@@ -1144,7 +1152,7 @@ def main():
         vow, con = L[8].split(), L[9].split()
         for part in (["vowels", "consonants"] if vow else ["letters"]) + ["words"]:
             old["/%s/tracing/%s/" % (L[1], part)] = "/"
-    for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:
+    for path, text in list(pages.items()) + [("/play/ride-test/", ride_trial())] + [(p, moved(t)) for p, t in old.items()]:
         d = os.path.join(HERE, *[p for p in path.split("/") if p])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
