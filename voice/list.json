@@ -318,6 +318,11 @@
 ],
 [
 "en-IN",
+"A train",
+"A train!"
+],
+[
+"en-IN",
 "Accordion"
 ],
 [
@@ -872,6 +877,11 @@
 ],
 [
 "en-IN",
+"Car wash",
+"Car wash!"
+],
+[
+"en-IN",
 "Carousel"
 ],
 [
@@ -995,6 +1005,24 @@
 [
 "en-IN",
 "Cold"
+],
+[
+"en-IN",
+"Collect"
+],
+[
+"en-IN",
+"Collect the letters in order",
+"Collect the letters in order!"
+],
+[
+"en-IN",
+"Collect the numbers in order",
+"Collect the numbers in order!"
+],
+[
+"en-IN",
+"Colours"
 ],
 [
 "en-IN",
@@ -1347,8 +1375,55 @@
 ],
 [
 "en-IN",
-"Eighteen",
-"Eighteen!"
+"Eighteen"
+],
+[
+"en-IN",
+"Eighteen and one"
+],
+[
+"en-IN",
+"Eighteen and two"
+],
+[
+"en-IN",
+"Eighty"
+],
+[
+"en-IN",
+"Eighty eight"
+],
+[
+"en-IN",
+"Eighty five"
+],
+[
+"en-IN",
+"Eighty four"
+],
+[
+"en-IN",
+"Eighty nine"
+],
+[
+"en-IN",
+"Eighty one"
+],
+[
+"en-IN",
+"Eighty seven"
+],
+[
+"en-IN",
+"Eighty six"
+],
+[
+"en-IN",
+"Eighty three"
+],
+[
+"en-IN",
+"Eighty two"
 ],
 [
 "en-IN",
@@ -1356,8 +1431,43 @@
 ],
 [
 "en-IN",
-"Eleven",
-"Eleven!"
+"Eleven"
+],
+[
+"en-IN",
+"Eleven and eight"
+],
+[
+"en-IN",
+"Eleven and five"
+],
+[
+"en-IN",
+"Eleven and four"
+],
+[
+"en-IN",
+"Eleven and nine"
+],
+[
+"en-IN",
+"Eleven and one"
+],
+[
+"en-IN",
+"Eleven and seven"
+],
+[
+"en-IN",
+"Eleven and six"
+],
+[
+"en-IN",
+"Eleven and three"
+],
+[
+"en-IN",
+"Eleven and two"
 ],
 [
 "en-IN",
@@ -1452,8 +1562,67 @@
 ],
 [
 "en-IN",
-"Fifteen",
-"Fifteen!"
+"Fifteen"
+],
+[
+"en-IN",
+"Fifteen and five"
+],
+[
+"en-IN",
+"Fifteen and four"
+],
+[
+"en-IN",
+"Fifteen and one"
+],
+[
+"en-IN",
+"Fifteen and three"
+],
+[
+"en-IN",
+"Fifteen and two"
+],
+[
+"en-IN",
+"Fifty"
+],
+[
+"en-IN",
+"Fifty eight"
+],
+[
+"en-IN",
+"Fifty five"
+],
+[
+"en-IN",
+"Fifty four"
+],
+[
+"en-IN",
+"Fifty nine"
+],
+[
+"en-IN",
+"Fifty one"
+],
+[
+"en-IN",
+"Fifty seven"
+],
+[
+"en-IN",
+"Fifty six"
+],
+[
+"en-IN",
+"Fifty three"
+],
+[
+"en-IN",
+"Fifty two"
 ],
 [
 "en-IN",
@@ -3725,6 +3894,11 @@
 ],
 [
 "en-IN",
+"Find the same",
+"Find the same!"
+],
+[
+"en-IN",
 "Find the words"
 ],
 [
@@ -3954,6 +4128,46 @@
 ],
 [
 "en-IN",
+"Forty"
+],
+[
+"en-IN",
+"Forty eight"
+],
+[
+"en-IN",
+"Forty five"
+],
+[
+"en-IN",
+"Forty four"
+],
+[
+"en-IN",
+"Forty nine"
+],
+[
+"en-IN",
+"Forty one"
+],
+[
+"en-IN",
+"Forty seven"
+],
+[
+"en-IN",
+"Forty six"
+],
+[
+"en-IN",
+"Forty three"
+],
+[
+"en-IN",
+"Forty two"
+],
+[
+"en-IN",
 "Found it",
 "Found it!"
 ],
@@ -4079,8 +4293,31 @@
 ],
 [
 "en-IN",
-"Fourteen",
-"Fourteen!"
+"Fourteen"
+],
+[
+"en-IN",
+"Fourteen and five"
+],
+[
+"en-IN",
+"Fourteen and four"
+],
+[
+"en-IN",
+"Fourteen and one"
+],
+[
+"en-IN",
+"Fourteen and six"
+],
+[
+"en-IN",
+"Fourteen and three"
+],
+[
+"en-IN",
+"Fourteen and two"
 ],
 [
 "en-IN",
@@ -4200,6 +4437,11 @@
 ],
 [
 "en-IN",
+"Go fast and jump",
+"Go fast and jump!"
+],
+[
+"en-IN",
 "Go from dot to dot",
 "Go from dot to dot."
 ],
@@ -4207,6 +4449,11 @@
 "en-IN",
 "Go on",
 "Go on!"
+],
+[
+"en-IN",
+"Goal",
+"Goal!"
 ],
 [
 "en-IN",
@@ -4873,6 +5120,11 @@
 ],
 [
 "en-IN",
+"Let's race",
+"Let's race!"
+],
+[
+"en-IN",
 "Let's ride",
 "Let's ride!"
 ],
@@ -5314,8 +5566,47 @@
 ],
 [
 "en-IN",
-"Nineteen",
-"Nineteen!"
+"Nineteen"
+],
+[
+"en-IN",
+"Ninety"
+],
+[
+"en-IN",
+"Ninety eight"
+],
+[
+"en-IN",
+"Ninety five"
+],
+[
+"en-IN",
+"Ninety four"
+],
+[
+"en-IN",
+"Ninety nine"
+],
+[
+"en-IN",
+"Ninety one"
+],
+[
+"en-IN",
+"Ninety seven"
+],
+[
+"en-IN",
+"Ninety six"
+],
+[
+"en-IN",
+"Ninety three"
+],
+[
+"en-IN",
+"Ninety two"
 ],
 [
 "en-IN",
@@ -5353,6 +5644,10 @@
 "en-IN",
 "Now we count them all",
 "Now we count them all."
+],
+[
+"en-IN",
+"Numbers"
 ],
 [
 "en-IN",
@@ -5481,6 +5776,10 @@
 "en-IN",
 "One for you, one for you",
 "One for you, one for you."
+],
+[
+"en-IN",
+"One hundred"
 ],
 [
 "en-IN",
@@ -6216,8 +6515,59 @@
 ],
 [
 "en-IN",
-"Seventeen",
-"Seventeen!"
+"Seventeen"
+],
+[
+"en-IN",
+"Seventeen and one"
+],
+[
+"en-IN",
+"Seventeen and three"
+],
+[
+"en-IN",
+"Seventeen and two"
+],
+[
+"en-IN",
+"Seventy"
+],
+[
+"en-IN",
+"Seventy eight"
+],
+[
+"en-IN",
+"Seventy five"
+],
+[
+"en-IN",
+"Seventy four"
+],
+[
+"en-IN",
+"Seventy nine"
+],
+[
+"en-IN",
+"Seventy one"
+],
+[
+"en-IN",
+"Seventy seven"
+],
+[
+"en-IN",
+"Seventy six"
+],
+[
+"en-IN",
+"Seventy three"
+],
+[
+"en-IN",
+"Seventy two"
 ],
 [
 "en-IN",
@@ -6379,8 +6729,63 @@
 ],
 [
 "en-IN",
-"Sixteen",
-"Sixteen!"
+"Sixteen"
+],
+[
+"en-IN",
+"Sixteen and four"
+],
+[
+"en-IN",
+"Sixteen and one"
+],
+[
+"en-IN",
+"Sixteen and three"
+],
+[
+"en-IN",
+"Sixteen and two"
+],
+[
+"en-IN",
+"Sixty"
+],
+[
+"en-IN",
+"Sixty eight"
+],
+[
+"en-IN",
+"Sixty five"
+],
+[
+"en-IN",
+"Sixty four"
+],
+[
+"en-IN",
+"Sixty nine"
+],
+[
+"en-IN",
+"Sixty one"
+],
+[
+"en-IN",
+"Sixty seven"
+],
+[
+"en-IN",
+"Sixty six"
+],
+[
+"en-IN",
+"Sixty three"
+],
+[
+"en-IN",
+"Sixty two"
 ],
 [
 "en-IN",
@@ -6557,6 +6962,11 @@
 ],
 [
 "en-IN",
+"So big",
+"So big!"
+],
+[
+"en-IN",
 "So close",
 "So close!"
 ],
@@ -6657,8 +7067,7 @@
 ],
 [
 "en-IN",
-"Star",
-"Star!"
+"Star"
 ],
 [
 "en-IN",
@@ -6676,6 +7085,11 @@
 "en-IN",
 "Stop",
 "Stop!"
+],
+[
+"en-IN",
+"Stop and pick me up",
+"Stop and pick me up!"
 ],
 [
 "en-IN",
@@ -6854,6 +7268,42 @@
 ],
 [
 "en-IN",
+"Ten and eight"
+],
+[
+"en-IN",
+"Ten and five"
+],
+[
+"en-IN",
+"Ten and four"
+],
+[
+"en-IN",
+"Ten and nine"
+],
+[
+"en-IN",
+"Ten and one"
+],
+[
+"en-IN",
+"Ten and seven"
+],
+[
+"en-IN",
+"Ten and six"
+],
+[
+"en-IN",
+"Ten and three"
+],
+[
+"en-IN",
+"Ten and two"
+],
+[
+"en-IN",
 "Ten birds",
 "Ten birds!"
 ],
@@ -6919,6 +7369,11 @@
 "en-IN",
 "Terrific",
 "Terrific!"
+],
+[
+"en-IN",
+"Thank you",
+"Thank you!"
 ],
 [
 "en-IN",
@@ -7211,8 +7666,75 @@
 ],
 [
 "en-IN",
-"Thirteen",
-"Thirteen!"
+"Thirteen"
+],
+[
+"en-IN",
+"Thirteen and five"
+],
+[
+"en-IN",
+"Thirteen and four"
+],
+[
+"en-IN",
+"Thirteen and one"
+],
+[
+"en-IN",
+"Thirteen and seven"
+],
+[
+"en-IN",
+"Thirteen and six"
+],
+[
+"en-IN",
+"Thirteen and three"
+],
+[
+"en-IN",
+"Thirteen and two"
+],
+[
+"en-IN",
+"Thirty"
+],
+[
+"en-IN",
+"Thirty eight"
+],
+[
+"en-IN",
+"Thirty five"
+],
+[
+"en-IN",
+"Thirty four"
+],
+[
+"en-IN",
+"Thirty nine"
+],
+[
+"en-IN",
+"Thirty one"
+],
+[
+"en-IN",
+"Thirty seven"
+],
+[
+"en-IN",
+"Thirty six"
+],
+[
+"en-IN",
+"Thirty three"
+],
+[
+"en-IN",
+"Thirty two"
 ],
 [
 "en-IN",
@@ -7567,13 +8089,79 @@
 ],
 [
 "en-IN",
-"Twelve",
-"Twelve!"
+"Twelve"
 ],
 [
 "en-IN",
-"Twenty",
-"Twenty!"
+"Twelve and eight"
+],
+[
+"en-IN",
+"Twelve and five"
+],
+[
+"en-IN",
+"Twelve and four"
+],
+[
+"en-IN",
+"Twelve and one"
+],
+[
+"en-IN",
+"Twelve and seven"
+],
+[
+"en-IN",
+"Twelve and six"
+],
+[
+"en-IN",
+"Twelve and three"
+],
+[
+"en-IN",
+"Twelve and two"
+],
+[
+"en-IN",
+"Twenty"
+],
+[
+"en-IN",
+"Twenty eight"
+],
+[
+"en-IN",
+"Twenty five"
+],
+[
+"en-IN",
+"Twenty four"
+],
+[
+"en-IN",
+"Twenty nine"
+],
+[
+"en-IN",
+"Twenty one"
+],
+[
+"en-IN",
+"Twenty seven"
+],
+[
+"en-IN",
+"Twenty six"
+],
+[
+"en-IN",
+"Twenty three"
+],
+[
+"en-IN",
+"Twenty two"
 ],
 [
 "en-IN",
@@ -7996,6 +8584,10 @@
 ],
 [
 "en-IN",
+"What comes before?"
+],
+[
+"en-IN",
 "What comes first?"
 ],
 [
@@ -8009,6 +8601,10 @@
 [
 "en-IN",
 "What does it eat?"
+],
+[
+"en-IN",
+"What shall we play?"
 ],
 [
 "en-IN",
@@ -10023,7 +10619,23 @@
 ],
 [
 "en-IN",
+"Which is the biggest?"
+],
+[
+"en-IN",
+"Which is the smallest?"
+],
+[
+"en-IN",
 "Which letter does it start with?"
+],
+[
+"en-IN",
+"Which number is missing?"
+],
+[
+"en-IN",
+"Which one is different?"
 ],
 [
 "en-IN",
@@ -10258,8 +10870,18 @@
 ],
 [
 "en-IN",
+"You got a surprise",
+"You got a surprise!"
+],
+[
+"en-IN",
 "You got it",
 "You got it!"
+],
+[
+"en-IN",
+"You win",
+"You win!"
 ],
 [
 "en-IN",
