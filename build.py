@@ -1042,7 +1042,7 @@ def voice_list():
         add("en-IN", "Find every small " + c.lower())
     for d in "0123456789":
         add("en-IN", "Find every number " + d)
-    for t in RIDE_PROMPTS + SKATE_PROMPTS + [L["en"] for L in ride_langs()]:
+    for t in RIDE_PROMPTS + SKATE_PROMPTS + BALL_PROMPTS + [L["en"] for L in ride_langs()]:
         add("en-IN", t, True)
     for n in range(2, 11):
         add("en-IN", RIDE_NUM[n] + " birds!", True)
@@ -1123,6 +1123,15 @@ def skate_page():
     return t.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
 
 
+def ball_page():
+    """Ball Badshah (the owner's own series, 25 Dec 2026). As above: hidden until he has played it."""
+    t = page("/play/ball-badshah/", "kids", "Ball Badshah – bowling, cricket and basketball game for kids – HERO Palaka",
+             "Help Ball win seven jewels: roll and knock down the pins, bat the balloons for a six, jump off the spring into the basket. Counting, colours and sums on the way. Free, no ads, no login.",
+             '<link rel="stylesheet" href="%s"><link rel="stylesheet" href="%s"><h1 class="sr">Ball Badshah</h1><div class="r2 bb" id="r2"></div><script src="%s" defer></script>' % (ver("ride.css"), ver("ball.css"), ver("ball.js")), True)
+    return t.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
+
+
+BALL_PROMPTS = ["Bowling", "Cricket", "Basketball", "Roll the ball!", "Knock down all the pins!", "Jump on the spring!", "Super big ball!", "pins down!", "Strike!", "Tap to hit the balloon!", "Hit the balloons!", "Hit the golden balloon!", "runs!", "Two!", "Four!", "Six!", "Pull the ball and let go!", "Pop the balloons!", "Into the basket!", "You won a jewel!", "Ball is the Baadshah!", "Red!", "Blue!", "Green!", "Yellow!", "Purple!", "Orange!"]
 SKATE_PROMPTS = ["Pick your number!", "Let's skate!", "Catch the smaller numbers!", "Get bigger!", "Jump!", "Jump and duck!", "Do a trick!", "Make", "A hungry monster!", "Double!", "Break the giant!", "is bigger than", "Too big!", "Take away"]
 
 
@@ -1156,7 +1165,7 @@ def main():
         vow, con = L[8].split(), L[9].split()
         for part in (["vowels", "consonants"] if vow else ["letters"]) + ["words"]:
             old["/%s/tracing/%s/" % (L[1], part)] = "/"
-    for path, text in list(pages.items()) + [("/maths/number-skate/", skate_page())] + [(p, moved(t)) for p, t in old.items()]:
+    for path, text in list(pages.items()) + [("/maths/number-skate/", skate_page()), ("/play/ball-badshah/", ball_page())] + [(p, moved(t)) for p, t in old.items()]:
         d = os.path.join(HERE, *[p for p in path.split("/") if p])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
