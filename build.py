@@ -94,6 +94,7 @@ SECTIONS = [
         ("shadow", "Shadows", "/play/shadows/", "shadow", 50, "shadow match")]),
     ("Play", "#E86A7A", "#B8404F", [
         ("🚗", "Palaka Ride", "/play/ride/", "ride", 60, "car ride game levels counting plus minus letters road trip palaka"),
+        ("🏀", "Ball Badshah", "/play/ball-badshah/", "ball", 60, "ball badshah baadshah bowling cricket basketball sports game jewels"),
         ("find", "Find it", "/play/find/", "find", 60, "find seek hidden pictures letters numbers flowers animals look"), ("paint", "Colouring", "/play/colouring/", "paint", 40, "draw colour paint animals coloring"), ("jigsaw", "Puzzle", "/play/puzzle/", "puzzle", 40, "jigsaw animals pieces"),
         ("cards", "Memory", "/play/memory/", "memory", 50, "memory game pairs cards"), ("🤔", "Odd one out", "/play/odd-one-out/", "odd", 50, "odd one out different"),
         ("❓", "What next", "/play/what-next/", "next", 50, "pattern what comes next"), ("👀", "Spot it", "/play/spot/", "spot", 50, "spot the difference"), ("🐰", "Maze", "/play/maze/", "maze", 50, "maze way path"), ("🔢", "Dots", "/play/dots/", "dots", 50, "dot to dot connect numbers join"), ("✳️", "Rangoli", "/play/rangoli/", "muggu", 50, "rangoli muggu kolam dots draw sankranti diwali"), ("music", "Rhymes", "", "", 0, "songs"), ("book", "Stories", "", "", 0, "picture stories")]),
@@ -1124,14 +1125,24 @@ def skate_page():
 
 
 def ball_page():
-    """Ball Badshah (the owner's own series, 25 Dec 2026). As above: hidden until he has played it."""
-    t = page("/play/ball-badshah/", "kids", "Ball Badshah – bowling, cricket and basketball game for kids – HERO Palaka",
+    """Ball Badshah (the owner's own series, 25 Dec 2026). He has played it: on the first page since that evening."""
+    return page("/play/ball-badshah/", "kids", "Ball Badshah – bowling, cricket and basketball game for kids – HERO Palaka",
              "Help Ball win seven jewels: roll and knock down the pins, bat the balloons for a six, jump off the spring into the basket. Counting, colours and sums on the way. Free, no ads, no login.",
              '<link rel="stylesheet" href="%s"><link rel="stylesheet" href="%s"><h1 class="sr">Ball Badshah</h1><div class="r2 bb" id="r2"></div><script src="%s" defer></script>' % (ver("ride.css"), ver("ball.css"), ver("ball.js")), True)
-    return t.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
 
 
 BALL_PROMPTS = ["Bowling", "Cricket", "Basketball", "Roll the ball!", "Knock down all the pins!", "Jump on the spring!", "Super big ball!", "pins down!", "Strike!", "Tap to hit the balloon!", "Hit the balloons!", "Hit the golden balloon!", "runs!", "Two!", "Four!", "Six!", "Pull the ball and let go!", "Pop the balloons!", "Into the basket!", "You won a jewel!", "Ball is the Baadshah!", "Red!", "Blue!", "Green!", "Yellow!", "Purple!", "Orange!"]
+FUNS = [  # just for fun (owner, 25 Dec 2026): path, game, title, page title, description. Hidden until he has played them
+    ("/play/balloon-pop/", "pop", "Balloon Pop", "Balloon Pop – a popping game for toddlers and kids", "Tap the balloons and pop them: surprises, water balloons, rainbow balloons and a giant one at the end. For ages 2 and up. Free, no ads, no login."),
+    ("/play/peek-a-frog/", "frogs", "Peek-a-Frog", "Peek-a-Frog – tap the frogs, a hide and seek game for kids", "Frogs peek out of their holes: tap them and they jump into the pond. Gold frogs, sleepy frogs, frogs with hats and the frog king. For ages 2 and up. Free, no ads, no login."),
+    ("/play/animal-band/", "band", "Animal Band", "Animal Band – a music game for kids: eight singing animals", "Tap the cow, the dog, the cat and the chick and make music. Drums, five songs to follow, and record your own song. For ages 2 and up. Free, no ads, no login.")]
+
+
+def fun_page(path, g, name, title, desc):
+    t = page(path, "kids", title + " – HERO Palaka", desc, '<link rel="stylesheet" href="%s"><link rel="stylesheet" href="%s"><h1 class="sr">%s</h1><div class="r2 fn" id="r2" data-g="%s"></div><script src="%s" defer></script>' % (ver("ride.css"), ver("fun.css"), name, g, ver("fun.js")), True)
+    return t.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
+
+
 SKATE_PROMPTS = ["Pick your number!", "Let's skate!", "Catch the smaller numbers!", "Get bigger!", "Jump!", "Jump and duck!", "Do a trick!", "Make", "A hungry monster!", "Double!", "Break the giant!", "is bigger than", "Too big!", "Take away", "Slide on the rail!", "Jump high!"]
 
 
@@ -1155,7 +1166,7 @@ def main():
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
              **{"/telugu/guninthalu/%s/" % GUN_SLUG[i]: gun_page(i) for i in range(len(GUN))}, **letter_pages(), **guide_pages(), **cat_pages(),
              **{p: play_page(p, k, t, pt, d) for p, k, t, pt, d in PLAYS}, "/play/puzzle/": picture_page("puzzle"),
-             "/hindi/words/": hi_words_page(), "/hindi/word-search/": hi_ws_page(), "/play/ride/": ride_page(), **lang_pages()}
+             "/hindi/words/": hi_words_page(), "/hindi/word-search/": hi_ws_page(), "/play/ride/": ride_page(), "/play/ball-badshah/": ball_page(), **lang_pages()}
     pages.update({bs + x[0] + "/": trace_page(x[0]) for x, bs in SETS})
     old = {"/stories/": "/", "/schools/": "/", "/about/": "/parents/"}      # pages that went away lead to the new place
     old["/languages/"] = "/"
@@ -1165,7 +1176,7 @@ def main():
         vow, con = L[8].split(), L[9].split()
         for part in (["vowels", "consonants"] if vow else ["letters"]) + ["words"]:
             old["/%s/tracing/%s/" % (L[1], part)] = "/"
-    for path, text in list(pages.items()) + [("/maths/number-skate/", skate_page()), ("/play/ball-badshah/", ball_page())] + [(p, moved(t)) for p, t in old.items()]:
+    for path, text in list(pages.items()) + [("/maths/number-skate/", skate_page())] + [(f[0], fun_page(*f)) for f in FUNS] + [(p, moved(t)) for p, t in old.items()]:
         d = os.path.join(HERE, *[p for p in path.split("/") if p])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
