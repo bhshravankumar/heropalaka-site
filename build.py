@@ -260,7 +260,7 @@ def hello():
     slate = re.sub(r"(\.\d)00\b", r"\1", slate)
     return ('<div class="hi"><a class="hs" href="%s" aria-label="Play">%s</a><p class="ht">Learn with <span class="word"><i>H</i><i>E</i><i>R</i><i>O</i> <i>Palaka</i></span> and Sravani!</p>'
             '<div class="hp"><p>Write ABC, అ ఆ ఇ and numbers, count, learn first words and colours, paint and solve puzzles.</p><p><b>Ages 2–6</b><b>Free forever</b><b>No ads</b><b>No sign-ups</b></p></div></div>'
-            '<div class="crayon" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % (sc[0][1], slate)
+            '<div class="crayon" aria-hidden="true"><svg class="pencl" viewBox="0 0 40 40"><g stroke="#3A2A26" stroke-width="2.5" stroke-linejoin="round"><path d="M3 37L8 23L17 32Z" fill="#FFE0BD"/><path d="M8 23L27 4L36 13L17 32Z" fill="#F7861B"/><path d="M3 37L5 31L9 35Z" fill="#3A2A26"/></g></svg></div>') % (sc[0][1], slate)
 
 
 def home():
@@ -269,7 +269,8 @@ def home():
             '<span class="rmap" aria-hidden="true">%s</span><span class="rroad" aria-hidden="true"><i></i></span>'
             '<img src="/assets/img/palaka-car.webp" alt="" width="220" height="157"><span class="rtx"><b>Palaka Ride</b><small>60 levels</small></span><em>▶</em></a>') % lv
     b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
-        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, {x[1]: x[0] for x in CATS}[n], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, f in HOME for t, c, d, its in [SECTIONS[n]]) + ride + "</div>"
+        '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, {x[1]: x[0] for x in CATS}[n], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, f in HOME for t, c, d, its in [SECTIONS[n]]) + '<div class="crayon quiet" aria-hidden="true"></div>' + ride + "</div>"
+    b += '<script src="%s" defer></script>' % ver("lines.js")      # the separator lines, a new one each time
     b += '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "HERO Palaka", "url": BASE + "/", "inLanguage": ["en", "te", "hi"]},
         {"@type": "Organization", "name": "HERO Palaka", "url": BASE + "/", "logo": BASE + "/apple-touch-icon.png", "sameAs": [LINKS["channel"]]}]}, ensure_ascii=False)
@@ -1121,7 +1122,7 @@ def app_files():
                     [{"src": "/assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
     with open(os.path.join(HERE, "manifest.webmanifest"), "w", encoding="utf-8") as fh:
         json.dump(man, fh, ensure_ascii=False, indent=1)
-    first = ["/", ver("site.css"), ver("site.js"), "/assets/img/logo-mark-96.webp", "/favicon.png"]
+    first = ["/", ver("site.css"), ver("site.js"), ver("lines.js"), "/assets/img/logo-mark-96.webp", "/favicon.png"]
     with open(os.path.join(HERE, "sw.src.js"), encoding="utf-8") as fh:
         t = fh.read()
     with open(os.path.join(HERE, "sw.js"), "w", encoding="utf-8") as fh:

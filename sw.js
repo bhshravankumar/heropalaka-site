@@ -1,7 +1,7 @@
 /* HERO Palaka without internet. build.py writes sw.js from sw.src.js – change sw.src.js, never sw.js.
    Pages: the newest from the internet, the kept one when there is none (or it is very slow). Pictures, games and voice: kept after the first use.
    Nothing is downloaded before a child plays it, so it does not eat mobile data. */
-const C = 'hp-1', FIRST = ["/", "/assets/site.css?v=6e49d63d", "/assets/site.js?v=707c61ef", "/assets/img/logo-mark-96.webp", "/favicon.png"];
+const C = 'hp-1', FIRST = ["/", "/assets/site.css?v=e1765185", "/assets/site.js?v=707c61ef", "/assets/lines.js?v=ab7c449e", "/assets/img/logo-mark-96.webp", "/favicon.png"];
 const okay = r => r && r.status === 200 && !r.redirected && r.type === 'basic';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FIRST))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
