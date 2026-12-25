@@ -1080,7 +1080,7 @@ RIDE_SHAPES = [("Circle", "M50 12A38 38 0 1 0 50 88A38 38 0 1 0 50 12Z", "#E8445
 RIDE_PATHS = ["M20 60H180", "M20 70Q100 20 180 70", "M20 60Q60 20 100 60T180 60", "M20 70L60 30L100 70L140 30L180 70", "M20 60Q45 25 70 60T120 60T170 60", "M20 75C60 0 140 0 180 75"]
 RIDE_STICKERS = "🦁🐘🐒🦒🦓🐼🐨🐯🦊🐰🐸🐢🦋🐞🐝🦜🦚🦉🐬🐳🐙🦀🌻🌸🌈⭐🌙☀️🚀🛸🍎🥭🍌🍓🍉🎈🎁🏆👑🧸🪁🎨🚂🚲⛵🍦🎂🍭🐣🦄"
 RIDE_PROMPTS = ["Pick your language!", "Let's ride!", "Find", "How many birds?", "How many are left?", "How many?", "Tap", "Which shape fits?", "What comes next?", "Tap the numbers in order!",
-                "Tap the letters in order!", "Which letter does it start with?", "Trace the line to build the bridge!", "We made it!", "You got a sticker!", "Yay! We made it!"]
+                "Tap the letters in order!", "Which letter does it start with?", "Trace the line to build the bridge!", "We made it!", "You got a sticker!", "Yay! We made it!", "Press the horn!", "Red light! Stop!", "Green light! Go!", "Oops! Red means stop!"]
 RIDE_NUM = "Zero One Two Three Four Five Six Seven Eight Nine Ten".split()
 
 
@@ -1131,7 +1131,7 @@ def app_files():
 
 def ride_trial():
     """the driving trial (owner, 25 Dec 2026): not linked from anywhere, not in the sitemap, not for search engines"""
-    data = {"langs": [{k: x[k] for k in ("code", "tag", "en", "first", "voice")} | {"letters": x["letters"][:8]} for x in ride_langs()], "colours": [[n, c] for n, c, _t in COLOURS if n not in ("White", "Black")]}
+    data = {"langs": [{k: x[k] for k in ("code", "tag", "name", "en", "first", "voice")} | {"letters": x["letters"][:8]} for x in ride_langs()], "colours": [[n, c] for n, c, _t in COLOURS if n not in ("White", "Black")]}
     t = page("/play/ride-test/", "kids", "Palaka Ride – trial – HERO Palaka", "A trial of the new Palaka Ride.", '<link rel="stylesheet" href="%s"><h1 class="sr">Palaka Ride</h1><div class="r2" id="r2"></div><script>window.RIDE=%s;</script><script src="%s" defer></script>' % (
         ver("ride2.css"), json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver("ride2.js")), app=True)
     return t.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
