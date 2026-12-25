@@ -1042,7 +1042,7 @@ def voice_list():
         add("en-IN", "Find every small " + c.lower())
     for d in "0123456789":
         add("en-IN", "Find every number " + d)
-    for t in RIDE_PROMPTS + [L["en"] for L in ride_langs()]:
+    for t in RIDE_PROMPTS + SKATE_PROMPTS + [L["en"] for L in ride_langs()]:
         add("en-IN", t, True)
     for n in range(2, 11):
         add("en-IN", RIDE_NUM[n] + " birds!", True)
@@ -1115,6 +1115,17 @@ def ride_page():
                 b, True)
 
 
+def skate_page():
+    """Number Skate (the owner's idea, 25 Dec 2026). Until he has played it and said yes: not in the sitemap, not for search engines, no icon on the first page."""
+    t = page("/maths/number-skate/", "kids", "Number Skate – a skating number game for kids: count, add, bigger and smaller – HERO Palaka",
+             "Pick a number from 1 to 20 and skate: catch the smaller numbers and grow, jump the minus holes, make ten and beat the giant. 60 levels from easy to hard. Free, no ads, no login.",
+             '<link rel="stylesheet" href="%s"><link rel="stylesheet" href="%s"><h1 class="sr">Number Skate</h1><div class="r2 sk" id="r2"></div><script src="%s" defer></script>' % (ver("ride.css"), ver("skate.css"), ver("skate.js")), True)
+    return t.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
+
+
+SKATE_PROMPTS = ["Pick your number!", "Let's skate!", "Catch the smaller numbers!", "Get bigger!", "Jump!", "Jump and duck!", "Do a trick!", "Make", "A hungry monster!", "Double!", "Break the giant!", "is bigger than", "Too big!", "Take away"]
+
+
 def app_files():
     """the site as an app (24 Dec 2026): the manifest and the worker that keeps played pages for days without internet"""
     man = {"id": "/", "name": "HERO Palaka", "short_name": "HERO Palaka", "description": "Free Telugu, ABC and number games for kids", "start_url": "/", "scope": "/", "display": "standalone",
@@ -1145,7 +1156,7 @@ def main():
         vow, con = L[8].split(), L[9].split()
         for part in (["vowels", "consonants"] if vow else ["letters"]) + ["words"]:
             old["/%s/tracing/%s/" % (L[1], part)] = "/"
-    for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:
+    for path, text in list(pages.items()) + [("/maths/number-skate/", skate_page())] + [(p, moved(t)) for p, t in old.items()]:
         d = os.path.join(HERE, *[p for p in path.split("/") if p])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
