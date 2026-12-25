@@ -1132,7 +1132,7 @@ def ball_page():
 
 
 BALL_PROMPTS = ["Bowling", "Cricket", "Basketball", "Roll the ball!", "Knock down all the pins!", "Jump on the spring!", "Super big ball!", "pins down!", "Strike!", "Tap to hit the balloon!", "Hit the balloons!", "Hit the golden balloon!", "runs!", "Two!", "Four!", "Six!", "Pull the ball and let go!", "Pop the balloons!", "Into the basket!", "You won a jewel!", "Ball is the Baadshah!", "Red!", "Blue!", "Green!", "Yellow!", "Purple!", "Orange!"]
-SKATE_PROMPTS = ["Pick your number!", "Let's skate!", "Catch the smaller numbers!", "Get bigger!", "Jump!", "Jump and duck!", "Do a trick!", "Make", "A hungry monster!", "Double!", "Break the giant!", "is bigger than", "Too big!", "Take away"]
+SKATE_PROMPTS = ["Pick your number!", "Let's skate!", "Catch the smaller numbers!", "Get bigger!", "Jump!", "Jump and duck!", "Do a trick!", "Make", "A hungry monster!", "Double!", "Break the giant!", "is bigger than", "Too big!", "Take away", "Slide on the rail!", "Jump high!"]
 
 
 def app_files():
