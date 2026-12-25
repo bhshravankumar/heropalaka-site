@@ -186,4 +186,7 @@
     box.querySelector(ios ? '.ios' : '.oth').hidden = false;
     box.querySelector('.ib').onclick = () => { if (!inst) return; inst.prompt(); inst.userChoice.then(c => { if (c.outcome === 'accepted') box.hidden = true; inst = null; }); };
     addEventListener('appinstalled', () => { box.hidden = true; }); }
+
+  // the Palaka Ride card: village, sea, snow, town, space – the next picture is fetched only when it is its turn, and only while the card is seen
+  const rc = $('.ridecard'); if (rc) { const P = [...rc.querySelectorAll('.sc1')]; let k = 0; setInterval(() => { if (document.hidden || rc.classList.contains('offs') || calm()) return; const n = P[(k + 1) % P.length]; if (n.dataset.src) { n.src = n.dataset.src; delete n.dataset.src; } n.decode().then(() => { P[k].classList.remove('on'); k = P.indexOf(n); n.classList.add('on'); }).catch(() => {}); }, 3600); }
 })();

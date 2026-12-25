@@ -264,10 +264,10 @@ def hello():
 
 
 def home():
-    lv = "".join('<i class="%s">%s</i>' % ("on" if k < 3 else "", "⭐" if k < 3 else k + 1) for k in range(6))
-    ride = ('<a class="ridecard" href="/play/ride/" aria-label="Palaka Ride – play"><span class="rsky"><i class="rcl"></i><i class="rcl c2"></i></span>'
-            '<span class="rmap" aria-hidden="true">%s</span><span class="rroad" aria-hidden="true"><i></i></span>'
-            '<img src="/assets/img/palaka-car.webp" alt="" width="220" height="157"><span class="rtx"><b>Palaka Ride</b><small>60 levels</small></span><em>▶</em></a>') % lv
+    # the card of the ride: the road of the game itself, one place after another (site.js turns them), the car on it
+    ride = ('<a class="ridecard" href="/play/ride/" aria-label="Palaka Ride – play"><img class="sc1 on" src="/assets/img/ride-1.webp" alt="" width="1000" height="420" loading="lazy">'
+            + "".join('<img class="sc1" data-src="/assets/img/ride-%d.webp" alt="" width="1000" height="420">' % k for k in range(2, 6))
+            + '<span class="rcar"><img src="/assets/img/ride-car.webp" alt="" width="360" height="306" loading="lazy"></span><span class="rtx"><b>Palaka <i>Ride</i></b></span><em>▶</em></a>')
     b = '<div class="in"><h1 class="sr">HERO Palaka – learning games for kids</h1>' + hello() + "".join(
         '<section style="--k:%s;--kd:%s"><h2><a class="hl" href="%s">%s</a><button type="button" class="pal %s" aria-label="%s">%s</button></h2><div class="g">%s</div></section>' % (c, d, {x[1]: x[0] for x in CATS}[n], t, f, f, art.FRIENDS[f], "".join(circle(x) for x in its)) for n, f in HOME for t, c, d, its in [SECTIONS[n]]) + '<div class="crayon quiet" aria-hidden="true"></div>' + ride + "</div>"
     b += '<script src="%s" defer></script>' % ver("lines.js")      # the separator lines, a new one each time
@@ -936,7 +936,7 @@ def parents():
 <div class="ih"><p class="ios" hidden>In Safari: tap Share, then “Add to Home Screen”.</p><p class="oth" hidden>In Chrome: tap the ⋮ menu, then “Install app” or “Add to Home screen”.</p></div></section>
 <section class="card"><h2>Tell a friend</h2><p>Send this site to a family with small children.</p>{share}</section>
 <section class="card" id="ridel" hidden><h2>🚗 Learned in Palaka Ride</h2><div class="rl"></div><p class="small">Kept on this device only.</p></section>
-<script>(function(){{var S={{}};try{{S=JSON.parse(localStorage.getItem('hp-ride')||'{{}}')}}catch(e){{}}var L=S.learned||{{}},k=Object.keys(L).filter(function(x){{return L[x].length}});if(!k.length)return;
+<script>(function(){{var S={{}};try{{S=JSON.parse(localStorage.getItem('hp-ride4')||'{{}}')}}catch(e){{}}var L=S.learned||{{}},k=Object.keys(L).filter(function(x){{return L[x].length}});if(!k.length)return;
 var N=RIDENAMES;var c=document.getElementById('ridel');c.hidden=false;c.querySelector('.rl').innerHTML=k.map(function(x){{return '<p><b>'+(N[x]||x)+'</b> · '+L[x].join(' ✅ · ')+' ✅</p>'}}).join('')}})();</script>
 <section class="card" id="myprog"><h2>Your child's stars</h2><div class="plist"></div><button type="button" class="pb" id="pclear">Clear the stars</button></section>
 <section class="card"><h2>Good to know</h2><ul><li>No ads, no login, no sign-up, no payment.</li><li>No timers. A wrong answer only gets "let's count again".</li><li>Settings open after a small sum for parents. There you can also lock the YouTube button.</li><li>Stars are kept on this device only.</li></ul></section>
@@ -1107,16 +1107,11 @@ def ride_langs():
 
 
 def ride_page():
-    data = {"langs": ride_langs(), "colours": [[n, c] for n, c, _t in COLOURS if n not in ("White", "Black")], "shapes": RIDE_SHAPES, "paths": RIDE_PATHS, "stickers": re.findall(".\ufe0f?", RIDE_STICKERS)}
-    ic = lambda d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % d
-    b = ('<link rel="stylesheet" href="%s"><h1 class="sr">Palaka Ride</h1><section class="play"><div class="stage ride" id="ride"></div>'
-         '<div class="bar"><button type="button" class="ico" id="rmap" aria-label="Map">%s</button><button type="button" class="ico" id="rlang" aria-label="Language"></button>'
-         '<button type="button" class="ico" id="rhorn" aria-label="Horn">%s</button></div></section><p id="hint" class="sr" role="status"></p>'
-         '<script>window.RIDE=%s;</script><script src="%s" defer></script>') % (
-        ver("ride.css"), ic('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>'), ic('<path d="M4 10h4l8-5v14l-8-5H4zM19 9q2 3 0 6"/>'),
-        json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver("ride.js"))
-    return page("/play/ride/", "kids", "Palaka Ride – a learning car game for kids: counting, plus, minus and letters in English, Telugu and Hindi – HERO Palaka",
-                "Drive the Palaka car with Sravani: clear the road by counting birds, adding apples, tracing bridges and finding letters. Levels from easy to harder, in English, Telugu and Hindi. Free, no ads, no login.",
+    data = {"langs": [{k: x[k] for k in ("code", "tag", "name", "en", "letters", "voice", "words")} for x in ride_langs()], "colours": [[n, c] for n, c, _t in COLOURS if n not in ("White", "Black")], "shapes": RIDE_SHAPES}
+    b = '<link rel="stylesheet" href="%s"><h1 class="sr">Palaka Ride</h1><div class="r2" id="r2"></div><script>window.RIDE=%s;</script><script src="%s" defer></script>' % (
+        ver("ride.css"), json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver("ride.js"))
+    return page("/play/ride/", "kids", "Palaka Ride – a car game for kids to learn ABC, 123, తెలుగు and हिंदी – HERO Palaka",
+                "Drive the Palaka car with Sravani on bends, hills and jumps: drive into the right letter, stop at the red light, race, count and spell. 60 levels from easy to hard in English, Telugu and Hindi. Free, no ads, no login.",
                 b, True)
 
 
@@ -1135,14 +1130,6 @@ def app_files():
         fh.write(t.replace("/*FIRST*/[]", json.dumps(first)))
 
 
-def ride_trial():
-    """the driving trial (owner, 25 Dec 2026): not linked from anywhere, not in the sitemap, not for search engines"""
-    data = {"langs": [{k: x[k] for k in ("code", "tag", "name", "en", "letters", "voice", "words")} for x in ride_langs()], "colours": [[n, c] for n, c, _t in COLOURS if n not in ("White", "Black")], "shapes": RIDE_SHAPES}
-    t = page("/play/ride-test/", "kids", "Palaka Ride – trial – HERO Palaka", "A trial of the new Palaka Ride.", '<link rel="stylesheet" href="%s"><h1 class="sr">Palaka Ride</h1><div class="r2" id="r2"></div><script>window.RIDE=%s;</script><script src="%s" defer></script>' % (
-        ver("ride2.css"), json.dumps(data, ensure_ascii=False, separators=(",", ":")), ver("ride2.js")), app=True)
-    return t.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
-
-
 def main():
     pages = {"/": home(), "/parents/": parents(), "/search/": search(), "/privacy/": privacy(), "/telugu/worksheets/": telugu_sheets(), "/numbers/count/": count_page(),
              "/english/words/": words_page(), "/english/colours/": colours_page(), "/play/colouring/": picture_page("colouring"), "/play/find/": find_page(), "/english/my-name/": name_page(),
@@ -1158,7 +1145,7 @@ def main():
         vow, con = L[8].split(), L[9].split()
         for part in (["vowels", "consonants"] if vow else ["letters"]) + ["words"]:
             old["/%s/tracing/%s/" % (L[1], part)] = "/"
-    for path, text in list(pages.items()) + [("/play/ride-test/", ride_trial())] + [(p, moved(t)) for p, t in old.items()]:
+    for path, text in list(pages.items()) + [(p, moved(t)) for p, t in old.items()]:
         d = os.path.join(HERE, *[p for p in path.split("/") if p])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
